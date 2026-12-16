@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Serie: la crisis del deporte · Conversación de sector · Pro Motion</title>
+<style>
+@font-face{font-family:Clash;src:url(../assets/ClashDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Clash;src:url(../assets/ClashDisplay-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Epic;src:url(../assets/GCEpicPro-ExtraBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Malevice;src:url(../assets/MaleviceInkbleed-Bold.woff2) format("woff2");font-display:swap}
+:root{--hueso:#FFFAF5;--creme:#FFEEDE;--negro:#121212;--rojo:#E61E32;--gris:#6b625a;--linea:#e8dccd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--hueso) url(../assets/tx-crema.webp) center/700px repeat;background-blend-mode:multiply;color:var(--negro);font:16.5px/1.65 Clash,-apple-system,Arial,sans-serif}
+a{color:var(--rojo)}button{font:inherit;cursor:pointer}
+.barra{position:sticky;top:0;z-index:30;background:var(--negro);color:#fff;box-shadow:0 2px 0 var(--rojo)}
+.barra-in{display:flex;align-items:center;gap:14px;padding:10px 18px;max-width:1400px;margin:0 auto}
+.barra img{height:26px;display:block}.barra .volver{color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;opacity:.85}
+.barra .volver:hover{opacity:1}
+.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.menu::-webkit-scrollbar{display:none}
+.menu a{color:#fff;text-decoration:none;font-size:14px;padding:6px 11px;border-radius:99px;white-space:nowrap;opacity:.75}
+.menu a:hover,.menu a.act{opacity:1;background:#2a2a2a}.menu a.act{background:var(--rojo)}
+.voz-sw{display:flex;align-items:center;gap:8px;background:#fff;color:var(--negro);border:0;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.voz-sw i{width:30px;height:17px;border-radius:9px;background:#ccc;position:relative;transition:.2s}
+.voz-sw i:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
+body.solo-voz .voz-sw{background:var(--rojo);color:#fff}body.solo-voz .voz-sw i{background:#fff}body.solo-voz .voz-sw i:after{left:15px;background:var(--rojo)}
+.herr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;max-width:1400px;margin:0 auto;border-top:1px solid #2a2a2a}
+.herr input{flex:1;min-width:160px;border:0;border-radius:99px;padding:7px 14px;font:inherit;font-size:14px}
+.f{border:1.5px solid #555;background:transparent;color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+.f.on{background:#fff;color:var(--negro);border-color:#fff}.f.cta{border-color:var(--rojo)}.f.cta.on{background:var(--rojo);color:#fff}
+.filtro-aviso{display:none;max-width:1400px;margin:0 auto;padding:6px 18px 10px;font-size:13px;color:#ffd5d9}
+.filtro-aviso.on{display:block}.filtro-aviso button{background:none;border:0;color:#fff;text-decoration:underline;padding:0 0 0 6px}
+.heroe{background:var(--negro);color:#fff;padding:54px 22px 46px;position:relative;overflow:hidden}
+.heroe:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--rojo);opacity:.9}
+.heroe-in{max-width:1180px;margin:0 auto;position:relative}
+.tag{display:inline-block;font-family:Malevice;text-transform:uppercase;background:var(--rojo);color:#fff;padding:2px 14px;transform:rotate(-3deg);font-size:22px;box-shadow:4px 4px 0 #000}
+.heroe h1{font-family:Epic;text-transform:uppercase;font-size:clamp(40px,7vw,86px);line-height:.95;margin:16px 0 12px;letter-spacing:.01em;max-width:13ch}
+.heroe p.sub{max-width:62ch;opacity:.85;margin:0 0 26px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:#1f1f1f;border:1px solid #333;border-radius:14px;padding:12px 18px;min-width:120px}
+.stat b{display:block;font-family:Epic;font-size:30px;line-height:1}.stat span{font-size:13px;opacity:.75}
+.prox{margin-top:22px;display:none;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;color:var(--negro);border-radius:16px;padding:14px 18px;max-width:720px;border-left:8px solid var(--rojo)}
+.prox.on{display:flex}.prox small{display:block;color:var(--gris);font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.prox strong{font-size:18px}.prox a{margin-left:auto;background:var(--negro);color:#fff;text-decoration:none;padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
+.progreso{margin-top:16px;max-width:720px}.progreso .bar{height:8px;background:#333;border-radius:9px;overflow:hidden}
+.progreso .bar i{display:block;height:100%;width:0;background:var(--rojo);transition:.4s}.progreso small{opacity:.75;font-size:13px}
+.marco{display:grid;grid-template-columns:270px 1fr;gap:34px;max-width:1400px;margin:0 auto;padding:30px 18px 120px}
+.lateral{position:sticky;top:130px;align-self:start;max-height:calc(100vh - 150px);overflow:auto;font-size:14px;padding-right:6px}
+.ix{margin-bottom:14px}.ix-s{display:block;font-weight:600;color:var(--negro);text-decoration:none;padding:4px 0;border-bottom:2px solid var(--negro);margin-bottom:4px}
+.ix a:not(.ix-s){display:flex;gap:8px;align-items:center;color:var(--negro);text-decoration:none;padding:3px 6px;border-radius:8px;line-height:1.25}
+.ix a:not(.ix-s):hover,.ix a.act{background:var(--creme)}.ix a.oculto{opacity:.3}
+.ix a.hecho:after{content:"✓";margin-left:auto;color:var(--rojo);font-weight:600}
+.ix .cod{font-size:11px;padding:2px 6px;min-width:30px}
+main{min-width:0;max-width:900px}
+.sec{margin-bottom:56px}
+.sec h2{font-family:Epic;text-transform:uppercase;font-size:clamp(28px,4vw,42px);line-height:1;margin:0 0 22px;position:relative;padding-bottom:20px}
+.sec h2:after{content:"";position:absolute;left:0;bottom:0;width:90px;height:6px;background:var(--rojo);transform:rotate(-1.5deg)}
+h3.sub{font-size:20px;margin:34px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:16px 0;display:block;overflow-x:auto;background:#fff;border-radius:12px}
+th{background:var(--negro);color:#fff;text-align:left;font-weight:600}th,td{padding:9px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr.elegida td{background:#ffe3e6}tr.elegida td:first-child{box-shadow:inset 5px 0 0 var(--rojo)}
+blockquote{margin:16px 0;padding:18px 22px;background:#fff;border-radius:14px;border:2.5px solid var(--negro);box-shadow:6px 6px 0 var(--rojo);font-size:17.5px}
+blockquote p{margin:0 0 11px}blockquote p:last-child{margin:0}
+.etq{display:inline-block;font-family:Malevice;text-transform:uppercase;background:var(--rojo);color:#fff;padding:0 12px;transform:rotate(-2deg);font-size:18px;margin-bottom:12px!important}
+hr{border:0;border-top:1px dashed #cdbfae;margin:30px 0}
+.como-tabla{margin:8px 0 20px;font-size:14px}.como-tabla summary{cursor:pointer;color:var(--gris);font-weight:600}
+
+.versiones{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}.versiones span{font-size:13px;font-weight:600;color:var(--gris)}
+.versiones button{border:2px solid var(--negro);background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.versiones button.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+blockquote p.marca{display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;background:var(--negro);color:#fff;padding:2px 10px;border-radius:99px;margin:10px 0 8px}
+blockquote p.marca strong{color:#fff}blockquote p.marca.v-A,blockquote p.marca.v-B,blockquote p.marca.v-C{background:var(--rojo)}
+blockquote p[data-v]:not(.marca){border-left:4px solid #ffc2c9;padding-left:12px}
+blockquote[data-ver] p.marca{display:none}
+blockquote[data-ver="A"] p[data-v]:not([data-v="A"]),blockquote[data-ver="B"] p[data-v]:not([data-v="B"]),blockquote[data-ver="C"] p[data-v]:not([data-v="C"]){display:none}
+blockquote[data-ver] p[data-v]{border-left:0;padding-left:0}
+/* calendario */
+.cal-wrap{position:relative;margin:18px 0 6px}
+.cal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;scrollbar-width:thin}
+.cal-nav{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:var(--negro);color:#fff;font-size:22px;line-height:1}
+.cal-nav.izq{left:-14px}.cal-nav.der{right:-14px}
+.c-mes{flex:0 0 auto;display:flex;align-items:stretch}.c-mes span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Epic;text-transform:uppercase;font-size:18px;color:var(--rojo);padding:4px 0}
+.c-card{flex:0 0 190px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:16px;padding:14px;text-decoration:none;color:var(--negro);border:2px solid var(--negro);position:relative;transition:transform .15s,box-shadow .15s}
+a.c-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--rojo)}
+.c-card.video{border-top:8px solid var(--rojo)}.c-card.carrusel{border-top:8px solid var(--negro)}
+.c-card.pausa{background:transparent;border:2px dashed #bfb0a0;flex-basis:150px;color:var(--gris)}
+.c-card.hoy{outline:3px solid var(--rojo);outline-offset:3px}.c-card.pasado{opacity:.55}
+.c-card.oculto{opacity:.15}
+.c-dia b{font-family:Epic;font-size:34px;line-height:1;margin-right:6px}.c-dia small{text-transform:uppercase;font-weight:600;font-size:12px;letter-spacing:.06em}
+.c-txt p{margin:6px 0 4px;font-weight:600;line-height:1.25;font-size:14.5px}.c-txt small{font-size:12px;color:var(--gris);line-height:1.3;display:block}
+.c-card .punto{position:absolute;top:12px;right:12px;width:12px;height:12px;border-radius:50%;border:2px solid #bbb}
+.c-card[data-estado="grabado"] .punto{background:#f3b33d;border-color:#f3b33d}.c-card[data-estado="publicado"] .punto{background:#1f9d55;border-color:#1f9d55}
+.leyenda-cal{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gris)}.leyenda-cal i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+/* códigos */
+.cod{display:inline-flex;justify-content:center;align-items:center;font-weight:600;font-size:13px;border-radius:8px;padding:3px 8px;color:#fff;background:var(--negro)}
+.cod.video{background:var(--rojo)}.cod.otro{background:var(--gris)}
+/* piezas */
+.pieza{background:#fff;border-radius:18px;border:2px solid var(--negro);margin:14px 0;overflow:hidden;transition:box-shadow .2s}
+.pieza.abierta{box-shadow:7px 7px 0 var(--negro)}.pieza.oculto{display:none}.pieza.destello{animation:dest 1.4s}
+@keyframes dest{0%{box-shadow:0 0 0 6px var(--rojo)}100%{box-shadow:0 0 0 0 transparent}}
+.p-cab{display:flex;gap:14px;align-items:center;padding:16px 18px;cursor:pointer}
+.p-cab .cod{font-size:16px;min-width:46px;padding:8px}
+.p-tit{flex:1;min-width:0}.p-tit h3{margin:0 0 6px;font-size:19px;line-height:1.25}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--creme)}
+.chip.cta{background:var(--negro);color:#fff}.chip.nivel{background:#ffe3e6}
+.estado{border:2px solid var(--negro);background:#fff;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.estado[data-e="grabado"]{background:#f3b33d;border-color:#f3b33d}.estado[data-e="publicado"]{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.flecha{width:12px;height:12px;border-right:3px solid var(--negro);border-bottom:3px solid var(--negro);transform:rotate(45deg);transition:.2s;margin:0 4px 4px}
+.pieza.abierta .flecha{transform:rotate(-135deg);margin-bottom:-4px}
+.p-acc,.cuerpo{display:none}.pieza.abierta .p-acc{display:flex}.pieza.abierta .cuerpo{display:block}
+.p-acc{gap:8px;flex-wrap:wrap;padding:0 18px 4px}
+.btn{border:2px solid var(--negro);background:var(--creme);border-radius:99px;padding:5px 13px;font-size:13px;font-weight:600}
+.btn:hover{background:var(--negro);color:#fff}.btn.ok{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.cuerpo{padding:8px 20px 22px;border-top:1px dashed var(--linea);margin-top:12px}
+.laminas{counter-reset:l;list-style:none;padding:0}.laminas>li{counter-increment:l;position:relative;padding:12px 14px 12px 54px;margin:8px 0;background:var(--hueso);border-radius:12px;border:1.5px solid var(--linea)}
+.laminas>li:before{content:counter(l);position:absolute;left:12px;top:11px;width:30px;height:30px;border-radius:8px;background:var(--negro);color:#fff;font-weight:600;display:grid;place-items:center;font-size:14px}
+.laminas>li:first-child:before{background:var(--rojo)}
+.idea{background:var(--creme);padding:12px 16px;border-radius:12px;font-size:17px}
+.pie{background:var(--hueso);border-left:5px solid var(--negro);padding:10px 14px;border-radius:0 10px 10px 0}
+body.solo-voz .cuerpo>*:not(.voz){display:none}body.solo-voz .cuerpo{border:0}
+body.solo-voz .pieza .p-acc .btn:not([data-que="voz"]){display:none}
+/* loop */
+.loop{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:26px;align-items:center;margin:18px 0}
+.loop svg{width:100%;height:auto}.aro{fill:none;stroke:var(--negro);stroke-width:3;stroke-dasharray:6 8}
+.flechita{fill:none;stroke:var(--rojo);stroke-width:5;stroke-linecap:round}
+.nodo{cursor:pointer}.nodo circle{fill:#fff;stroke:var(--negro);stroke-width:3;transition:.2s}
+.nodo .n{font-family:Epic;font-size:28px;text-anchor:middle;fill:var(--negro)}
+.nodo:hover circle,.nodo.on circle{fill:var(--rojo);stroke:var(--rojo)}.nodo:hover .n,.nodo.on .n{fill:#fff}
+.centro{font-family:Epic;font-size:38px;text-anchor:middle}.centro2{font-size:13px;text-anchor:middle;fill:var(--gris)}
+.loop-ley{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.loop-ley li{background:#fff;border:1.5px solid var(--linea);border-radius:12px;padding:9px 13px;cursor:pointer}
+.loop-ley li.on{border-color:var(--rojo);box-shadow:4px 4px 0 var(--rojo)}
+.loop-ley b{display:block}.loop-ley span{font-size:14px;color:var(--gris)}
+/* pendientes */
+.pendientes{list-style:none;padding:0;display:grid;gap:8px}
+.pendientes label{display:grid;grid-template-columns:26px 170px 1fr;gap:4px 12px;background:#fff;border:1.5px solid var(--linea);border-radius:14px;padding:12px 14px;cursor:pointer;align-items:start}
+.pendientes li.fuerte label{border-color:var(--negro);border-width:2px}
+.pendientes input{width:20px;height:20px;accent-color:var(--rojo);margin-top:2px}
+.pendientes .cuando{font-weight:600}.pendientes small{grid-column:3;color:var(--gris)}
+.pendientes input:checked~span,.pendientes input:checked~small{text-decoration:line-through;opacity:.5}
+/* botones flotantes */
+.flot{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:40}
+.flot button,.flot a{width:50px;height:50px;border-radius:50%;border:0;background:var(--negro);color:#fff;font-size:20px;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.flot .ix-btn{display:none;background:var(--rojo)}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--negro);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;transition:.3s;z-index:50}
+.aviso.on{transform:translateX(-50%)}
+@media(max-width:1000px){.marco{grid-template-columns:1fr}.lateral{display:none;position:fixed;inset:0;top:0;max-height:none;z-index:60;background:var(--hueso);padding:22px 22px 90px}
+ body.ix-abierto .lateral{display:block}.flot .ix-btn{display:grid}}
+@media(max-width:700px){body{font-size:16px}.barra-in{gap:10px;padding:8px 12px}.barra img{height:20px}.voz-sw{padding:6px 10px}.voz-sw span{display:none}
+ .herr{padding:8px 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.herr::-webkit-scrollbar{display:none}.herr input{min-width:150px;flex:0 0 150px}.f{white-space:nowrap}
+ .barra .volver{display:none}.heroe:before{width:260px;height:260px;right:-120px;top:-60px}
+ .stats{display:grid;grid-template-columns:1fr 1fr}.stat{min-width:0}.stat b{font-size:22px}.prox a{margin-left:0}.heroe{padding:40px 16px 34px}.marco{padding:22px 12px 120px}
+ .loop{grid-template-columns:1fr}.loop svg{max-width:300px;margin:0 auto}
+ .p-cab{flex-wrap:wrap;gap:10px;padding:14px}.p-tit{flex-basis:calc(100% - 70px)}.p-tit h3{font-size:17px}.estado{margin-left:60px}
+ .cuerpo{padding:6px 14px 18px}blockquote{padding:14px 16px;font-size:16.5px}
+ .pendientes label{grid-template-columns:26px 1fr}.pendientes .que,.pendientes small{grid-column:2}
+ .cal-nav{display:none}.c-card{flex-basis:170px}}
+@media print{.barra,.flot,.lateral,.p-acc,.estado{display:none!important}.cuerpo{display:block!important}.marco{display:block}}
+</style></head><body>
+<div class="barra"><div class="barra-in"><a href="../" title="Todas las estrategias"><img src="../assets/logo-blanco.png" alt="Pro Motion"></a>
+<a class="volver" href="../">← Estrategias</a><nav class="menu"><a href="#s-la-idea-en-simple">La idea en simple</a><a href="#s-calendario">Calendario</a><a href="#s-guiones">Guiones</a></nav>
+<button class="voz-sw" title="Tecla V"><i></i><span>Solo voz</span></button></div>
+<div class="herr"><input id="buscar" type="search" placeholder="Buscar en guiones y carruseles (tecla /)"><button class="f on" data-f="todo">Todo</button><button class="f" data-f="tipo:video">Videos</button><button class="f" data-f="tipo:carrusel">Carruseles</button><button class="f cta" data-f="cta:DEPORTE">DEPORTE</button></div>
+<div class="filtro-aviso"><span></span><button>Quitar filtros</button></div></div>
+<header class="heroe"><div class="heroe-in"><span class="tag">Conversación de sector</span><h1>Serie: la crisis del deporte</h1><p class="sub">Pro Motion Sport Marketing · cuatro videos a cámara de Daniel · del miércoles 16 al lunes 21 de diciembre de 2026</p>
+<div class="stats"><div class="stat"><b>4</b><span>videos</span></div><div class="stat"><b>0</b><span>carruseles</span></div>
+<div class="stat"><b>16 dic → 22 dic</b><span>calendario</span></div><div class="stat"><b>DEPORTE</b><span>palabras de llamado</span></div></div>
+<div class="prox"><div><small></small><strong></strong></div><a href="#">Ver la pieza</a></div>
+<div class="progreso"><div class="bar"><i></i></div><small></small></div></div></header>
+<div class="marco"><aside class="lateral"><div class="ix"><a class="ix-s" href="#s-la-idea-en-simple">La idea en simple</a></div><div class="ix"><a class="ix-s" href="#s-calendario">Calendario</a></div><div class="ix"><a class="ix-s" href="#s-guiones">Guiones</a><a href="#d0" data-cod="D0"><span class="cod video">D0</span>&quot;Algo no cuadra en el deporte ecuatoriano&quot;</a><a href="#d1" data-cod="D1"><span class="cod video">D1</span>&quot;El error que debilitó al deporte ecuatoriano&quot;</a><a href="#d2" data-cod="D2"><span class="cod video">D2</span>&quot;Cómo se rompió el sistema&quot;</a><a href="#d3" data-cod="D3"><span class="cod video">D3</span>&quot;Lo que el Mundial dejó al descubierto&quot;</a></div></aside><main><section id="s-la-idea-en-simple" class="sec"><h2><span>1. La idea en simple</span></h2><p>Una serie de cuatro videos que abre la conversación sobre lo que está pasando con el deporte ecuatoriano: récord de medallas y, al mismo tiempo, deportistas endeudados, proyectos sin aprobar y patrocinios que no llegan. El video 0 pregunta y escucha; los otros tres explican cómo llegamos hasta aquí (el incentivo tributario confundido con patrocinio, el sistema que se desbordó y lo que el Mundial dejó al descubierto).</p>
+<p>La serie no vende. Su trabajo es que la gente sienta que alguien por fin está poniendo en palabras lo que vive, y que el V3 termine en la pregunta que después responde la Auditoría ProMatch: ¿qué valor puedes generarle tú a una marca, además del incentivo?</p>
+<p><strong>Reglas:</strong> cada video termina anunciando el siguiente, así que tienen que salir en días seguidos. Nunca hashtags. Las cifras marcadas "por confirmar" no se dicen hasta verificarlas.</p></section><section id="s-calendario" class="sec"><h2><span>2. Calendario</span></h2><div class="cal-wrap"><button class="cal-nav izq" aria-label="Anterior">‹</button><div class="cal"><div class="c-mes"><span>diciembre 2026</span></div><a class="c-card video" href="#d0" data-cod="D0" data-iso="2026-12-16" data-nivel="1" data-cta="DEPORTE" data-tipo="video">
+ <div class="c-dia"><b>16</b><small>mié</small></div><div class="c-txt"><span class="cod video">D0</span><p>&quot;Algo no cuadra en el deporte ecuatoriano&quot;</p>
+ <small>Selfie a cámara · DEPORTE</small></div><i class="punto"></i></a><a class="c-card video" href="#d1" data-cod="D1" data-iso="2026-12-17" data-nivel="2" data-cta="" data-tipo="video">
+ <div class="c-dia"><b>17</b><small>jue</small></div><div class="c-txt"><span class="cod video">D1</span><p>&quot;El error que debilitó al deporte ecuatoriano&quot;</p>
+ <small>A cámara · anuncia la segunda parte</small></div><i class="punto"></i></a><a class="c-card video" href="#d2" data-cod="D2" data-iso="2026-12-18" data-nivel="2" data-cta="" data-tipo="video">
+ <div class="c-dia"><b>18</b><small>vie</small></div><div class="c-txt"><span class="cod video">D2</span><p>&quot;Cómo se rompió el sistema&quot;</p>
+ <small>A cámara · anuncia la tercera parte</small></div><i class="punto"></i></a><a class="c-card video" href="#d3" data-cod="D3" data-iso="2026-12-21" data-nivel="2" data-cta="" data-tipo="video">
+ <div class="c-dia"><b>21</b><small>lun</small></div><div class="c-txt"><span class="cod video">D3</span><p>&quot;Lo que el Mundial dejó al descubierto&quot;</p>
+ <small>A cámara · pregunta en comentarios</small></div><i class="punto"></i></a><a class="c-card otro" href="#p1" data-cod="P1" data-iso="2026-12-22" data-nivel="1" data-cta="" data-tipo="otro">
+ <div class="c-dia"><b>22</b><small>mar</small></div><div class="c-txt"><span class="cod otro">P1</span><p>&quot;Por qué empecé Pro Motion&quot; (en el panel del Loop de confianza)</p>
+ <small>A cámara · fijado en el perfil</small></div><i class="punto"></i></a></div><button class="cal-nav der" aria-label="Siguiente">›</button></div><details class="como-tabla"><summary>Ver como tabla</summary><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Pieza</th>
+<th>Nivel</th>
+<th>Formato · llamado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>Mié 16 dic</strong></td>
+<td>D0 · "Algo no cuadra en el deporte ecuatoriano"</td>
+<td>1</td>
+<td>Selfie a cámara · DEPORTE</td>
+</tr>
+<tr>
+<td>Jue 17 dic</td>
+<td>D1 · "El error que debilitó al deporte ecuatoriano"</td>
+<td>2</td>
+<td>A cámara · anuncia la segunda parte</td>
+</tr>
+<tr>
+<td>Vie 18 dic</td>
+<td>D2 · "Cómo se rompió el sistema"</td>
+<td>2</td>
+<td>A cámara · anuncia la tercera parte</td>
+</tr>
+<tr>
+<td>Lun 21 dic</td>
+<td>D3 · "Lo que el Mundial dejó al descubierto"</td>
+<td>2</td>
+<td>A cámara · pregunta en comentarios</td>
+</tr>
+<tr>
+<td>Mar 22 dic</td>
+<td>P1 · "Por qué empecé Pro Motion" (en el panel del Loop de confianza)</td>
+<td>1</td>
+<td>A cámara · fijado en el perfil</td>
+</tr>
+</tbody>
+</table></details><p><strong>Duración:</strong> D0 dura unos 3 minutos. D1, D2 y D3 pasan de 4 minutos y el reel admite máximo 3: hay que recortarlos antes de grabar (D3 con recorte fuerte o partido en dos).</p></section><section id="s-guiones" class="sec"><h2><span>3. Guiones</span></h2>
+<article class="pieza" id="d0" data-cod="D0" data-tipo="video" data-nivel="1" data-cta="DEPORTE" data-iso="2026-12-16">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">D0</span>
+  <div class="p-tit"><h3>&quot;Algo no cuadra en el deporte ecuatoriano&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">miércoles 16 de diciembre</span><span class="chip nivel">Nivel 1</span><span class="chip cta">DEPORTE</span></div></div>
+  <button class="estado" data-cod="D0" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Nunca habíamos ganado tanto en el deporte ecuatoriano, y nunca había visto a tantos deportistas sin saber cómo van a pagar el próximo año. Y de verdad, me cansé.</p>
+<p><strong>Arranque B</strong></p>
+<p>Algo no cuadra en el deporte ecuatoriano, y creo que casi nadie lo está diciendo en voz alta.</p>
+<p><strong>Arranque C</strong></p>
+<p>¿Cómo es posible que el año en que más medallas ganamos sea el año en que más deportistas conozco endeudados?</p>
+<p><strong>Igual en las tres</strong></p>
+<p>Porque, a ver, ¿ustedes se dan cuenta de lo absurdo que es esto?</p>
+<p>En París 2024 conseguimos cinco medallas olímpicas, la mayor cantidad de nuestra historia. Otras cuatro medallas paralímpicas. Y hace apenas un mes, dos medallas de oro en los Juegos Olímpicos de la Juventud.</p>
+<p>¡O sea, tenemos deportistas haciendo historia por todas partes!</p>
+<p>Y mientras tanto, yo veo deportistas terminando el año endeudados, proyectos que no consiguen aprobarse, patrocinios que no llegan y familias que ya no saben cómo seguir financiando una carrera deportiva.</p>
+<p>¿Cómo es posible que tengamos resultados tan extraordinarios y que, al mismo tiempo, para tantos deportistas sea cada vez más difícil vivir del deporte?</p>
+<p>Y quiero preguntarte algo: si eres deportista o estás involucrado en algún proyecto deportivo, ¿también estás pasando por esto?</p>
+<p>Porque siento que estamos viviendo una crisis gravísima de la que casi nadie está hablando.</p>
+<p>Tenemos problemas de gestión pública, trámites, certificaciones, falta de confianza y cuestionamientos sobre la transparencia de los procesos.</p>
+<p>Pero también tenemos un problema enorme como sector: seguimos dependiendo demasiado de los incentivos tributarios y muy poco de verdaderas estrategias de desarrollo comercial.</p>
+<p>Y esto me preocupa muchísimo.</p>
+<p>Porque si antes tener buenos resultados deportivos no te garantizaba conseguir patrocinadores, imagínate ahora, cuando incluso conseguir la aprobación de un proyecto puede convertirse en otro obstáculo.</p>
+<p>¿Hasta qué punto vamos a seguir normalizando esto?</p>
+<p>Quiero comenzar a hablar mucho más del tema, pero sobre todo quiero escucharlos.</p>
+<p>Si eres deportista, padre, madre, entrenador, tienes un club, un equipo o trabajas en una federación, cuéntame: ¿cuál ha sido el problema más grave que has enfrentado este año? ¿Qué está pasando que nadie está contando?</p>
+<p>De verdad, hablemos de esto. Necesitamos entender qué está fallando y empezar a buscar soluciones.</p>
+<p>Y si quieres entender un poco más sobre esta crisis, acabo de publicar un artículo en la nueva página web de Pro Motion Sport Marketing, que, por cierto, ¡ya está disponible! Ahí analizo con más profundidad qué está pasando con el deporte ecuatoriano, cómo llegamos hasta aquí y qué cosas necesitamos comenzar a cambiar.</p>
+<p>Si quieres leerlo, comenta la palabra DEPORTE y te envío el enlace directo.</p>
+<p>Y, por favor, cuéntame también qué estás viviendo tú. Porque creo que ya es hora de empezar a hablar en serio de lo que está pasando con nuestro deporte.</p>
+</blockquote><p><strong>Selfie frente a cámara</strong> · tono orgánico, preocupado, indignado y directo · ≈3 min · Llamado: comentar DEPORTE para recibir el artículo, y contar su problema del año<br />
+<strong>Objetivo:</strong> abrir la conversación, generar identificación y recoger testimonios.</p>
+<p><strong>Tres ganchos para Trial Reels</strong> (principal: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · Récord y deudas</strong></td>
+<td>"Nunca habíamos ganado tanto en el deporte ecuatoriano, y nunca había visto a tantos deportistas sin saber cómo van a pagar el próximo año."</td>
+<td>RÉCORD DE MEDALLAS. DEPORTISTAS ENDEUDADOS.</td>
+<td>Daniel a cámara, con un corte rápido a un podio olímpico en el primer segundo.</td>
+</tr>
+<tr>
+<td>B · No cuadra</td>
+<td>"Algo no cuadra en el deporte ecuatoriano, y creo que casi nadie lo está diciendo en voz alta."</td>
+<td>ALGO NO CUADRA.</td>
+<td>Daniel a cámara, de cerca.</td>
+</tr>
+<tr>
+<td>C · La pregunta</td>
+<td>"¿Cómo es posible que el año en que más medallas ganamos sea el año en que más deportistas conozco endeudados?"</td>
+<td>¿CÓMO ES POSIBLE?</td>
+<td>Daniel a cámara. Con esta versión se quita la pregunta parecida del centro.</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Al grabar:</strong> las dos primeras frases tres veces seguidas antes del resto, para elegir la toma más firme. Los ganchos B y C, si hay tiempo, sueltos.</p>
+<p><strong>Antes de publicar:</strong> la palabra DEPORTE configurada en ManyChat con el enlace al artículo, y el enlace abriendo.</p>
+<p><strong>Por confirmar:</strong> las cuatro medallas paralímpicas. Si no se confirma, se quita esa frase.</p></div>
+</article>
+<article class="pieza" id="d1" data-cod="D1" data-tipo="video" data-nivel="2" data-cta="" data-iso="2026-12-17">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">D1</span>
+  <div class="p-tit"><h3>&quot;El error que debilitó al deporte ecuatoriano&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">jueves 17 de diciembre</span><span class="chip nivel">Nivel 2</span></div></div>
+  <button class="estado" data-cod="D1" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Este año es oficialmente el peor año para el deporte ecuatoriano. Y no lo digo por la Selección despidiéndose en octavos del Mundial. Esa, de hecho, puede haber sido una de las partes positivas.</p>
+<p>Lo digo por miles de deportistas ecuatorianos estancados, buscando presupuesto y peleando durante todo el año contra una realidad que cada vez se volvió más complicada.</p>
+<p>Pero lo más crítico no es simplemente la falta de apoyo. Lo más crítico es entender cómo llegamos hasta aquí. Porque esto no lo provocó solamente el Ministerio. Tampoco solamente la empresa privada. Y definitivamente tampoco solamente los deportistas. En mayor o menor medida, todos participamos de un problema que venimos construyendo durante los últimos años.</p>
+<p>Y ahora sí. Siempre había querido hacer este video.</p>
+<p>Para quienes no lo saben, desde 2021 comenzó a utilizarse con fuerza una herramienta que cambió por completo la manera en que muchos proyectos deportivos conseguían recursos privados. El incentivo tributario.</p>
+<p>Explicado extremadamente fácil: una empresa podía apoyar económicamente un proyecto deportivo aprobado y, además del valor comercial que recibía, obtener un beneficio tributario. Hasta ahí, fantástico. Era exactamente lo que debía ser: un incentivo para que más empresas pusieran dinero en deporte.</p>
+<p>Y funcionó. Empezó a circular muchísimo más presupuesto. Más deportistas encontraron financiamiento. Más proyectos consiguieron apoyo. Empresas que probablemente nunca habían invertido en deporte comenzaron a hacerlo.</p>
+<p>Pero esa época de bonanza también creó uno de los errores más grandes que hemos cometido. Empezamos a confundir el incentivo con el patrocinio. Una herramienta que debía ayudarnos a vender mejor el deporte terminó convirtiéndose, para muchos proyectos, en toda su propuesta comercial.</p>
+<p>Y la conversación dejó de ser: «Esto es lo que podemos construir juntos». Para convertirse en: «Dame dinero porque vas a pagar menos impuestos». Y ahí comenzó el problema.</p>
+<p>Porque una empresa no quiere solamente ahorrar. Una empresa quiere ganar. Y no hablo solamente de ventas. Quiere visibilidad. Quiere reputación. Quiere contenido. Quiere entrar a una comunidad. Quiere conectarse con personas. Quiere que su marca represente algo. Quiere tener una razón comercial para estar contigo.</p>
+<p>El ahorro puede ayudarte a cerrar un acuerdo. Pero no puede ser la única razón por la que ese acuerdo existe. Mucho menos puede garantizar una relación de cinco o diez años.</p>
+<p>Y poco a poco dejamos de preguntarnos: «¿Qué valor puedo generarle a esta empresa?». Y empezamos a preguntar: «¿Cuánto puede deducir?». Dejamos de vender deporte. Y comenzamos a vender incentivo.</p>
+<p>Y aquí aparece una pregunta bastante incómoda. Si mañana desaparece el beneficio tributario y con él desaparece también el interés de una empresa... ¿realmente tenías un patrocinador? ¿O tenías una empresa aprovechando una oportunidad tributaria?</p>
+<p>No estoy diciendo que todos los proyectos hayan funcionado así. Pero ocurrió suficientes veces como para que hoy estemos sintiendo las consecuencias. Porque cuando el incentivo dejó de funcionar con la facilidad que muchos habían incorporado a su modelo comercial... quedó una pregunta: ¿qué más tienes para vender?</p>
+<p>Tu audiencia. Tu historia. Tu comunidad. Tu capacidad de generar contenido. Las personas a las que puedes inspirar. Las experiencias que puedes crear. La conexión que puedes construir entre una marca y las personas. Eso es patrocinio.</p>
+<p>El incentivo era una herramienta. Nunca debió convertirse en el producto.</p>
+<p>Y si piensas que este fue solamente un error comercial, espera. Porque después este problema llegó a los números. Millones de dólares. Proyectos aprobados. Empresas que ya habían entregado dinero. Certificados pendientes. Controles. Auditorías. Y una pérdida de confianza que hoy está pagando prácticamente todo el deporte ecuatoriano.</p>
+<p>Eso es lo que vamos a hablar en la segunda parte.</p>
+</blockquote><p><strong>A cámara</strong> · Pregunta central: ¿cómo terminamos confundiendo un incentivo con patrocinio? · Llamado: anuncia la segunda parte<br />
+<strong>Gancho visual:</strong> secuencia rápida de Mundial, estadios y celebraciones; corte brusco a atletas entrenando, viajando, compitiendo y buscando recursos.<br />
+<strong>Texto en pantalla:</strong> EL PEOR AÑO DEL DEPORTE.</p>
+
+<p><strong>Por confirmar:</strong> que la Selección quedó fuera en octavos del Mundial, y el año 2021 como inicio del uso fuerte del incentivo.</p>
+<p><strong>Pendiente:</strong> recortar a menos de 3 minutos.</p></div>
+</article>
+<article class="pieza" id="d2" data-cod="D2" data-tipo="video" data-nivel="2" data-cta="" data-iso="2026-12-18">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">D2</span>
+  <div class="p-tit"><h3>&quot;Cómo se rompió el sistema&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">viernes 18 de diciembre</span><span class="chip nivel">Nivel 2</span></div></div>
+  <button class="estado" data-cod="D2" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>¿Cómo puedes tener millones de dólares destinados al deporte y, al mismo tiempo, deportistas sin presupuesto? Para entenderlo hay que volver a lo que ocurrió el año pasado.</p>
+<p>Y ahora sí tenemos que hablar de números. El sistema permitía que empresas que apoyaban determinados proyectos deportivos pudieran acceder a una deducción adicional del 150 %. Y comercialmente eso era potentísimo. Porque ya no solamente podías decirle a una empresa: «Apoya este proyecto». También podías decir: «Además existe un beneficio tributario por hacerlo».</p>
+<p>El problema apareció cuando el sistema comenzó a recibir y aprobar un volumen de proyectos que terminó superando la capacidad del cupo fiscal disponible. Dicho sin tecnicismos: se generaron más compromisos de los que el sistema podía absorber.</p>
+<p>¿Y qué pasó después? Empresas que ya habían entregado dinero. Deportistas que ya estaban ejecutando. Facturas ingresadas. Documentación presentada. Y procesos que comenzaron a quedarse esperando.</p>
+<p>Pero aquí está lo verdaderamente grave. Cuando una empresa puso dinero esperando también recibir un beneficio y el documento necesario para poder utilizarlo comenzó a demorarse... el problema dejó de ser solamente del Gobierno. Se convirtió en un problema de confianza.</p>
+<p>Porque imagina que tú eres esa empresa. Entregaste el dinero. Cumpliste tu parte. Y ahora tienes que esperar semanas o meses para saber qué ocurre con el documento que necesitabas. ¿La próxima vez que llegue un deportista a pedirte patrocinio qué vas a preguntar? Probablemente ya no sea: «¿Cuál es tu proyecto?». Va a ser: «¿Y esto sí va a funcionar?».</p>
+<p>Ese daño es muchísimo más grande. Porque la mala experiencia de un proyecto termina afectando la credibilidad del siguiente.</p>
+<p>Y cuando el sistema se desborda, ocurre lo predecible. Llegan más controles. Más revisiones. Más filtros. Auditorías. Procesos financieros más estrictos. Y funcionarios que evidentemente prefieren revisar tres veces antes de volver a cometer un error. Por eso hoy tantas personas dicen: «Antes esto salía rápido. ¿Por qué ahora no?». Porque el escenario cambió.</p>
+<p>Hoy estamos hablando de un cupo global de aproximadamente 24,05 millones de dólares. 24,05 millones. Suena gigantesco. Pero no significa que existan 24 millones disponibles para cualquier persona que llegue con un proyecto. Ese dinero está distribuido. Hay categorías. Hay límites. Hay prioridades. Y cuando una categoría consume el espacio que tiene disponible, un proyecto puede ser perfectamente válido y aun así quedarse esperando.</p>
+<p>A eso súmale una mayor prioridad para Alto Rendimiento y ciclo olímpico. Aproximadamente una cuarta parte del cupo global según la distribución que estamos analizando. Súmale nuevos controles. Restricciones al autopatrocinio. Condiciones adicionales para determinados actores del deporte profesional. Y revisiones administrativas muchísimo más rígidas.</p>
+<p>Entonces ocurre algo que comercialmente es letal: mientras tú esperas una aprobación, la empresa no deja de funcionar. Su presupuesto sigue corriendo. La campaña sigue avanzando. Marketing toma decisiones. Aparece otra oportunidad. El dinero cambia de lugar. Y cuando finalmente recibes una respuesta... tal vez el presupuesto que estabas persiguiendo ya no existe.</p>
+<p>Pero aquí hay algo todavía más importante. Supongamos que mañana el Gobierno resuelve absolutamente todo. Más presupuesto. Más cupo. Procesos más rápidos. Certificados funcionando perfectamente. ¿Se solucionó el deporte? No. Porque habríamos resuelto el problema administrativo. Pero seguiríamos teniendo exactamente el mismo problema comercial.</p>
+<p>Y este año ocurrió algo que terminó de dejarlo completamente expuesto: el Mundial. Porque mientras todo esto sucedía, los deportistas no solamente estaban compitiendo por un cupo fiscal. También estaban compitiendo por el recurso más escaso del marketing: la atención.</p>
+<p>Y ahí comienza la tercera parte.</p>
+</blockquote><p><strong>A cámara</strong> · Pregunta central: ¿cómo puedes tener millones de dólares destinados al deporte y, al mismo tiempo, deportistas sin presupuesto? · Llamado: anuncia la tercera parte<br />
+<strong>Gancho visual:</strong> pantalla dividida: USD 24,05 MILLONES vs. DEPORTISTAS SIN PRESUPUESTO.<br />
+<strong>Texto en pantalla:</strong> ¿DÓNDE ESTÁ EL DINERO?<br />
+<strong>Ganchos alternativos:</strong> "Hay dinero para el deporte. Entonces, ¿por qué tantos deportistas no pueden acceder a él?" · "El deporte ecuatoriano tiene un problema de millones de dólares que casi nadie está explicando bien."</p>
+
+<p><strong>Por confirmar:</strong> la deducción adicional del 150 %, el cupo global de USD 24,05 millones y la cuarta parte para Alto Rendimiento y ciclo olímpico, con su fuente oficial.</p>
+<p><strong>Pendiente:</strong> recortar a menos de 3 minutos.</p></div>
+</article>
+<article class="pieza" id="d3" data-cod="D3" data-tipo="video" data-nivel="2" data-cta="" data-iso="2026-12-21">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">D3</span>
+  <div class="p-tit"><h3>&quot;Lo que el Mundial dejó al descubierto&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">lunes 21 de diciembre</span><span class="chip nivel">Nivel 2</span></div></div>
+  <button class="estado" data-cod="D3" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>El Mundial no destruyó a los otros deportes. Solo dejó al descubierto un problema que ya veníamos escondiendo.</p>
+<p>Porque hay algo que tenemos que entender. Las empresas tampoco tienen dinero infinito. Existe un presupuesto de marketing. Un presupuesto de comunicación. Un presupuesto de patrocinios. Y en un año mundialista ocurre algo extremadamente predecible. Muchísima atención se va hacia el fútbol. Selección. Jugadores. Campañas. Promociones. Activaciones. Eventos. Contenido. Publicidad. Experiencias para aficionados. Y no hay absolutamente nada raro en eso. Las marcas van detrás de la atención.</p>
+<p>El problema aparece cuando eres un deportista de atletismo, ciclismo, natación, triatlón, automovilismo, tenis o cualquier otra disciplina... y nunca desarrollaste una razón suficientemente poderosa para que una empresa también quiera invertir en ti.</p>
+<p>Durante años había una respuesta fácil: el incentivo. Pero cuando esa herramienta se vuelve más limitada, más lenta o más difícil de utilizar, aparece la verdadera prueba. Porque cuando desaparece la ventaja fiscal... solo queda tu valor.</p>
+<p>Y ahí es donde tenemos que dejar de culpar solamente al Mundial. El fútbol no tiene la culpa de atraer atención. La empresa tampoco tiene la culpa de querer invertir donde ve una oportunidad. Y el deportista tampoco debería quedarse esperando que alguien lo apoye simplemente porque entrena muchísimo.</p>
+<p>El problema es más profundo. Durante años construimos una cultura donde demasiadas veces patrocinio significaba: logo en camiseta. Publicación en Instagram. Presencia en uniforme. Y beneficio tributario. Eso no es suficiente.</p>
+<p>Porque ¿sabes cuál es el verdadero activo de un deportista? No es un certificado. Tampoco son solamente sus seguidores. Es la comunidad que representa. Es su historia. Son las personas a las que puede inspirar. Los niños que empiezan a practicar un deporte después de verlo. Las familias que cambian su percepción de lo que es posible. El contenido que puede construir junto a una empresa. Las experiencias que puede generar. Su capacidad para acercar una marca a un público al que esa empresa quiere llegar. Disciplina. Constancia. Superación. Resiliencia. Identidad. Comunidad.</p>
+<p>Eso tiene valor. Y ese valor no desaparece cuando cambia un reglamento. No desaparece cuando se termina un cupo. No desaparece porque llegó el Mundial. Eso es justamente lo que debería comercializar un deportista.</p>
+<p>Por eso el incentivo tributario no debería desaparecer. Todo lo contrario. Hay que protegerlo. Hay que administrarlo correctamente. Y hay que recuperar la confianza alrededor de él. Pero tenemos que volver a ponerlo en el lugar correcto. El incentivo es un acelerador. No es el motor.</p>
+<p>Si tú tienes una propuesta deportiva extraordinaria y además puedes ofrecer una ventaja tributaria, perfecto. Eres todavía más atractivo. Pero primero tiene que existir una razón para que una empresa quiera estar contigo. Y después viene el incentivo. No al revés.</p>
+<p>Porque una marca no debería preguntarse solamente: «¿Cuánto puedo ahorrar?». Debería preguntarse: «¿Qué podemos construir juntos?». Ahí comienza el verdadero patrocinio deportivo.</p>
+<p>Y por eso tampoco creo que esta crisis vaya a resolverse solamente aumentando el cupo. Eso puede ayudar. Agilizar procesos puede ayudar. Mejorar el reglamento puede ayudar. Pero ninguna de esas cosas soluciona por sí sola el verdadero problema. Necesitamos mejorar nuestra cultura de patrocinio.</p>
+<p>Los deportistas tenemos que profesionalizar nuestras propuestas. Los gestores tenemos que dejar de vender solamente beneficios fiscales. Las empresas tienen que aprender a mirar al deporte como una plataforma real de comunicación y conexión. Y el Estado tiene que generar confianza y reglas que permitan que todo esto funcione.</p>
+<p>Porque desarrollar el deporte no beneficia solamente al deportista. No beneficia únicamente a la empresa. Tampoco beneficia solamente al Gobierno. Nos beneficia a todos. Porque cuando una sociedad invierte en deporte no está pagando solamente entrenamientos, uniformes o viajes. Está invirtiendo en disciplina. En salud. En referentes. En sueños. En historias de superación. En comunidades.</p>
+<p>Entonces después de todo lo que ocurrió este año, quizá la pregunta equivocada sea: «¿Cuándo volverá a haber más incentivo?». La pregunta correcta es: «¿Cómo hacemos que el deporte tenga tanto valor que una empresa quiera invertir incluso sin necesitar un incentivo para convencerla?».</p>
+<p>Porque el día que logremos eso... el incentivo volverá a ser exactamente lo que siempre debió ser: una ventaja adicional. Y no nuestra única razón para existir comercialmente.</p>
+<p>¿Tú qué crees? ¿En Ecuador construimos una verdadera cultura de patrocinio deportivo... o construimos una cultura demasiado dependiente del incentivo?</p>
+</blockquote><p><strong>A cámara</strong> · Pregunta central: ¿qué tiene que cambiar para que el deporte vuelva a ser comercialmente atractivo? · Llamado: pregunta abierta en comentarios<br />
+<strong>Gancho visual:</strong> montaje rápido de campañas mundialistas, camisetas, pantallas gigantes, marcas y estadios; corte a un atleta entrenando prácticamente solo.<br />
+<strong>Texto en pantalla:</strong> EL MUNDIAL LO DEJÓ EXPUESTO.<br />
+<strong>Gancho alternativo:</strong> "El problema no es que las empresas gasten demasiado dinero en fútbol. El problema es que los otros deportes nunca aprendimos a competir por ese dinero."</p>
+
+<p><strong>Pendiente:</strong> recorte fuerte o partirlo en dos videos. Es el puente natural a la Auditoría ProMatch desde el 22.</p></div>
+</article></section></main></div>
+<div class="flot"><button class="ix-btn" title="Índice">☰</button><button class="arriba" title="Arriba">↑</button></div><div class="aviso"></div>
+<script id="datos" type="application/json">{"slug": "crisis-deporte", "total": 4}</script><script>
+const D=JSON.parse(document.getElementById('datos').textContent);
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const aviso=t=>{const a=$('.aviso');a.textContent=t;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),1800)};
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ESTADOS=['Por hacer','Grabado','Publicado'],KEY='pm-'+D.slug+'-';
+// abrir y cerrar piezas
+function abre(p,si=true){p.classList.toggle('abierta',si);$('.p-cab',p).setAttribute('aria-expanded',si)}
+$$('.p-cab').forEach(h=>{const p=h.parentElement;
+ h.addEventListener('click',e=>{if(e.target.closest('.estado'))return;abre(p,!p.classList.contains('abierta'))});
+ h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abre(p,!p.classList.contains('abierta'))}})});
+function ir(cod){const p=document.getElementById(cod.toLowerCase());if(!p)return;abre(p);p.scrollIntoView({behavior:'smooth',block:'start'});p.classList.remove('destello');void p.offsetWidth;p.classList.add('destello');history.replaceState(null,'','#'+p.id)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const p=document.getElementById(id);
+ if(p&&p.classList.contains('pieza')){e.preventDefault();ir(id);document.body.classList.remove('ix-abierto')}
+ else if(p){document.body.classList.remove('ix-abierto')}});
+const deHash=()=>{const p=location.hash&&document.getElementById(location.hash.slice(1));if(p&&p.classList.contains('pieza'))setTimeout(()=>ir(p.id),200)};deHash();addEventListener('hashchange',deHash);
+// estados
+function pinta(){let pub=0,grab=0;$$('.estado').forEach(b=>{const e=localStorage.getItem(KEY+b.dataset.cod)||'';b.dataset.e=e;b.textContent=e?ESTADOS[e==='grabado'?1:2]:ESTADOS[0];
+ if(e==='publicado')pub++;if(e==='grabado')grab++;
+ $$(`.c-card[data-cod="${b.dataset.cod}"]`).forEach(c=>c.dataset.estado=e);
+ $$(`.ix a[data-cod="${b.dataset.cod}"]`).forEach(c=>c.classList.toggle('hecho',e==='publicado'))});
+ const t=$$('.estado').length;$('.progreso i').style.width=(t?100*pub/t:0)+'%';$('.progreso small').textContent=`${pub} de ${t} publicadas · ${grab} grabadas (se guarda en este navegador)`}
+$$('.estado').forEach(b=>b.addEventListener('click',()=>{const o=['','grabado','publicado'];const i=(o.indexOf(b.dataset.e||'')+1)%3;
+ o[i]?localStorage.setItem(KEY+b.dataset.cod,o[i]):localStorage.removeItem(KEY+b.dataset.cod);pinta()}));pinta();
+
+// versiones A, B y C de cada guion
+$$('blockquote.con-versiones').forEach(q=>{let cur='';$$('p',q).forEach(p=>{const t=p.innerText.trim();let m=t.match(/^(Arranque|Cierre) ([ABC])$/);
+ if(m){cur=m[2];p.classList.add('marca','v-'+cur);p.dataset.v=cur;return}
+ if(/^Igual en las tres$/.test(t)){cur='';p.classList.add('marca');return}
+ if(cur)p.dataset.v=cur})});
+$$('.versiones button').forEach(b=>b.addEventListener('click',()=>{const w=b.parentElement,q=w.nextElementSibling;
+ $$('button',w).forEach(x=>x.classList.toggle('on',x===b));b.dataset.v?q.dataset.ver=b.dataset.v:delete q.dataset.ver}));
+// copiar
+const copia=(t,b,msg)=>navigator.clipboard.writeText(t.trim()).then(()=>{aviso(msg);if(b){b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)}});
+$$('.copiar').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.pieza');let t='';
+ if(b.dataset.que==='voz'){t=$$('.voz:not(.versiones)',p).map(x=>x.innerText.replace(/^Solo voz\s*/i,'')).join('\n\n')}
+ else{t=$$('.pie',p).map(x=>x.innerText.replace(/^Pie de publicación:\s*/,'')).join('\n')}
+ t?copia(t,b,'Copiado'):aviso('Esta pieza no tiene ese bloque')}));
+$$('.enlace').forEach(b=>b.addEventListener('click',()=>copia(location.href.split('#')[0]+'#'+b.closest('.pieza').id,b,'Enlace copiado')));
+// solo voz
+$('.voz-sw').addEventListener('click',()=>{const on=document.body.classList.toggle('solo-voz');localStorage.setItem('pm-solovoz',on?'1':'');
+ if(on)$$('.pieza:not(.oculto)').forEach(p=>abre(p));aviso(on?'Modo solo voz: solo el mensaje de cada pieza':'Guion completo')});
+if(localStorage.getItem('pm-solovoz')){document.body.classList.add('solo-voz');$$('.pieza').forEach(p=>abre(p))}
+// filtros
+let F={f:'todo',nivel:'',q:''};
+function filtra(){let n=0;$$('.pieza').forEach(p=>{let ok=true;
+ if(F.f!=='todo'){const [k,v]=F.f.split(':');ok=p.dataset[k]===v}
+ if(ok&&F.nivel)ok=(p.dataset.nivel||'').split(' ').includes(F.nivel)||(F.nivel==='5'&&p.dataset.nivel==='venta');
+ if(ok&&F.q)ok=norm(p.innerText).includes(F.q);
+ p.classList.toggle('oculto',!ok);if(ok)n++;
+ $$(`.c-card[data-cod="${p.dataset.cod}"]`).forEach(c=>c.classList.toggle('oculto',!ok));
+ $$(`.ix a[data-cod="${p.dataset.cod}"]`).forEach(c=>c.classList.toggle('oculto',!ok))});
+ const activo=F.f!=='todo'||F.nivel||F.q;const av=$('.filtro-aviso');av.classList.toggle('on',!!activo);
+ if(activo)$('span',av).textContent=`Mostrando ${n} piezas`+(F.nivel?` · nivel ${F.nivel}`:'')+(F.q?` · "${$('#buscar').value}"`:'');
+ $$('.nodo').forEach(x=>x.classList.toggle('on',x.dataset.nivel===F.nivel));$$('.loop-ley li').forEach(x=>x.classList.toggle('on',x.dataset.nivel===F.nivel));
+ if(F.q&&n)$$('.pieza:not(.oculto)').forEach(p=>abre(p))}
+$$('.f').forEach(b=>b.addEventListener('click',()=>{$$('.f').forEach(x=>x.classList.remove('on'));b.classList.add('on');F.f=b.dataset.f;filtra()}));
+$$('.nodo,.loop-ley li').forEach(x=>{const h=()=>{F.nivel=F.nivel===x.dataset.nivel?'':x.dataset.nivel;filtra();
+ if(F.nivel)aviso('Filtrando piezas del nivel '+F.nivel)};x.addEventListener('click',h);x.addEventListener('keydown',e=>{if(e.key==='Enter')h()})});
+let tq;$('#buscar').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=norm(e.target.value.trim());filtra()},180)});
+$('.filtro-aviso button').addEventListener('click',()=>{F={f:'todo',nivel:'',q:''};$('#buscar').value='';$$('.f').forEach(x=>x.classList.toggle('on',x.dataset.f==='todo'));filtra()});
+// calendario: hoy, pasado y lo próximo
+const hoy=new Date();const H=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+String(hoy.getDate()).padStart(2,'0');
+let prox=null;$$('.c-card[data-iso]').forEach(c=>{const i=c.dataset.iso;if(!i)return;if(i<H)c.classList.add('pasado');if(i===H)c.classList.add('hoy');
+ if(c.dataset.cod&&i>=H&&!prox)prox=c});
+if(prox){const p=$('.prox');p.classList.add('on');const cod=prox.dataset.cod;const tit=$('p',prox).textContent;
+ const d=new Date(prox.dataset.iso+'T12:00:00');const dias=Math.round((d-new Date(H+'T12:00:00'))/864e5);
+ $('small',p).textContent=dias===0?'Toca hoy':dias===1?'Toca mañana':`En ${dias} días · ${d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}`;
+ $('strong',p).textContent=cod+' · '+tit;$('a',p).href='#'+cod.toLowerCase();
+ const cal=$('.cal');if(cal)setTimeout(()=>cal.scrollTo({left:prox.offsetLeft-cal.offsetLeft-30,behavior:'smooth'}),400)}
+$$('.cal-nav').forEach(b=>b.addEventListener('click',()=>{const c=b.parentElement.querySelector('.cal');c.scrollBy({left:(b.classList.contains('der')?1:-1)*c.clientWidth*.8,behavior:'smooth'})}));
+// pendientes
+$$('.pendientes input').forEach(i=>{i.checked=!!localStorage.getItem('pm-'+i.dataset.k);i.addEventListener('change',()=>{i.checked?localStorage.setItem('pm-'+i.dataset.k,'1'):localStorage.removeItem('pm-'+i.dataset.k)})});
+// menú activo según la sección visible
+const secs=$$('.sec');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;
+ $$('.menu a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>io.observe(s));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target.dataset.cod;$$('.ix a[data-cod]').forEach(a=>a.classList.toggle('act',a.dataset.cod===c))}}),{rootMargin:'-30% 0px -60% 0px'});$$('.pieza').forEach(p=>io2.observe(p));
+// botones flotantes y teclado
+$('.arriba').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+$('.ix-btn').addEventListener('click',()=>document.body.classList.toggle('ix-abierto'));
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='/'){e.preventDefault();$('#buscar').focus()}if(e.key==='v')$('.voz-sw').click();if(e.key==='Escape')document.body.classList.remove('ix-abierto')});
+</script></body></html>
