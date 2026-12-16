@@ -1,0 +1,1943 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Loop de confianza · Perfil comercial · Pro Motion</title>
+<style>
+@font-face{font-family:Clash;src:url(../assets/ClashDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Clash;src:url(../assets/ClashDisplay-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Epic;src:url(../assets/GCEpicPro-ExtraBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Malevice;src:url(../assets/MaleviceInkbleed-Bold.woff2) format("woff2");font-display:swap}
+:root{--hueso:#FFFAF5;--creme:#FFEEDE;--negro:#121212;--rojo:#E61E32;--gris:#6b625a;--linea:#e8dccd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--hueso) url(../assets/tx-crema.webp) center/700px repeat;background-blend-mode:multiply;color:var(--negro);font:16.5px/1.65 Clash,-apple-system,Arial,sans-serif}
+a{color:var(--rojo)}button{font:inherit;cursor:pointer}
+.barra{position:sticky;top:0;z-index:30;background:var(--negro);color:#fff;box-shadow:0 2px 0 var(--rojo)}
+.barra-in{display:flex;align-items:center;gap:14px;padding:10px 18px;max-width:1400px;margin:0 auto}
+.barra img{height:26px;display:block}.barra .volver{color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;opacity:.85}
+.barra .volver:hover{opacity:1}
+.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.menu::-webkit-scrollbar{display:none}
+.menu a{color:#fff;text-decoration:none;font-size:14px;padding:6px 11px;border-radius:99px;white-space:nowrap;opacity:.75}
+.menu a:hover,.menu a.act{opacity:1;background:#2a2a2a}.menu a.act{background:var(--rojo)}
+.voz-sw{display:flex;align-items:center;gap:8px;background:#fff;color:var(--negro);border:0;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.voz-sw i{width:30px;height:17px;border-radius:9px;background:#ccc;position:relative;transition:.2s}
+.voz-sw i:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
+body.solo-voz .voz-sw{background:var(--rojo);color:#fff}body.solo-voz .voz-sw i{background:#fff}body.solo-voz .voz-sw i:after{left:15px;background:var(--rojo)}
+.herr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;max-width:1400px;margin:0 auto;border-top:1px solid #2a2a2a}
+.herr input{flex:1;min-width:160px;border:0;border-radius:99px;padding:7px 14px;font:inherit;font-size:14px}
+.f{border:1.5px solid #555;background:transparent;color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+.f.on{background:#fff;color:var(--negro);border-color:#fff}.f.cta{border-color:var(--rojo)}.f.cta.on{background:var(--rojo);color:#fff}
+.filtro-aviso{display:none;max-width:1400px;margin:0 auto;padding:6px 18px 10px;font-size:13px;color:#ffd5d9}
+.filtro-aviso.on{display:block}.filtro-aviso button{background:none;border:0;color:#fff;text-decoration:underline;padding:0 0 0 6px}
+.heroe{background:var(--negro);color:#fff;padding:54px 22px 46px;position:relative;overflow:hidden}
+.heroe:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--rojo);opacity:.9}
+.heroe-in{max-width:1180px;margin:0 auto;position:relative}
+.tag{display:inline-block;font-family:Malevice;text-transform:uppercase;background:var(--rojo);color:#fff;padding:2px 14px;transform:rotate(-3deg);font-size:22px;box-shadow:4px 4px 0 #000}
+.heroe h1{font-family:Epic;text-transform:uppercase;font-size:clamp(40px,7vw,86px);line-height:.95;margin:16px 0 12px;letter-spacing:.01em;max-width:13ch}
+.heroe p.sub{max-width:62ch;opacity:.85;margin:0 0 26px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:#1f1f1f;border:1px solid #333;border-radius:14px;padding:12px 18px;min-width:120px}
+.stat b{display:block;font-family:Epic;font-size:30px;line-height:1}.stat span{font-size:13px;opacity:.75}
+.prox{margin-top:22px;display:none;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;color:var(--negro);border-radius:16px;padding:14px 18px;max-width:720px;border-left:8px solid var(--rojo)}
+.prox.on{display:flex}.prox small{display:block;color:var(--gris);font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.prox strong{font-size:18px}.prox a{margin-left:auto;background:var(--negro);color:#fff;text-decoration:none;padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
+.progreso{margin-top:16px;max-width:720px}.progreso .bar{height:8px;background:#333;border-radius:9px;overflow:hidden}
+.progreso .bar i{display:block;height:100%;width:0;background:var(--rojo);transition:.4s}.progreso small{opacity:.75;font-size:13px}
+.marco{display:grid;grid-template-columns:270px 1fr;gap:34px;max-width:1400px;margin:0 auto;padding:30px 18px 120px}
+.lateral{position:sticky;top:130px;align-self:start;max-height:calc(100vh - 150px);overflow:auto;font-size:14px;padding-right:6px}
+.ix{margin-bottom:14px}.ix-s{display:block;font-weight:600;color:var(--negro);text-decoration:none;padding:4px 0;border-bottom:2px solid var(--negro);margin-bottom:4px}
+.ix a:not(.ix-s){display:flex;gap:8px;align-items:center;color:var(--negro);text-decoration:none;padding:3px 6px;border-radius:8px;line-height:1.25}
+.ix a:not(.ix-s):hover,.ix a.act{background:var(--creme)}.ix a.oculto{opacity:.3}
+.ix a.hecho:after{content:"✓";margin-left:auto;color:var(--rojo);font-weight:600}
+.ix .cod{font-size:11px;padding:2px 6px;min-width:30px}
+main{min-width:0;max-width:900px}
+.sec{margin-bottom:56px}
+.sec h2{font-family:Epic;text-transform:uppercase;font-size:clamp(28px,4vw,42px);line-height:1;margin:0 0 22px;position:relative;padding-bottom:20px}
+.sec h2:after{content:"";position:absolute;left:0;bottom:0;width:90px;height:6px;background:var(--rojo);transform:rotate(-1.5deg)}
+h3.sub{font-size:20px;margin:34px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:16px 0;display:block;overflow-x:auto;background:#fff;border-radius:12px}
+th{background:var(--negro);color:#fff;text-align:left;font-weight:600}th,td{padding:9px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr.elegida td{background:#ffe3e6}tr.elegida td:first-child{box-shadow:inset 5px 0 0 var(--rojo)}
+blockquote{margin:16px 0;padding:18px 22px;background:#fff;border-radius:14px;border:2.5px solid var(--negro);box-shadow:6px 6px 0 var(--rojo);font-size:17.5px}
+blockquote p{margin:0 0 11px}blockquote p:last-child{margin:0}
+.etq{display:inline-block;font-family:Malevice;text-transform:uppercase;background:var(--rojo);color:#fff;padding:0 12px;transform:rotate(-2deg);font-size:18px;margin-bottom:12px!important}
+hr{border:0;border-top:1px dashed #cdbfae;margin:30px 0}
+.como-tabla{margin:8px 0 20px;font-size:14px}.como-tabla summary{cursor:pointer;color:var(--gris);font-weight:600}
+/* calendario */
+.cal-wrap{position:relative;margin:18px 0 6px}
+.cal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;scrollbar-width:thin}
+.cal-nav{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:var(--negro);color:#fff;font-size:22px;line-height:1}
+.cal-nav.izq{left:-14px}.cal-nav.der{right:-14px}
+.c-mes{flex:0 0 auto;display:flex;align-items:stretch}.c-mes span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Epic;text-transform:uppercase;font-size:18px;color:var(--rojo);padding:4px 0}
+.c-card{flex:0 0 190px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:16px;padding:14px;text-decoration:none;color:var(--negro);border:2px solid var(--negro);position:relative;transition:transform .15s,box-shadow .15s}
+a.c-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--rojo)}
+.c-card.video{border-top:8px solid var(--rojo)}.c-card.carrusel{border-top:8px solid var(--negro)}
+.c-card.pausa{background:transparent;border:2px dashed #bfb0a0;flex-basis:150px;color:var(--gris)}
+.c-card.hoy{outline:3px solid var(--rojo);outline-offset:3px}.c-card.pasado{opacity:.55}
+.c-card.oculto{opacity:.15}
+.c-dia b{font-family:Epic;font-size:34px;line-height:1;margin-right:6px}.c-dia small{text-transform:uppercase;font-weight:600;font-size:12px;letter-spacing:.06em}
+.c-txt p{margin:6px 0 4px;font-weight:600;line-height:1.25;font-size:14.5px}.c-txt small{font-size:12px;color:var(--gris);line-height:1.3;display:block}
+.c-card .punto{position:absolute;top:12px;right:12px;width:12px;height:12px;border-radius:50%;border:2px solid #bbb}
+.c-card[data-estado="grabado"] .punto{background:#f3b33d;border-color:#f3b33d}.c-card[data-estado="publicado"] .punto{background:#1f9d55;border-color:#1f9d55}
+.leyenda-cal{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gris)}.leyenda-cal i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+/* códigos */
+.cod{display:inline-flex;justify-content:center;align-items:center;font-weight:600;font-size:13px;border-radius:8px;padding:3px 8px;color:#fff;background:var(--negro)}
+.cod.video{background:var(--rojo)}.cod.otro{background:var(--gris)}
+/* piezas */
+.pieza{background:#fff;border-radius:18px;border:2px solid var(--negro);margin:14px 0;overflow:hidden;transition:box-shadow .2s}
+.pieza.abierta{box-shadow:7px 7px 0 var(--negro)}.pieza.oculto{display:none}.pieza.destello{animation:dest 1.4s}
+@keyframes dest{0%{box-shadow:0 0 0 6px var(--rojo)}100%{box-shadow:0 0 0 0 transparent}}
+.p-cab{display:flex;gap:14px;align-items:center;padding:16px 18px;cursor:pointer}
+.p-cab .cod{font-size:16px;min-width:46px;padding:8px}
+.p-tit{flex:1;min-width:0}.p-tit h3{margin:0 0 6px;font-size:19px;line-height:1.25}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--creme)}
+.chip.cta{background:var(--negro);color:#fff}.chip.nivel{background:#ffe3e6}
+.estado{border:2px solid var(--negro);background:#fff;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.estado[data-e="grabado"]{background:#f3b33d;border-color:#f3b33d}.estado[data-e="publicado"]{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.flecha{width:12px;height:12px;border-right:3px solid var(--negro);border-bottom:3px solid var(--negro);transform:rotate(45deg);transition:.2s;margin:0 4px 4px}
+.pieza.abierta .flecha{transform:rotate(-135deg);margin-bottom:-4px}
+.p-acc,.cuerpo{display:none}.pieza.abierta .p-acc{display:flex}.pieza.abierta .cuerpo{display:block}
+.p-acc{gap:8px;flex-wrap:wrap;padding:0 18px 4px}
+.btn{border:2px solid var(--negro);background:var(--creme);border-radius:99px;padding:5px 13px;font-size:13px;font-weight:600}
+.btn:hover{background:var(--negro);color:#fff}.btn.ok{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.cuerpo{padding:8px 20px 22px;border-top:1px dashed var(--linea);margin-top:12px}
+.laminas{counter-reset:l;list-style:none;padding:0}.laminas>li{counter-increment:l;position:relative;padding:12px 14px 12px 54px;margin:8px 0;background:var(--hueso);border-radius:12px;border:1.5px solid var(--linea)}
+.laminas>li:before{content:counter(l);position:absolute;left:12px;top:11px;width:30px;height:30px;border-radius:8px;background:var(--negro);color:#fff;font-weight:600;display:grid;place-items:center;font-size:14px}
+.laminas>li:first-child:before{background:var(--rojo)}
+.idea{background:var(--creme);padding:12px 16px;border-radius:12px;font-size:17px}
+.pie{background:var(--hueso);border-left:5px solid var(--negro);padding:10px 14px;border-radius:0 10px 10px 0}
+body.solo-voz .cuerpo>*:not(.voz){display:none}body.solo-voz .cuerpo{border:0}
+body.solo-voz .pieza .p-acc .btn:not([data-que="voz"]){display:none}
+/* loop */
+.loop{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:26px;align-items:center;margin:18px 0}
+.loop svg{width:100%;height:auto}.aro{fill:none;stroke:var(--negro);stroke-width:3;stroke-dasharray:6 8}
+.flechita{fill:none;stroke:var(--rojo);stroke-width:5;stroke-linecap:round}
+.nodo{cursor:pointer}.nodo circle{fill:#fff;stroke:var(--negro);stroke-width:3;transition:.2s}
+.nodo .n{font-family:Epic;font-size:28px;text-anchor:middle;fill:var(--negro)}
+.nodo:hover circle,.nodo.on circle{fill:var(--rojo);stroke:var(--rojo)}.nodo:hover .n,.nodo.on .n{fill:#fff}
+.centro{font-family:Epic;font-size:38px;text-anchor:middle}.centro2{font-size:13px;text-anchor:middle;fill:var(--gris)}
+.loop-ley{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.loop-ley li{background:#fff;border:1.5px solid var(--linea);border-radius:12px;padding:9px 13px;cursor:pointer}
+.loop-ley li.on{border-color:var(--rojo);box-shadow:4px 4px 0 var(--rojo)}
+.loop-ley b{display:block}.loop-ley span{font-size:14px;color:var(--gris)}
+/* pendientes */
+.pendientes{list-style:none;padding:0;display:grid;gap:8px}
+.pendientes label{display:grid;grid-template-columns:26px 170px 1fr;gap:4px 12px;background:#fff;border:1.5px solid var(--linea);border-radius:14px;padding:12px 14px;cursor:pointer;align-items:start}
+.pendientes li.fuerte label{border-color:var(--negro);border-width:2px}
+.pendientes input{width:20px;height:20px;accent-color:var(--rojo);margin-top:2px}
+.pendientes .cuando{font-weight:600}.pendientes small{grid-column:3;color:var(--gris)}
+.pendientes input:checked~span,.pendientes input:checked~small{text-decoration:line-through;opacity:.5}
+/* botones flotantes */
+.flot{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:40}
+.flot button,.flot a{width:50px;height:50px;border-radius:50%;border:0;background:var(--negro);color:#fff;font-size:20px;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.flot .ix-btn{display:none;background:var(--rojo)}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--negro);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;transition:.3s;z-index:50}
+.aviso.on{transform:translateX(-50%)}
+@media(max-width:1000px){.marco{grid-template-columns:1fr}.lateral{display:none;position:fixed;inset:0;top:0;max-height:none;z-index:60;background:var(--hueso);padding:22px 22px 90px}
+ body.ix-abierto .lateral{display:block}.flot .ix-btn{display:grid}}
+@media(max-width:700px){body{font-size:16px}.barra-in{gap:10px;padding:8px 12px}.barra img{height:20px}.voz-sw{padding:6px 10px}.voz-sw span{display:none}
+ .herr{padding:8px 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.herr::-webkit-scrollbar{display:none}.herr input{min-width:150px;flex:0 0 150px}.f{white-space:nowrap}
+ .barra .volver{display:none}.heroe:before{width:260px;height:260px;right:-120px;top:-60px}
+ .stats{display:grid;grid-template-columns:1fr 1fr}.stat{min-width:0}.stat b{font-size:22px}.prox a{margin-left:0}.heroe{padding:40px 16px 34px}.marco{padding:22px 12px 120px}
+ .loop{grid-template-columns:1fr}.loop svg{max-width:300px;margin:0 auto}
+ .p-cab{flex-wrap:wrap;gap:10px;padding:14px}.p-tit{flex-basis:calc(100% - 70px)}.p-tit h3{font-size:17px}.estado{margin-left:60px}
+ .cuerpo{padding:6px 14px 18px}blockquote{padding:14px 16px;font-size:16.5px}
+ .pendientes label{grid-template-columns:26px 1fr}.pendientes .que,.pendientes small{grid-column:2}
+ .cal-nav{display:none}.c-card{flex-basis:170px}}
+@media print{.barra,.flot,.lateral,.p-acc,.estado{display:none!important}.cuerpo{display:block!important}.marco{display:block}}
+</style></head><body>
+<div class="barra"><div class="barra-in"><a href="../" title="Todas las estrategias"><img src="../assets/logo-blanco.png" alt="Pro Motion"></a>
+<a class="volver" href="../">← Estrategias</a><nav class="menu"><a href="#s-la-idea-en-simple">La idea en simple</a><a href="#s-calendario">Calendario</a><a href="#s-guiones-de-video">Guiones de video</a><a href="#s-carruseles-mensaje-lamina-por-lamina">Carruseles</a><a href="#s-serie-sin-canva-sin-disenador-del-18-al-27-de-en">Serie &quot;Sin Canva, sin diseñador&quot;</a><a href="#s-nivel-6-como-se-cierra-el-loop">Nivel 6: cómo se cierra el loop</a><a href="#s-lo-que-tiene-que-estar-listo-y-cuando">Lo que tiene que estar listo, y cuándo</a><a href="#s-como-se-escribio">Cómo se escribió</a></nav>
+<button class="voz-sw" title="Tecla V"><i></i><span>Solo voz</span></button></div>
+<div class="herr"><input id="buscar" type="search" placeholder="Buscar en guiones y carruseles (tecla /)"><button class="f on" data-f="todo">Todo</button><button class="f" data-f="tipo:video">Videos</button><button class="f" data-f="tipo:carrusel">Carruseles</button><button class="f cta" data-f="cta:CREAR">CREAR</button><button class="f cta" data-f="cta:INFORME">INFORME</button><button class="f cta" data-f="cta:PERFIL">PERFIL</button></div>
+<div class="filtro-aviso"><span></span><button>Quitar filtros</button></div></div>
+<header class="heroe"><div class="heroe-in"><span class="tag">Perfil comercial</span><h1>Loop de confianza</h1><p class="sub">Pro Motion Sport Marketing · estrategia de contenido para atraer deportistas · arranca el miércoles 16 de diciembre de 2026</p>
+<div class="stats"><div class="stat"><b>14</b><span>videos</span></div><div class="stat"><b>8</b><span>carruseles</span></div>
+<div class="stat"><b>16 dic → 27 ene</b><span>calendario</span></div><div class="stat"><b>CREAR · INFORME · PERFIL</b><span>palabras de llamado</span></div></div>
+<div class="prox"><div><small></small><strong></strong></div><a href="#">Ver la pieza</a></div>
+<div class="progreso"><div class="bar"><i></i></div><small></small></div></div></header>
+<div class="marco"><aside class="lateral"><div class="ix"><a class="ix-s" href="#s-la-idea-en-simple">La idea en simple</a></div><div class="ix"><a class="ix-s" href="#s-calendario">Calendario</a></div><div class="ix"><a class="ix-s" href="#s-guiones-de-video">Guiones de video</a><a href="#v1" data-cod="V1"><span class="cod video">V1</span>&quot;No le mandes ese PDF a una marca&quot;</a><a href="#v2" data-cod="V2"><span class="cod video">V2</span>&quot;Mismos resultados, solo uno recibió respuesta&quot;</a><a href="#v3" data-cod="V3"><span class="cod video">V3</span>&quot;Publicidad gratis&quot;</a><a href="#v4" data-cod="V4"><span class="cod video">V4</span>&quot;Tu marca se enteró el lunes&quot;</a><a href="#v5" data-cod="V5"><span class="cod video">V5</span>&quot;Tus logros, en idioma de marca&quot;</a><a href="#v6" data-cod="V6"><span class="cod video">V6</span>&quot;Cómo te ve hoy una marca&quot;</a><a href="#v7" data-cod="V7"><span class="cod video">V7</span>&quot;Once horas para un podio&quot; (Luis)</a><a href="#v8" data-cod="V8"><span class="cod video">V8</span>&quot;¿Me consiguen auspicio?&quot;</a><a href="#v9" data-cod="V9"><span class="cod video">V9</span>&quot;Esto reemplaza a tu PDF&quot;</a><a href="#v10" data-cod="V10"><span class="cod video">V10</span>&quot;Tu informe, vivo todo el año&quot; (apertura)</a></div><div class="ix"><a class="ix-s" href="#s-carruseles-mensaje-lamina-por-lamina">Carruseles</a><a href="#c1" data-cod="C1"><span class="cod carrusel">C1</span>&quot;No le mandes ese PDF a una marca&quot;</a><a href="#c2" data-cod="C2"><span class="cod carrusel">C2</span>&quot;Si yo fuera tu auspiciante, te dejaría en visto&quot;</a><a href="#c3" data-cod="C3"><span class="cod carrusel">C3</span>&quot;Le vendiste zapatillas a una marca sin saberlo&quot;</a><a href="#c4" data-cod="C4"><span class="cod carrusel">C4</span>&quot;7 respuestas que una marca busca en tu perfil&quot;</a><a href="#c5" data-cod="C5"><span class="cod carrusel">C5</span>&quot;Seis provincias lo ven en persona&quot; (Luis)</a><a href="#c6" data-cod="C6"><span class="cod carrusel">C6</span>&quot;Qué pasó después del ¿Cuándo nos reunimos?&quot;</a></div><div class="ix"><a class="ix-s" href="#s-serie-sin-canva-sin-disenador-del-18-al-27-de-en">Serie &quot;Sin Canva, sin diseñador&quot;</a><a href="#s1" data-cod="S1"><span class="cod video">S1</span>&quot;Tu portafolio dejó de decir la verdad en marzo&quot;</a><a href="#s2" data-cod="S2"><span class="cod carrusel">S2</span>&quot;Si fuera deportista, así armaría mi propuesta 2027&quot;</a><a href="#s3" data-cod="S3"><span class="cod video">S3</span>&quot;Lo primero que haría no es abrir Canva&quot;</a><a href="#s4" data-cod="S4"><span class="cod video">S4</span>&quot;Así se arma tu perfil en Pro Motion&quot;</a><a href="#s5" data-cod="S5"><span class="cod carrusel">S5</span>&quot;Tu portafolio en Canva o tu perfil vivo&quot;</a><a href="#s6" data-cod="S6"><span class="cod video">S6</span>&quot;¿Y por qué no lo hago yo en Canva?&quot;</a></div><div class="ix"><a class="ix-s" href="#s-nivel-6-como-se-cierra-el-loop">Nivel 6: cómo se cierra el loop</a></div><div class="ix"><a class="ix-s" href="#s-lo-que-tiene-que-estar-listo-y-cuando">Lo que tiene que estar listo, y cuándo</a></div><div class="ix"><a class="ix-s" href="#s-como-se-escribio">Cómo se escribió</a></div></aside><main><section id="s-la-idea-en-simple" class="sec"><h2><span>1. La idea en simple</span></h2><p>Un embudo termina cuando el deportista compra. Un loop no termina ahí: lo que pasa después de la compra (el perfil publicado, la marca que recibió el aviso a tiempo, la pregunta que hizo en la reunión) se convierte en el contenido que atrae al siguiente deportista. Cada vuelta alimenta a la que sigue.</p>
+<p>No es una idea nuestra. McKinsey lo planteó en 2009 como el "loop de lealtad": la experiencia después de la compra decide si la persona vuelve y a quién se lo recomienda. HubSpot lo actualizó en 2025 con su modelo de Loop Marketing, que reemplaza el embudo lineal por un ciclo que aprende de sus propios resultados. Nosotros lo adaptamos a lo que vende Pro Motion, que en el fondo es confianza: un deportista no paga por un perfil hasta que confía en que sabemos cómo lo lee una marca.</p>
+<p>Por eso el loop no se ordena por etapas de venta, sino por <strong>niveles de confianza</strong>. Cada pieza le habla a uno solo y busca subir al deportista un escalón.</p><div class="loop"><svg viewBox="0 0 400 400" aria-hidden="false">
+<circle cx="200" cy="200" r="145" class="aro"/><path d="M200 55 a145 145 0 0 1 125 72" class="flechita"/>
+<text x="200" y="192" class="centro">LOOP</text><text x="200" y="220" class="centro2">toca un nivel</text><g class="nodo" data-nivel="1" tabindex="0" role="button" aria-label="Filtrar nivel 1: Me habla a mí"><circle cx="200" cy="55" r="34"/><text x="200" y="64" class="n">1</text></g><g class="nodo" data-nivel="2" tabindex="0" role="button" aria-label="Filtrar nivel 2: Sabe de lo que habla"><circle cx="326" cy="128" r="34"/><text x="326" y="136" class="n">2</text></g><g class="nodo" data-nivel="3" tabindex="0" role="button" aria-label="Filtrar nivel 3: Me ayudó sin cobrarme"><circle cx="326" cy="272" r="34"/><text x="326" y="282" class="n">3</text></g><g class="nodo" data-nivel="4" tabindex="0" role="button" aria-label="Filtrar nivel 4: Le funciona a gente como yo"><circle cx="200" cy="345" r="34"/><text x="200" y="354" class="n">4</text></g><g class="nodo" data-nivel="5" tabindex="0" role="button" aria-label="Filtrar nivel 5: Quiero entrar"><circle cx="74" cy="273" r="34"/><text x="74" y="282" class="n">5</text></g><g class="nodo" data-nivel="6" tabindex="0" role="button" aria-label="Filtrar nivel 6: Lo cuento"><circle cx="74" cy="127" r="34"/><text x="74" y="136" class="n">6</text></g></svg>
+<ol class="loop-ley"><li data-nivel="1"><b>1. Me habla a mí</b><span>&quot;Eso me pasa.&quot;</span></li><li data-nivel="2"><b>2. Sabe de lo que habla</b><span>&quot;Nunca lo había visto desde el lado de la marca.&quot;</span></li><li data-nivel="3"><b>3. Me ayudó sin cobrarme</b><span>&quot;Esto me sirve aunque no le pague.&quot;</span></li><li data-nivel="4"><b>4. Le funciona a gente como yo</b><span>&quot;A él le sirvió, y tiene menos seguidores que yo.&quot;</span></li><li data-nivel="5"><b>5. Quiero entrar</b><span>&quot;¿Cómo me inscribo?&quot;</span></li><li data-nivel="6"><b>6. Lo cuento</b><span>&quot;Mira mi perfil.&quot;</span></li></ol></div><details class="como-tabla"><summary>Ver la tabla completa</summary><table>
+<thead>
+<tr>
+<th>Nivel de confianza</th>
+<th>Lo que piensa el deportista</th>
+<th>Lo que le damos</th>
+<th>Qué medimos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>1. Me habla a mí</strong></td>
+<td>"Eso me pasa."</td>
+<td>Una situación en la que se reconoce y una creencia que se cae</td>
+<td>Compartidos y guardados</td>
+</tr>
+<tr class="elegida"><td><strong>2. Sabe de lo que habla</strong></td>
+<td>"Nunca lo había visto desde el lado de la marca."</td>
+<td>El porqué, contado desde los ojos de la marca</td>
+<td>Comentarios con opinión</td>
+</tr>
+<tr class="elegida"><td><strong>3. Me ayudó sin cobrarme</strong></td>
+<td>"Esto me sirve aunque no le pague."</td>
+<td>Algo útil y gratis: el Diagnosticador, una lista para guardar</td>
+<td>Comentarios con PERFIL y diagnósticos hechos</td>
+</tr>
+<tr class="elegida"><td><strong>4. Le funciona a gente como yo</strong></td>
+<td>"A él le sirvió, y tiene menos seguidores que yo."</td>
+<td>Casos reales, un perfil por dentro, respuestas honestas</td>
+<td>Mensajes y conversaciones por WhatsApp</td>
+</tr>
+<tr class="elegida"><td><strong>5. Quiero entrar</strong></td>
+<td>"¿Cómo me inscribo?"</td>
+<td>La oferta clara: qué incluye, precio, cupos y fecha</td>
+<td>Inscripciones</td>
+</tr>
+<tr class="elegida"><td><strong>6. Lo cuento</strong></td>
+<td>"Mira mi perfil."</td>
+<td>Su perfil vivo, el aviso a tiempo a su marca, el informe del mes</td>
+<td>Renovaciones, perfiles compartidos y referidos</td>
+</tr>
+</tbody>
+</table></details><p>El nivel 6 es el que cierra el círculo. Cada deportista que comparte su perfil se lo muestra a otros deportistas que todavía están en el nivel 1, y cada cosa que le pasa con una marca se vuelve un caso para el nivel 4.</p><h3 class="sub">Cómo se alimenta el loop desde la primera semana</h3><p>Todavía no hay suscriptores, así que la primera vuelta se alimenta con lo que ya tenemos y con lo que la audiencia nos va contando:</p>
+<ul>
+<li><strong>Comentarios → próximos videos.</strong> Los llamados de los niveles 1 y 2 piden una respuesta concreta (cuántas marcas contaste, cuál duda crees que tiene la marca, cuándo compites). Esas respuestas se vuelven el material de las piezas siguientes.</li>
+<li><strong>Diagnósticos → temas.</strong> Las dudas que más se repiten en el Diagnosticador nos dicen de qué hablar. Se usan como temas, nunca como estadística publicada.</li>
+<li><strong>Clientes actuales → prueba.</strong> Luis Cross y los demás deportistas con perfil sostienen el nivel 4, siempre con su permiso.</li>
+<li><strong>Suscriptores → nueva vuelta.</strong> Desde el primer perfil publicado, cada uno se vuelve una pieza de nivel 6 que regresa al nivel 1.</li>
+</ul><h3 class="sub">Reglas que aplican a todas las piezas</h3><p>Cada dato pasa por el "¿y eso qué?" hasta llegar a plata, oportunidades, respeto o tiempo.<br />
+- Ninguna pieza promete auspicios. La decisión siempre es de la marca.<br />
+- Fuente de datos: "datos de Pro Motion Sport Marketing a diciembre de 2026".<br />
+- Sin hashtags y sin jerga de un solo deporte (salvo cuando hablamos de Luis y su disciplina).<br />
+- Mostramos el qué y el resultado, nunca cómo medimos ni la plantilla.<br />
+- En los videos de deportistas no se muestran logos de marcas en primer plano.</p></section><section id="s-calendario" class="sec"><h2><span>2. Calendario</span></h2><p><strong>El cambio de dirección:</strong> arrancamos con lo que está pasando ahora mismo. Se termina el año, los deportistas necesitan mostrar sus resultados, la mayoría lo hace mal y muchas marcas ya están decidiendo su 2027. Por eso V1 y V2 nombran esa necesidad, muestran la diferencia y venden desde el primer día con un llamado claro. Las piezas que vienen después (reconocerse, entender a la marca, el Diagnosticador, los casos) sostienen esa venta y alimentan el loop.</p><div class="cal-wrap"><button class="cal-nav izq" aria-label="Anterior">‹</button><div class="cal"><div class="c-mes"><span>diciembre 2026</span></div><a class="c-card video" href="#v1" data-cod="V1" data-iso="2026-12-16" data-nivel="venta" data-cta="INFORME" data-tipo="video">
+ <div class="c-dia"><b>16</b><small>mié</small></div><div class="c-txt"><span class="cod video">V1</span><p>&quot;No le mandes ese PDF a una marca&quot;</p>
+ <small>Daniel a cámara · INFORME</small></div><i class="punto"></i></a><a class="c-card carrusel" href="#c1" data-cod="C1" data-iso="2026-12-17" data-nivel="3" data-cta="INFORME" data-tipo="carrusel">
+ <div class="c-dia"><b>17</b><small>jue</small></div><div class="c-txt"><span class="cod carrusel">C1</span><p>&quot;No le mandes ese PDF a una marca&quot;</p>
+ <small>Carrusel tipográfico · INFORME</small></div><i class="punto"></i></a><a class="c-card video" href="#v2" data-cod="V2" data-iso="2026-12-18" data-nivel="venta" data-cta="PERFIL" data-tipo="video">
+ <div class="c-dia"><b>18</b><small>vie</small></div><div class="c-txt"><span class="cod video">V2</span><p>&quot;Mismos resultados, solo uno recibió respuesta&quot;</p>
+ <small>Daniel a cámara · PERFIL</small></div><i class="punto"></i></a><a class="c-card carrusel" href="#c2" data-cod="C2" data-iso="2026-12-19" data-nivel="2" data-cta="" data-tipo="carrusel">
+ <div class="c-dia"><b>19</b><small>sáb</small></div><div class="c-txt"><span class="cod carrusel">C2</span><p>&quot;Si yo fuera tu auspiciante, te dejaría en visto&quot;</p>
+ <small>Carrusel tipo chat</small></div><i class="punto"></i></a><a class="c-card video" href="#v3" data-cod="V3" data-iso="2026-12-21" data-nivel="1" data-cta="" data-tipo="video">
+ <div class="c-dia"><b>21</b><small>lun</small></div><div class="c-txt"><span class="cod video">V3</span><p>&quot;Publicidad gratis&quot;</p>
+ <small>Daniel a cámara · comentar el número</small></div><i class="punto"></i></a><a class="c-card carrusel" href="#c3" data-cod="C3" data-iso="2026-12-22" data-nivel="1" data-cta="" data-tipo="carrusel">
+ <div class="c-dia"><b>22</b><small>mar</small></div><div class="c-txt"><span class="cod carrusel">C3</span><p>&quot;Le vendiste zapatillas a una marca sin saberlo&quot;</p>
+ <small>Carrusel con personajes</small></div><i class="punto"></i></a><a class="c-card video" href="#v4" data-cod="V4" data-iso="2026-12-23" data-nivel="2" data-cta="" data-tipo="video">
+ <div class="c-dia"><b>23</b><small>mié</small></div><div class="c-txt"><span class="cod video">V4</span><p>&quot;Tu marca se enteró el lunes&quot;</p>
+ <small>Daniel a cámara con pantallas</small></div><i class="punto"></i></a><div class="c-card pausa" data-iso=""><div class="c-dia"><small>24 al 27 dic</small></div><div class="c-txt"><p>Pausa de Navidad, solo historias</p><small></small></div></div><a class="c-card video" href="#v5" data-cod="V5" data-iso="2026-12-28" data-nivel="3" data-cta="PERFIL" data-tipo="video">
+ <div class="c-dia"><b>28</b><small>lun</small></div><div class="c-txt"><span class="cod video">V5</span><p>&quot;Tus logros, en idioma de marca&quot;</p>
+ <small>Motion ilustrativo · PERFIL</small></div><i class="punto"></i></a><a class="c-card carrusel" href="#c4" data-cod="C4" data-iso="2026-12-29" data-nivel="3" data-cta="PERFIL" data-tipo="carrusel">
+ <div class="c-dia"><b>29</b><small>mar</small></div><div class="c-txt"><span class="cod carrusel">C4</span><p>&quot;7 respuestas que una marca busca en tu perfil&quot;</p>
+ <small>Carrusel tipográfico · PERFIL</small></div><i class="punto"></i></a><div class="c-card pausa" data-iso="2026-12-30"><div class="c-dia"><small>30 dic al 3 ene</small></div><div class="c-txt"><p>Pausa de fin de año, solo historias</p><small></small></div></div><div class="c-mes"><span>enero 2027</span></div><a class="c-card video" href="#v6" data-cod="V6" data-iso="2027-01-04" data-nivel="3" data-cta="PERFIL" data-tipo="video">
+ <div class="c-dia"><b>4</b><small>lun</small></div><div class="c-txt"><span class="cod video">V6</span><p>&quot;Cómo te ve hoy una marca&quot;</p>
+ <small>A cámara con pantalla · PERFIL</small></div><i class="punto"></i></a><a class="c-card video" href="#v7" data-cod="V7" data-iso="2027-01-06" data-nivel="4" data-cta="PERFIL" data-tipo="video">
+ <div class="c-dia"><b>6</b><small>mié</small></div><div class="c-txt"><span class="cod video">V7</span><p>&quot;Once horas para un podio&quot; (Luis)</p>
+ <small>Voz sobre video real · PERFIL</small></div><i class="punto"></i></a><a class="c-card carrusel" href="#c5" data-cod="C5" data-iso="2027-01-07" data-nivel="4" data-cta="PERFIL" data-tipo="carrusel">
+ <div class="c-dia"><b>7</b><small>jue</small></div><div class="c-txt"><span class="cod carrusel">C5</span><p>&quot;Seis provincias lo ven en persona&quot; (Luis)</p>
+ <small>Carrusel fotográfico · PERFIL</small></div><i class="punto"></i></a><a class="c-card video" href="#v8" data-cod="V8" data-iso="2027-01-08" data-nivel="4" data-cta="" data-tipo="video">
+ <div class="c-dia"><b>8</b><small>vie</small></div><div class="c-txt"><span class="cod video">V8</span><p>&quot;¿Me consiguen auspicio?&quot;</p>
+ <small>A cámara respondiendo un comentario</small></div><i class="punto"></i></a><a class="c-card video" href="#v9" data-cod="V9" data-iso="2027-01-11" data-nivel="4" data-cta="PERFIL" data-tipo="video">
+ <div class="c-dia"><b>11</b><small>lun</small></div><div class="c-txt"><span class="cod video">V9</span><p>&quot;Esto reemplaza a tu PDF&quot;</p>
+ <small>Grabación de pantalla · PERFIL</small></div><i class="punto"></i></a><a class="c-card carrusel" href="#c6" data-cod="C6" data-iso="2027-01-12" data-nivel="4 5" data-cta="PERFIL" data-tipo="carrusel">
+ <div class="c-dia"><b>12</b><small>mar</small></div><div class="c-txt"><span class="cod carrusel">C6</span><p>&quot;Qué pasó después del ¿Cuándo nos reunimos?&quot;</p>
+ <small>Carrusel ilustrativo · PERFIL</small></div><i class="punto"></i></a><a class="c-card video" href="#v10" data-cod="V10" data-iso="2027-01-14" data-nivel="5" data-cta="" data-tipo="video">
+ <div class="c-dia"><b>14</b><small>jue</small></div><div class="c-txt"><span class="cod video">V10</span><p>&quot;Tu informe, vivo todo el año&quot; (apertura)</p>
+ <small>Daniel a cámara</small></div><i class="punto"></i></a><a class="c-card video" href="#s1" data-cod="S1" data-iso="2027-01-18" data-nivel="1 2" data-cta="CREAR" data-tipo="video">
+ <div class="c-dia"><b>18</b><small>lun</small></div><div class="c-txt"><span class="cod video">S1</span><p>&quot;Tu portafolio dejó de decir la verdad en marzo&quot;</p>
+ <small>Daniel a cámara · CREAR</small></div><i class="punto"></i></a><a class="c-card carrusel" href="#s2" data-cod="S2" data-iso="2027-01-19" data-nivel="3" data-cta="CREAR" data-tipo="carrusel">
+ <div class="c-dia"><b>19</b><small>mar</small></div><div class="c-txt"><span class="cod carrusel">S2</span><p>&quot;Si fuera deportista, así armaría mi propuesta 2027&quot;</p>
+ <small>Carrusel foto + tarjeta · CREAR</small></div><i class="punto"></i></a><a class="c-card video" href="#s3" data-cod="S3" data-iso="2027-01-20" data-nivel="3" data-cta="CREAR" data-tipo="video">
+ <div class="c-dia"><b>20</b><small>mié</small></div><div class="c-txt"><span class="cod video">S3</span><p>&quot;Lo primero que haría no es abrir Canva&quot;</p>
+ <small>Daniel a cámara · CREAR</small></div><i class="punto"></i></a><a class="c-card video" href="#s4" data-cod="S4" data-iso="2027-01-22" data-nivel="4" data-cta="CREAR" data-tipo="video">
+ <div class="c-dia"><b>22</b><small>vie</small></div><div class="c-txt"><span class="cod video">S4</span><p>&quot;Así se arma tu perfil en Pro Motion&quot;</p>
+ <small>Grabación de pantalla · CREAR</small></div><i class="punto"></i></a><a class="c-card carrusel" href="#s5" data-cod="S5" data-iso="2027-01-25" data-nivel="4" data-cta="CREAR" data-tipo="carrusel">
+ <div class="c-dia"><b>25</b><small>lun</small></div><div class="c-txt"><span class="cod carrusel">S5</span><p>&quot;Tu portafolio en Canva o tu perfil vivo&quot;</p>
+ <small>Carrusel comparativo · CREAR</small></div><i class="punto"></i></a><a class="c-card video" href="#s6" data-cod="S6" data-iso="2027-01-27" data-nivel="4 5" data-cta="CREAR" data-tipo="video">
+ <div class="c-dia"><b>27</b><small>mié</small></div><div class="c-txt"><span class="cod video">S6</span><p>&quot;¿Y por qué no lo hago yo en Canva?&quot;</p>
+ <small>A cámara respondiendo un comentario · CREAR</small></div><i class="punto"></i></a><div class="c-card pausa" data-iso=""><div class="c-dia"><small>Desde el primer suscriptor</small></div><div class="c-txt"><p>Piezas de nivel 6 (ver sección 5)</p><small>Mixto</small></div></div></div><button class="cal-nav der" aria-label="Siguiente">›</button></div><details class="como-tabla"><summary>Ver como tabla</summary><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Pieza</th>
+<th>Nivel</th>
+<th>Formato · llamado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>Mié 16 dic</strong></td>
+<td>V1 · "No le mandes ese PDF a una marca"</td>
+<td>Necesidad → oferta</td>
+<td>Daniel a cámara · INFORME</td>
+</tr>
+<tr>
+<td>Jue 17 dic</td>
+<td>C1 · "No le mandes ese PDF a una marca"</td>
+<td>3</td>
+<td>Carrusel tipográfico · INFORME</td>
+</tr>
+<tr class="elegida"><td><strong>Vie 18 dic</strong></td>
+<td>V2 · "Mismos resultados, solo uno recibió respuesta"</td>
+<td>Diferencia → oferta</td>
+<td>Daniel a cámara · PERFIL</td>
+</tr>
+<tr>
+<td>Sáb 19 dic</td>
+<td>C2 · "Si yo fuera tu auspiciante, te dejaría en visto"</td>
+<td>2</td>
+<td>Carrusel tipo chat</td>
+</tr>
+<tr>
+<td>Lun 21 dic</td>
+<td>V3 · "Publicidad gratis"</td>
+<td>1</td>
+<td>Daniel a cámara · comentar el número</td>
+</tr>
+<tr>
+<td>Mar 22 dic</td>
+<td>C3 · "Le vendiste zapatillas a una marca sin saberlo"</td>
+<td>1</td>
+<td>Carrusel con personajes</td>
+</tr>
+<tr>
+<td>Mié 23 dic</td>
+<td>V4 · "Tu marca se enteró el lunes"</td>
+<td>2</td>
+<td>Daniel a cámara con pantallas</td>
+</tr>
+<tr>
+<td>24 al 27 dic</td>
+<td>Pausa de Navidad, solo historias</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lun 28 dic</td>
+<td>V5 · "Tus logros, en idioma de marca"</td>
+<td>3</td>
+<td>Motion ilustrativo · PERFIL</td>
+</tr>
+<tr>
+<td>Mar 29 dic</td>
+<td>C4 · "7 respuestas que una marca busca en tu perfil"</td>
+<td>3</td>
+<td>Carrusel tipográfico · PERFIL</td>
+</tr>
+<tr>
+<td>30 dic al 3 ene</td>
+<td>Pausa de fin de año, solo historias</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lun 4 ene</td>
+<td>V6 · "Cómo te ve hoy una marca"</td>
+<td>3</td>
+<td>A cámara con pantalla · PERFIL</td>
+</tr>
+<tr>
+<td>Mié 6 ene</td>
+<td>V7 · "Once horas para un podio" (Luis)</td>
+<td>4</td>
+<td>Voz sobre video real · PERFIL</td>
+</tr>
+<tr>
+<td>Jue 7 ene</td>
+<td>C5 · "Seis provincias lo ven en persona" (Luis)</td>
+<td>4</td>
+<td>Carrusel fotográfico · PERFIL</td>
+</tr>
+<tr>
+<td>Vie 8 ene</td>
+<td>V8 · "¿Me consiguen auspicio?"</td>
+<td>4</td>
+<td>A cámara respondiendo un comentario</td>
+</tr>
+<tr>
+<td>Lun 11 ene</td>
+<td>V9 · "Esto reemplaza a tu PDF"</td>
+<td>4</td>
+<td>Grabación de pantalla · PERFIL</td>
+</tr>
+<tr>
+<td>Mar 12 ene</td>
+<td>C6 · "Qué pasó después del ¿Cuándo nos reunimos?"</td>
+<td>4→5</td>
+<td>Carrusel ilustrativo · PERFIL</td>
+</tr>
+<tr>
+<td>Jue 14 ene</td>
+<td>V10 · "Tu informe, vivo todo el año" (apertura)</td>
+<td>5</td>
+<td>Daniel a cámara</td>
+</tr>
+<tr>
+<td>Lun 18 ene</td>
+<td>S1 · "Tu portafolio dejó de decir la verdad en marzo"</td>
+<td>1–2</td>
+<td>Daniel a cámara · CREAR</td>
+</tr>
+<tr>
+<td>Mar 19 ene</td>
+<td>S2 · "Si fuera deportista, así armaría mi propuesta 2027"</td>
+<td>3</td>
+<td>Carrusel foto + tarjeta · CREAR</td>
+</tr>
+<tr>
+<td>Mié 20 ene</td>
+<td>S3 · "Lo primero que haría no es abrir Canva"</td>
+<td>3</td>
+<td>Daniel a cámara · CREAR</td>
+</tr>
+<tr>
+<td>Vie 22 ene</td>
+<td>S4 · "Así se arma tu perfil en Pro Motion"</td>
+<td>4</td>
+<td>Grabación de pantalla · CREAR</td>
+</tr>
+<tr>
+<td>Lun 25 ene</td>
+<td>S5 · "Tu portafolio en Canva o tu perfil vivo"</td>
+<td>4</td>
+<td>Carrusel comparativo · CREAR</td>
+</tr>
+<tr>
+<td>Mié 27 ene</td>
+<td>S6 · "¿Y por qué no lo hago yo en Canva?"</td>
+<td>4–5</td>
+<td>A cámara respondiendo un comentario · CREAR</td>
+</tr>
+<tr>
+<td>Desde el primer suscriptor</td>
+<td>Piezas de nivel 6 (ver sección 5)</td>
+<td>6 → 1</td>
+<td>Mixto</td>
+</tr>
+</tbody>
+</table></details><p><strong>Historias, cada día de publicación:</strong> se comparte la pieza con una pregunta o encuesta que pida lo mismo que el llamado (por ejemplo, "¿ya tienes tu informe de este año?"). Así las historias también alimentan el loop.</p>
+<p><strong>En reserva</strong> (con la voz anterior, se reescriben si hacen falta): "Los diez mil seguidores" y el cómic "Por qué te dejan en visto".</p></section><section id="s-guiones-de-video" class="sec"><h2><span>3. Guiones de video</span></h2><p>Cada guion empieza con un bloque <strong>Solo voz</strong>: lo que dices, de corrido, para revisar el mensaje rápido. Debajo viene el detalle con visuales, textos en pantalla y pie de publicación.</p>
+<p>Todos los videos a cámara siguen el estándar de edición del video del Diagnóstico: textos que entran en la palabra exacta, gráficos en la zona libre, tensión en blanco y negro con acercamiento a la cara, música con el drop en la primera explicación y cierre con tarjeta roja. Formato vertical 1080×1920 respetando la zona segura de Reels.</p>
+<article class="pieza" id="v1" data-cod="V1" data-tipo="video" data-nivel="venta" data-cta="INFORME" data-iso="2026-12-16">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">V1</span>
+  <div class="p-tit"><h3>&quot;No le mandes ese PDF a una marca&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">miércoles 16 de diciembre</span><span class="chip nivel">Venta</span><span class="chip cta">INFORME</span></div></div>
+  <button class="estado" data-cod="V1" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Si estás por mandarle a una marca un PDF con tus resultados del año, mejor espera, porque así es justamente como se pierde un auspicio, o la renovación de un auspicio en enero.</p>
+<p>Pero ojo: un buen informe tampoco te garantiza que la marca renueve, eso siempre lo decide ella.</p>
+<p>Lo que sí te puedo decir es que este año armamos informes de cierre como el de Diego Serrano o el del GT Challenge de las Américas, y siempre pasa lo mismo: había muchísimo más valor del que se creía, solo que estaba regado. Así es que si este año le escribiste a tu marca solo para decirle gracias, quédate, porque vas a saber exactamente qué juntar antes de que ella decida.</p>
+<p>Seguramente tuviste un año con un montón de rendimiento, deportivo y mediático: competencias, viajes, podios, videos que se movieron más de lo que esperabas. Y lo más probable es que todo eso esté regado entre tu Instagram, tu TikTok, la galería de tu celular y tu memoria.</p>
+<p>Lo que pasa es que en estas semanas muchas marcas cierran su año, y por ende deciden con quién siguen y a quién le asignan presupuesto para el 2027. Y si lo único que reciben de tu parte es un PDF con fotos, resultados y seguidores, que además no vas a volver a actualizar en seis meses, a la marca no le alcanza para justificarte frente a su gerente.</p>
+<p>Un informe de cierre tiene que hacer dos cosas: mostrarle a tu marca qué provocaste en la gente gracias a su apoyo, pero sobre todo convertirse en el punto de partida de tus propuestas para el próximo año. O sea, que no muera en diciembre, sino que se mantenga vivo y te sirva para salir a buscar auspicio en el 2027.</p>
+<p>Eso es justamente lo que hacemos en Pro Motion con el perfil comercial: juntamos tu año, ordenamos lo que provocaste en la gente y lo dejamos listo para que cada propuesta salga de ahí. Así es que comenta INFORME y te escribo hoy mismo para contarte cómo lo armamos contigo, antes de que termine diciembre.</p>
+</blockquote><p><strong>Necesidad de fin de año → oferta</strong> · Daniel a cámara · ≈70 s · Llamado: comenta INFORME<br />
+<strong>Estructura F100K:</strong> 2 · Pitch de venta (problema → oportunidad → pasos → promesa → llamado), con urgencia de fecha real<br />
+<strong>Pilar de valor:</strong> revelación. Descubre que el informe que está por mandar le hace perder la renovación.<br />
+<strong>Gatillo del gancho:</strong> miedo a cometer un error, justo antes de cometerlo.</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · Error a punto de cometerse</strong></td>
+<td>"Si estás por mandarle a una marca un PDF con tus resultados del año, mejor espera, porque así es justamente como se pierde un auspicio, o la renovación de un auspicio en enero."</td>
+<td>NO LE MANDES ESE PDF A UNA MARCA</td>
+<td>Daniel levanta un PDF impreso lleno de fotos y medallas, lo arruga y lo tira.</td>
+</tr>
+<tr>
+<td>B · Tu video fijado, al revés</td>
+<td>"Tu imagen como deportista profesional este año no se va a medir por lo que ganaste, sino por cómo se lo cuentas a tu marca en estas dos semanas."</td>
+<td>TU AÑO COMO DEPORTISTA PROFESIONAL, EN 1 INFORME</td>
+<td>La portada del video fijado y corte a Daniel.</td>
+</tr>
+<tr>
+<td>C · Fecha límite</td>
+<td>"Quedan dos semanas para que termine el año, y en esas dos semanas muchas marcas van a decidir si siguen contigo en 2027."</td>
+<td>2 SEMANAS PARA QUE TU MARCA DECIDA</td>
+<td>Un calendario de diciembre que se tacha día por día hasta una carpeta que dice "Presupuesto 2027".</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> la acción de arrugar el PDF rompe el scroll antes del segundo 1. El texto en pantalla es una orden negativa que el deportista siente que le habla justo esta semana, y la frase nombra una pérdida concreta (el auspicio o su renovación) en vez de un tema.</p>
+
+<p><strong>Visuales, bloque por bloque</strong><br />
+1. <strong>Gancho (0–3 s):</strong> Daniel arruga el PDF y lo tira fuera de cuadro. Texto: "NO LE MANDES ESE PDF A UNA MARCA".<br />
+2. <strong>Límite (3–5 s):</strong> plano cerrado, en blanco y negro. Texto pequeño: "LA DECISIÓN ES DE LA MARCA".<br />
+3. <strong>Prueba (5–14 s):</strong> portadas reales de los informes de Diego Serrano y del GT Challenge, con un scroll rápido. Texto: "INFORMES DE CIERRE 2026".<br />
+4. <strong>El año regado:</strong> collage de capturas (galería, historias, un podio, un mensaje de una marca) que se desordena. Texto: "TU AÑO, REGADO".<br />
+5. <strong>Las marcas deciden ahora:</strong> carpeta "Presupuesto 2027" que se cierra. Texto: "LAS MARCAS DECIDEN AHORA".<br />
+6. <strong>Las dos funciones:</strong> pantalla partida. A la izquierda, "LO QUE PROVOCASTE"; a la derecha, "TUS PROPUESTAS 2027".<br />
+7. <strong>Oferta y cierre:</strong> un perfil comercial real (con permiso) actualizándose en un celular, y tarjeta roja. Texto: "COMENTA INFORME".</p>
+<p><strong>Chequeo de los primeros segundos:</strong> la imagen (el PDF arrugado) y la promesa (no perder la renovación) llegan antes del segundo 2. La voz arranca en el primer cuadro, sin saludo ni presentación. No hay ninguna pausa sin texto ni movimiento en los segundos 1 y 2.</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Antes de mandarle a tu marca el PDF de tu año, piensa si de verdad le sirve para justificarte en 2027. Un informe de cierre tiene que mostrar lo que provocaste en la gente y convertirse en el punto de partida de tus próximas propuestas, no quedarse olvidado en una carpeta. Comenta INFORME y te cuento cómo lo armamos contigo.</p>
+<p><strong>Por confirmar:</strong> que se puedan nombrar y mostrar los informes de Diego Serrano y del GT Challenge.</p></div>
+</article>
+<article class="pieza" id="v2" data-cod="V2" data-tipo="video" data-nivel="venta" data-cta="PERFIL" data-iso="2026-12-18">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">V2</span>
+  <div class="p-tit"><h3>&quot;Mismos resultados, solo uno recibió respuesta&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">viernes 18 de diciembre</span><span class="chip nivel">Venta</span><span class="chip cta">PERFIL</span></div></div>
+  <button class="estado" data-cod="V2" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Dos deportistas con los mismos resultados le escribieron a la misma marca, y solo uno recibió respuesta.</p>
+<p>Pero ojo, ninguno de los dos tenía el auspicio asegurado: uno solo consiguió que lo escucharan.</p>
+<p>Te cuento la historia. Imagínate a dos motociclistas de Cuenca, los dos con un podio nacional este año y más o menos los mismos seguidores, que le escriben a una marca de hidratación con electrolitos que acaba de llegar al Austro.</p>
+<p>El primero, llamémoslo Andrés, le mandó un mensaje bien armado: se presentó, contó que fue campeón provincial, que tiene cuatro mil seguidores, y adjuntó un portafolio con sus mejores fotos y sus resultados. Al final pidió un apoyo económico para la temporada 2027 y se despidió con un "quedo atento". Y la marca lo dejó en visto.</p>
+<p>El segundo, llamémoslo Mateo, hizo algo distinto. Antes de escribir se fijó en lo que estaba haciendo la marca: vio que estaban lanzando el producto en Cuenca y que querían llegarle a gente joven que hace deporte. Y su mensaje empezó justamente por ahí: "Vi que están llegando a Cuenca. Yo compito cuatro veces al año aquí en Azuay, y la gente que va a verme es justamente la que ustedes están buscando."</p>
+<p>Después le propuso algo concreto: en la fecha de marzo, llevar producto para la gente que llega a verlo competir, que lo vean hidratándose con la marca al bajarse de la moto, y hacer un sorteo con sus seguidores de la ciudad, que tenían que ir a una tienda a reclamar su premio. Y en vez de "quedo atento", le dijo cómo le iba a mostrar los resultados: cuántos participaron en el sorteo y cuántos llegaron a la tienda.</p>
+<p>¿Y qué pasó? La marca le respondió a Mateo con una sola pregunta: "¿Cuándo nos reunimos?"</p>
+<p>Y fíjate que no eligió al que tenía más medallas ni más seguidores, porque tenían lo mismo. Eligió al que le hizo el trabajo más fácil. Andrés mandó un currículum deportivo, que hoy lo arma cualquiera con una plantilla de Canva, y Mateo mandó una propuesta comercial. Por eso uno estaba pidiendo y el otro estaba negociando.</p>
+<p>En Pro Motion te ayudamos a estructurar tu perfil comercial para que seas Mateo, no para garantizarte el auspicio, sino para que la marca por lo menos quiera sentarse a conversar contigo. Así es que comenta PERFIL y te escribo para contarte cómo lo trabajamos.</p>
+</blockquote><p><strong>Diferencia → oferta</strong> · Daniel a cámara con pantallas · ≈70 s · Llamado: comenta PERFIL<br />
+<strong>Estructura F100K:</strong> 32 · Versus de nivel estratégico, contado como historia (dos personajes, la misma situación, dos caminos y un desenlace)<br />
+<strong>Pilar de valor:</strong> revelación. Ve la diferencia exacta entre pedir y negociar.<br />
+<strong>Gatillo del gancho:</strong> curiosidad e identificación ("¿cuál de los dos soy yo?").</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · Dos caminos</strong></td>
+<td>"Dos deportistas con los mismos resultados le escribieron a la misma marca, y solo uno recibió respuesta."</td>
+<td>MISMOS RESULTADOS. SOLO UNO RECIBIÓ RESPUESTA.</td>
+<td>Dos celulares lado a lado: uno se queda en visto y al otro le llega "¿Cuándo nos reunimos?".</td>
+</tr>
+<tr>
+<td>B · Señalar el objeto</td>
+<td>"Esto que armaste en Canva no es una propuesta comercial."</td>
+<td>ESTO NO ES UNA PROPUESTA COMERCIAL</td>
+<td>Daniel muestra en el celular una plantilla de portafolio deportivo.</td>
+</tr>
+<tr>
+<td>C · Creencia rota</td>
+<td>"Si crees que la marca va a elegir al mejor deportista, te dijeron solo la mitad."</td>
+<td>¿LA MARCA ELIGE AL MEJOR?</td>
+<td>El jabalí con dos carpetas en la mano.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> la comparación entre dos celulares se entiende sin sonido. La pregunta implícita ("¿cuál de los dos soy yo?") retiene hasta el final, y la estructura de versus deja que cada bloque escale.</p>
+
+<p><strong>Visuales, bloque por bloque</strong><br />
+1. <strong>Gancho (0–3 s):</strong> dos celulares lado a lado. El de la izquierda dice "Visto"; al de la derecha le llega "¿Cuándo nos reunimos?". Texto: "MISMOS RESULTADOS. SOLO UNO RECIBIÓ RESPUESTA."<br />
+2. <strong>Los personajes:</strong> dos motociclistas en figuras minimalistas, idénticos, cada uno sobre su círculo rojo, con la misma medalla y el mismo contador de seguidores. Entre los dos, la botella de la marca inventada (Slow-Burn). Texto: "ANDRÉS · MATEO".<br />
+3. <strong>Andrés:</strong> su chat aparece mensaje por mensaje: presentación, "campeón provincial", "4.000 seguidores", un PDF adjunto, "apoyo económico", "quedo atento". Termina en "Visto", con el tono en blanco y negro.<br />
+4. <strong>Mateo:</strong> primero mira la publicación de la marca ("Llegamos a Cuenca"). Su chat aparece con palabras subrayadas en rojo: LLEGANDO A CUENCA · LA GENTE QUE VA A VERME · FECHA DE MARZO · SORTEO · CUÁNTOS LLEGARON A LA TIENDA. Mini escena: Mateo se baja de la moto y toma la botella frente al público.<br />
+5. <strong>La respuesta:</strong> al celular de Mateo le llega "¿Cuándo nos reunimos?", con un sonido de notificación. Texto: "ELIGIÓ AL QUE LE HIZO EL TRABAJO MÁS FÁCIL".<br />
+6. <strong>Cierre del versus:</strong> la carpeta de Andrés se convierte en una plantilla de Canva y la de Mateo dice "PROPUESTA". Texto: "PEDIR / NEGOCIAR".<br />
+7. <strong>Oferta:</strong> Daniel a cámara con un perfil comercial real en el celular, y tarjeta roja. Texto: "COMENTA PERFIL".</p>
+<p><strong>Nota:</strong> la historia es un ejemplo inventado; Andrés, Mateo y la marca no son reales, y así se dice en el video ("imagínate").</p>
+<p><strong>Chequeo de los primeros segundos:</strong> el contraste (visto contra respuesta) se entiende en el segundo 1 sin sonido. La historia mantiene la tensión hasta saber qué pasó, y la venta llega cuando el espectador ya decidió si es Andrés o Mateo.</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Dos motociclistas con los mismos resultados le escribieron a la misma marca de hidratación, y solo uno recibió respuesta. No ganó el de más medallas ni el de más seguidores, sino el que llegó con una propuesta pensada para la marca. Comenta PERFIL y te cuento cómo estructuramos la tuya.</p></div>
+</article>
+<article class="pieza" id="v3" data-cod="V3" data-tipo="video" data-nivel="1" data-cta="" data-iso="2026-12-21">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">V3</span>
+  <div class="p-tit"><h3>&quot;Publicidad gratis&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">lunes 21 de diciembre</span><span class="chip nivel">Nivel 1</span></div></div>
+  <button class="estado" data-cod="V3" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Seguramente en tu última foto le estás haciendo publicidad gratis a por lo menos cinco marcas. Revísala: la gorra, la camiseta, las zapatillas, el casco, la bebida que te tomaste al terminar.</p>
+<p>Y no, la solución no es empezar a cobrarles mañana por cada foto.</p>
+<p>Porque seguramente te dijeron que lo que vale es que el logo se vea, y por eso muchos deportistas salen a ofrecer los espacios de su camiseta como si fueran una valla publicitaria. Lo que pasa es que una marca puede poner su logo en cien lugares más: en una valla en la Panamericana, en el celular de un influencer, en su propia campaña, y con todos ellos estás compitiendo.</p>
+<p>Lo que esa marca no puede comprar en ningún otro lado es lo que tú provocas en la gente. Te pongo un ejemplo: si después de una competencia tres personas te escriben para preguntarte qué zapatillas usaste, y una de ellas se las compra al mes siguiente, tú acabas de venderle un par de zapatillas a esa marca sin que ella se entere. Eso es justamente lo que vale, y por ende es lo que una marca puede entender, medir, pero sobre todo justificar.</p>
+<p>El problema es que hoy eso no está anotado en ningún lado. No sabes cuántas personas te preguntaron, de qué ciudad eran ni qué terminaron comprando. Y lo que no está anotado, una marca no lo puede ver.</p>
+<p>Así es que haz este ejercicio conmigo: cuenta cuántas marcas aparecen en tu última foto y déjame el número en comentarios. Y si alguna vez alguien te preguntó por algo que usabas, cuéntame qué era.</p>
+</blockquote><p><strong>Nivel 1 · Me habla a mí</strong> · Daniel a cámara · ≈65 s · Llamado: comentar el número<br />
+<strong>Estructura F100K:</strong> 6 · El problema invisible (situación cotidiana → creencia que se cae → lo que de verdad vale → por qué no se ve)<br />
+<strong>Pilar de valor:</strong> revelación. Descubre que ya genera valor y que no lo está anotando.<br />
+<strong>Gatillo del gancho:</strong> identificación (revisa su propia foto mientras mira el video).</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · Su propia foto</strong></td>
+<td>"Seguramente en tu última foto le estás haciendo publicidad gratis a por lo menos cinco marcas."</td>
+<td>¿A CUÁNTAS MARCAS LES HACES PUBLICIDAD GRATIS?</td>
+<td>Daniel gira el celular: la foto del perezoso, y cada logo se circula en rojo mientras un contador sube de 1 a 5.</td>
+</tr>
+<tr>
+<td>B · La valla</td>
+<td>"Tu camiseta no es una valla publicitaria, aunque así la estés vendiendo."</td>
+<td>TU CAMISETA NO ES UNA VALLA</td>
+<td>La camiseta se estira hasta convertirse en una valla en la carretera.</td>
+</tr>
+<tr>
+<td>C · Nadie sabe tu nombre</td>
+<td>"Cinco marcas salen contigo cada fin de semana, y ninguna sabe tu nombre."</td>
+<td>5 MARCAS. NINGUNA SABE TU NOMBRE.</td>
+<td>Logos girando alrededor del deportista, con un signo de pregunta.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> el espectador abre su propia foto y cuenta mientras mira el video. Esa participación lo retiene y hace que el comentario salga solo.</p>
+
+<p><strong>Visuales, bloque por bloque</strong><br />
+1. <strong>Gancho:</strong> el contador de marcas sobre la foto del perezoso (marcas inventadas como Slow-Burn). Texto: "¿A CUÁNTAS MARCAS LES HACES PUBLICIDAD GRATIS?"<br />
+2. <strong>La valla:</strong> la camiseta se convierte en una valla, rodeada por otras vallas, un celular de influencer y un afiche. Texto: "TU LOGO COMPITE CON CIEN LUGARES MÁS".<br />
+3. <strong>El ejemplo:</strong> tres mensajes ("¿qué zapatillas usas?") y, un mes después, una caja de zapatillas que llega a una casa. Texto: "LE VENDISTE UN PAR SIN QUE LO SEPA".<br />
+4. <strong>Lo que no está anotado:</strong> una libreta vacía en blanco y negro. Texto: "LO QUE NO ANOTAS, LA MARCA NO LO VE".<br />
+5. <strong>Cierre:</strong> tarjeta roja. Texto: "CUENTA TUS MARCAS · DÉJAME EL NÚMERO".</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Seguramente en tu última foto aparecen varias marcas que no te pagan nada. Lo que vale no es que se vea su logo, sino lo que provocas en la gente: que te pregunten qué usas, que lo compren y que vayan a verte. Cuenta cuántas marcas salen en tu foto y déjame el número en comentarios.</p>
+<p><strong>Qué alimenta del loop:</strong> los números y los productos que comenten son el arranque del carrusel C3 y ejemplos reales para los videos siguientes.</p></div>
+</article>
+<article class="pieza" id="v4" data-cod="V4" data-tipo="video" data-nivel="2" data-cta="" data-iso="2026-12-23">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">V4</span>
+  <div class="p-tit"><h3>&quot;Tu marca se enteró el lunes&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">miércoles 23 de diciembre</span><span class="chip nivel">Nivel 2</span></div></div>
+  <button class="estado" data-cod="V4" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Seguramente la marca que te apoya se enteró de tu mejor competencia del año un lunes, por una historia de Instagram.</p>
+<p>Y esto no se arregla mandándole un mensaje más el jueves antes de competir.</p>
+<p>Te pongo un ejemplo. Imagínate a Carla, ciclista de Ambato, que tiene el apoyo de una cadena de gimnasios de su ciudad. En septiembre gana la competencia más importante de su año, en casa, con su familia y medio barrio esperándola en la meta. ¿Y la marca? Se entera el lunes, publica un "felicidades, campeona", y ahí termina todo lo que hicieron juntos ese mes.</p>
+<p>Lo que pasa es que el equipo de esa marca planifica sus publicaciones, sus promociones y su presupuesto con semanas de anticipación, y Carla le avisó dos días antes, cuando ya no podía hacer nada más que un arte rápido.</p>
+<p>Ahora imagínate que el gimnasio hubiera sabido tres semanas antes que Carla iba a competir en Ambato: podía poner un stand en la meta, regalarle un mes de gimnasio a la gente que fue a verla o grabar con ella su rutina de la semana previa. Y cuando llegue diciembre y toque decidir si la renuevan, no se van a acordar de un "felicidades", se van a acordar de todo lo que hicieron juntos.</p>
+<p>Por eso tu calendario de competencias es de lo más valioso que le puedes dar a una marca, y seguramente nunca se lo has mandado completo.</p>
+<p>Así es que, si ya tienes tus fechas de 2027, déjame en comentarios tu disciplina, la ciudad y el mes de tu primera competencia. Y si quieres que tus marcas reciban un aviso antes de cada una, eso es justamente parte del perfil comercial que hacemos en Pro Motion.</p>
+</blockquote><p><strong>Nivel 2 · Sabe de lo que habla</strong> · Daniel a cámara con pantallas · ≈70 s · Llamado: dejar las fechas de 2027<br />
+<strong>Estructura F100K:</strong> 12 · La historia inesperada (escena cotidiana → giro → lo que pudo pasar → reflexión)<br />
+<strong>Pilar de valor:</strong> revelación, contada desde el lado de la marca.<br />
+<strong>Gatillo del gancho:</strong> sorpresa.</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · El lunes</strong></td>
+<td>"Seguramente la marca que te apoya se enteró de tu mejor competencia del año un lunes, por una historia de Instagram."</td>
+<td>TU MARCA SE ENTERÓ EL LUNES</td>
+<td>Notificación en un celular: "Lunes 8:14 · ¡Felicidades, campeona!".</td>
+</tr>
+<tr>
+<td>B · Las fechas 2027</td>
+<td>"¿Tu marca ya sabe cuándo es tu primera competencia de 2027?"</td>
+<td>¿TU MARCA YA TIENE TUS FECHAS 2027?</td>
+<td>Un calendario de 2027 vacío.</td>
+</tr>
+<tr>
+<td>C · El felicidades</td>
+<td>"Un 'felicidades, campeón' el lunes es la forma más cara de perder una alianza."</td>
+<td>EL FELICIDADES MÁS CARO</td>
+<td>Un arte de felicitación que se rompe.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> la notificación del lunes es una escena que cualquier deportista con marca ya vivió. Es la sorpresa de verse retratado.</p>
+
+<p><strong>Visuales, bloque por bloque</strong><br />
+1. <strong>Gancho:</strong> la notificación del lunes en un celular, junto a Daniel. Texto: "TU MARCA SE ENTERÓ EL LUNES".<br />
+2. <strong>Carla:</strong> figura minimalista de una ciclista cruzando la meta sobre un círculo rojo, con la gente alrededor. Texto: "CARLA · AMBATO".<br />
+3. <strong>Dos tiempos:</strong> pantalla roja. "CARLA AVISÓ: 2 DÍAS ANTES" contra "LA MARCA PLANIFICA: SEMANAS ANTES".<br />
+4. <strong>Lo que pudo pasar:</strong> tres íconos que aparecen sobre la escena: stand en la meta, "1 mes gratis", cámara grabando. Texto: "3 SEMANAS ANTES".<br />
+5. <strong>Cierre:</strong> un calendario de 2027 que se llena. Texto: "DEJA TU PRIMERA FECHA 2027".</p>
+<p><strong>Nota:</strong> Carla y la marca son un ejemplo inventado ("imagínate").</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Las marcas planifican con semanas de anticipación, y la mayoría de deportistas les avisa dos días antes. Por eso tantas alianzas se quedan en un "felicidades" del lunes. Si ya tienes tus fechas de 2027, déjame en comentarios la primera.</p>
+<p><strong>Qué alimenta del loop:</strong> las fechas que comenten anticipan la función de calendario con avisos del perfil y dan material para una historia sobre dónde compite la comunidad.</p></div>
+</article>
+<article class="pieza" id="v5" data-cod="V5" data-tipo="video" data-nivel="3" data-cta="PERFIL" data-iso="2026-12-28">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">V5</span>
+  <div class="p-tit"><h3>&quot;Tus logros, en idioma de marca&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">lunes 28 de diciembre</span><span class="chip nivel">Nivel 3</span><span class="chip cta">PERFIL</span></div></div>
+  <button class="estado" data-cod="V5" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>"Campeón provincial" le dice mucho a tu entrenador y casi nada a una marca, hasta que lo traduces.</p>
+<p>Y traducir no es inventar: lo que no puedes demostrar, no va.</p>
+<p>Te pongo tres frases que aparecen en casi todos los perfiles de deportistas, y cómo las lee una marca.</p>
+<p>"Campeón provincial 2026" se lee así: la gente de tu provincia te conoce y va a verte. Una ferretería de Azogues no necesita que te conozcan en Guayaquil, necesita que te conozcan en Cañar, y ahí tiene una razón concreta para estar contigo.</p>
+<p>"Entreno todos los días a las cinco de la mañana" se lee así: constancia. Y una marca de café o de desayunos que le habla a gente que madruga encuentra ahí su propia historia.</p>
+<p>"Me escriben para preguntarme qué uso" se lee así: ya estás recomendando. Y si guardas esos mensajes, tienes justamente la prueba que una marca de zapatillas busca antes de invertir.</p>
+<p>La medalla sigue siendo tuya. Lo que cambia es que ahora la marca sabe qué gana ella.</p>
+<p>Así es que, si quieres saber cómo se lee hoy tu proyecto para una marca, comenta PERFIL y te envío un diagnóstico gratuito de tres minutos. El resultado es tuyo aunque no sigas con nosotros.</p>
+</blockquote><p><strong>Nivel 3 · Me ayudó sin cobrarme</strong> · Motion ilustrativo rojo, negro y crema, con voz de Daniel · ≈55 s · Llamado: comenta PERFIL (diagnóstico gratuito)<br />
+<strong>Estructura F100K:</strong> 9 · La regla de 3 (tres frases de perfil traducidas una por una)<br />
+<strong>Pilar de valor:</strong> utilidad práctica. Se lleva tres traducciones que puede usar hoy mismo en su perfil.<br />
+<strong>Gatillo del gancho:</strong> descubrimiento.</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · La frase de siempre</strong></td>
+<td>"'Campeón provincial' le dice mucho a tu entrenador y casi nada a una marca, hasta que lo traduces."</td>
+<td>TUS LOGROS, EN IDIOMA DE MARCA</td>
+<td>Una medalla cae sobre el escritorio del jabalí, que la gira sin saber qué hacer con ella.</td>
+</tr>
+<tr>
+<td>B · El idioma</td>
+<td>"Tu medalla no habla el idioma de la marca."</td>
+<td>TU MEDALLA NO HABLA SU IDIOMA</td>
+<td>Una medalla con un globo de diálogo lleno de símbolos.</td>
+</tr>
+<tr>
+<td>C · Tres frases</td>
+<td>"Hay tres frases que están en casi todos los perfiles de deportistas, y una marca las lee distinto."</td>
+<td>3 FRASES QUE UNA MARCA LEE DISTINTO</td>
+<td>Tres frases que se tachan y se reescriben.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> "campeón provincial" es una frase que el deportista tiene escrita en su biografía, así que se ve reflejado en el primer segundo.</p>
+
+<p><strong>Visuales, bloque por bloque</strong><br />
+1. <strong>Gancho:</strong> la medalla sobre el escritorio del jabalí. Texto: "TUS LOGROS, EN IDIOMA DE MARCA".<br />
+2. <strong>Tres traducciones:</strong> pantalla partida fija. A la izquierda, "LO QUE ESCRIBES"; a la derecha, "LO QUE LEE LA MARCA". En cada una aparece un objeto concreto: un mapa de Cañar con la ferretería, un despertador a las 5:00 con una taza de café, un celular lleno de mensajes con una caja de zapatillas.<br />
+3. <strong>Giro:</strong> la medalla vuelve a las manos del deportista y la marca levanta un pulgar. Texto: "LA MEDALLA SIGUE SIENDO TUYA".<br />
+4. <strong>Cierre:</strong> tarjeta roja. Texto: "COMENTA PERFIL · DIAGNÓSTICO GRATIS".</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Una medalla le habla a tu entrenador. Para que le hable a una marca, hay que traducirla a lo que ella gana: gente de su zona que te conoce, una historia con la que su cliente se identifica, recomendaciones que ya estás haciendo. Comenta PERFIL y te envío el diagnóstico gratuito.</p>
+<p><strong>Antes de publicar:</strong> ManyChat tiene que enviar el Diagnosticador con la palabra PERFIL.</p></div>
+</article>
+<article class="pieza" id="v6" data-cod="V6" data-tipo="video" data-nivel="3" data-cta="PERFIL" data-iso="2027-01-04">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">V6</span>
+  <div class="p-tit"><h3>&quot;Cómo te ve hoy una marca&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">lunes 4 de enero</span><span class="chip nivel">Nivel 3</span><span class="chip cta">PERFIL</span></div></div>
+  <button class="estado" data-cod="V6" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Antes de mandarle tu primer mensaje del año a una marca, mira cómo te vería ella.</p>
+<p>No te va a decir cuánto vales como deportista, porque eso no lo mide nadie.</p>
+<p>Lo que sí te va a decir es qué dudas tendría una marca sobre ti, y te las dice ella misma, en primera persona. Por ejemplo, a un deportista le puede salir algo así: "Veo que publicas, pero no tengo un documento que me diga qué me ofreces." Y a otro: "Tu comunidad es pequeña. No me molesta, pero entonces necesito saber qué tan cercana es."</p>
+<p>Imagínate leer eso antes de escribirle a la marca, y no después de que te dejó en visto.</p>
+<p>Se llama Diagnosticador y es gratis. Son tres pasos: eliges qué eres, respondes unas preguntas sobre tu proyecto y te sale tu resultado, con lo que ya tienes a favor y lo primero que te conviene trabajar. Y si dejas tu correo o tu WhatsApp, te llega el diagnóstico completo, con esa parte que se llama "Así te vería hoy una marca".</p>
+<p>Así es que comenta PERFIL y te envío el enlace. El resultado es tuyo aunque no sigas con nosotros.</p>
+</blockquote><p><strong>Nivel 3 · Me ayudó sin cobrarme</strong> · Daniel a cámara con grabación de pantalla real · ≈60 s · Llamado: comenta PERFIL (Diagnosticador)<br />
+<strong>Estructura F100K:</strong> 31 · El golpe de valor gratis (lo que vas a descubrir → ejemplo real → cómo funciona → es gratis)<br />
+<strong>Pilar de valor:</strong> desafío. Es un autodiagnóstico.<br />
+<strong>Gatillo del gancho:</strong> curiosidad sobre lo que la marca piensa de él.</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · Antes del primer mensaje</strong></td>
+<td>"Antes de mandarle tu primer mensaje del año a una marca, mira cómo te vería ella."</td>
+<td>¿CÓMO TE VE HOY UNA MARCA?</td>
+<td>Daniel abre promotionec.com/diagnostico en el celular.</td>
+</tr>
+<tr>
+<td>B · Las dudas</td>
+<td>"Una marca tiene dudas sobre ti antes de responderte, y te las puedo mostrar en tres minutos."</td>
+<td>LAS DUDAS QUE UNA MARCA TIENE SOBRE TI</td>
+<td>El jabalí con globos de duda sobre la cabeza.</td>
+</tr>
+<tr>
+<td>C · En primera persona</td>
+<td>"Imagínate que una marca te dijera, en primera persona, por qué todavía no te responde."</td>
+<td>LA MARCA TE LO DICE EN PRIMERA PERSONA</td>
+<td>Un chat donde la marca escribe primero.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> llega en la semana en que todos vuelven a escribirle a las marcas, así que el momento hace la urgencia.</p>
+
+<p><strong>Visuales, bloque por bloque</strong><br />
+1. <strong>Gancho:</strong> Daniel con el celular y corte a la grabación real de promotionec.com/diagnostico. Texto: "¿CÓMO TE VE HOY UNA MARCA?"<br />
+2. <strong>Las dudas:</strong> las dos frases de ejemplo aparecen como globos de tiza del jabalí, una por una.<br />
+3. <strong>Antes y no después:</strong> un chat que se queda en "Visto" y se rebobina. Texto: "ANTES, NO DESPUÉS".<br />
+4. <strong>Los tres pasos:</strong> grabación de pantalla con scroll: elige, responde, resultado. Texto: "3 PASOS · 3 MINUTOS · GRATIS".<br />
+5. <strong>Cierre:</strong> tarjeta roja. Texto: "COMENTA PERFIL".</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Antes de escribirle a una marca este año, conviene saber qué dudas tendría sobre ti. El Diagnosticador de Pro Motion te las muestra en tres minutos, gratis, en la voz de la propia marca. Comenta PERFIL y te envío el enlace.</p></div>
+</article>
+<article class="pieza" id="v7" data-cod="V7" data-tipo="video" data-nivel="4" data-cta="PERFIL" data-iso="2027-01-06">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">V7</span>
+  <div class="p-tit"><h3>&quot;Once horas para un podio&quot; (Luis)</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">miércoles 6 de enero</span><span class="chip nivel">Nivel 4</span><span class="chip cta">PERFIL</span></div></div>
+  <button class="estado" data-cod="V7" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Para llegar a su primer podio nacional, Luis viajó once horas desde Cañar hasta San Gabriel, en la frontera norte.</p>
+<p>Y si hoy entras a su Instagram, vas a ver menos de dos mil seguidores.</p>
+<p>Por eso te quiero contar lo que encontramos cuando revisamos con él todo su contenido, porque seguramente a ti te pasa lo mismo.</p>
+<p>Lo primero: a Luis lo ve la gente en persona. Compitió en Cañar, su tierra, en Cuenca, en Latacunga, en Carchi y en Palora, en la Amazonía. O sea, una marca que vende en cualquiera de esos lugares puede estar con él frente a su propia gente, y eso no aparece en ningún contador de seguidores.</p>
+<p>Lo segundo: Luis habla muy bien frente a la cámara. Si una marca lanza un producto, él mismo lo puede presentar, sin que la marca tenga que contratar a nadie más.</p>
+<p>Y lo tercero: a Luis lo buscan también fuera de la competencia. El video que grabó en el Pawkar Raymi de su comunidad pasó las veinte mil reproducciones, y su contenido llega a gente de más de cuarenta países.</p>
+<p>Nada de eso era nuevo: ya estaba en su Instagram. Lo único que hicimos fue ordenarlo para que una marca lo pueda leer.</p>
+<p>Así es que, si quieres saber cómo se lee hoy tu proyecto, comenta PERFIL y te envío el diagnóstico gratuito.</p>
+</blockquote><p><strong>Nivel 4 · Le funciona a gente como yo</strong> · Voz de Daniel sobre video real de Luis · ≈65 s · Llamado: comenta PERFIL<br />
+<strong>Estructura F100K:</strong> 33 · Análisis de caso estratégico (escena real → dato que no cuadra → lo que vio la marca → lección)<br />
+<strong>Pilar de valor:</strong> revelación con un caso real.<br />
+<strong>Gatillo del gancho:</strong> sorpresa (el esfuerzo enorme frente al número pequeño).<br />
+<strong>Requisito:</strong> permiso de Luis. Tomas de Cañar, Palora, Montúfar y del Pawkar Raymi, sin logos de marcas en primer plano.</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: B)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · El número</td>
+<td>"Luis tiene menos de dos mil seguidores, y aun así una marca tendría muchas razones para estar con él."</td>
+<td>MENOS DE 2.000 SEGUIDORES. ¿Y QUÉ?</td>
+<td>Luis en el aire, con el público del pueblo detrás.</td>
+</tr>
+<tr class="elegida"><td><strong>B · El viaje</strong></td>
+<td>"Para llegar a su primer podio nacional, Luis viajó once horas desde Cañar hasta la frontera norte."</td>
+<td>11 HORAS DE VIAJE. PRIMER PODIO NACIONAL.</td>
+<td>La carretera desde la moto y un mapa que traza la ruta de Cañar a Carchi.</td>
+</tr>
+<tr>
+<td>C · Las provincias</td>
+<td>"Seis provincias han visto competir a Luis, y su número de seguidores no lo dice."</td>
+<td>6 PROVINCIAS LO VIERON EN PERSONA</td>
+<td>Un mapa del Ecuador que se enciende provincia por provincia.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué B:</strong> abre con una historia real y física (el viaje) y deja el número pequeño como giro, en vez de empezar justificándolo.</p>
+
+<p><strong>Visuales, bloque por bloque</strong><br />
+1. <strong>Gancho:</strong> tomas de carretera y el mapa de Cañar a Carchi que se dibuja en rojo. Texto: "11 HORAS DE VIAJE. PRIMER PODIO NACIONAL."<br />
+2. <strong>El giro:</strong> captura de su perfil, con el número de seguidores circulado. Texto: "MENOS DE 2.000 SEGUIDORES".<br />
+3. <strong>Lo primero:</strong> mapa con seis provincias que se encienden, cada una con un video corto de Luis compitiendo ahí. Texto: "LO VEN EN PERSONA".<br />
+4. <strong>Lo segundo:</strong> Luis hablando a cámara en uno de sus videos. Texto: "PRESENTA ÉL MISMO".<br />
+5. <strong>Lo tercero:</strong> el Pawkar Raymi y un globo terráqueo con puntos. Texto: "+20.000 REPRODUCCIONES · +40 PAÍSES".<br />
+6. <strong>Cierre:</strong> tarjeta roja. Texto: "COMENTA PERFIL".</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Luis Cross viajó once horas para su primer podio nacional, compite en seis provincias, presenta frente a cámara sin guion y su comunidad lo sigue también fuera de la competencia. Tiene menos de dos mil seguidores. Cuando ordenas lo que un deportista ya tiene, una marca deja de ver un número y empieza a ver una oportunidad. Datos de Pro Motion Sport Marketing a diciembre de 2026. Comenta PERFIL y te envío el diagnóstico gratuito.</p>
+<p><strong>Por confirmar antes de publicar:</strong> las cifras de Luis (seguidores, reproducciones del Pawkar Raymi y países) con los datos de diciembre.</p></div>
+</article>
+<article class="pieza" id="v8" data-cod="V8" data-tipo="video" data-nivel="4" data-cta="PERFIL" data-iso="2027-01-08">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">V8</span>
+  <div class="p-tit"><h3>&quot;¿Me consiguen auspicio?&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">viernes 8 de enero</span><span class="chip nivel">Nivel 4</span><span class="chip cta">PERFIL</span></div></div>
+  <button class="estado" data-cod="V8" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Me preguntaron si en Pro Motion te conseguimos auspicio, y la respuesta honesta es no.</p>
+<p>Y te explico por qué esa respuesta te conviene más que un sí.</p>
+<p>Cuando alguien te promete un auspicio, te está prometiendo una decisión que no es suya, porque esa decisión siempre la toma la marca. Piénsalo así: si la marca de hidratación decide que este año no tiene presupuesto, no hay agencia en el mundo que la obligue a firmar contigo.</p>
+<p>Lo que sí podemos hacer es que llegues a esa marca como llegó Mateo, el motociclista del video que te conté: con una propuesta pensada para ella, con fechas, con acciones y con una forma de medir lo que hagan juntos, en vez de un portafolio que se pierde entre todas las solicitudes que recibe. Y eso cambia la conversación, porque la marca deja de preguntarse quién eres y empieza a preguntarse qué pueden hacer juntos.</p>
+<p>Así es que, si alguien te garantiza un auspicio, pregúntale con qué marca, y por qué esa marca te diría que sí.</p>
+<p>Y si tienes otra duda sobre cómo trabajamos, déjala en comentarios y te la respondo en video, o comenta PERFIL y te escribo para contarte.</p>
+</blockquote><p><strong>Nivel 4 · Le funciona a gente como yo</strong> · Daniel a cámara respondiendo un comentario real · ≈55 s · Llamado: dudas en comentarios o PERFIL<br />
+<strong>Estructura F100K:</strong> 8 · Respondiendo a un comentario polémico (pregunta real → respuesta incómoda → por qué conviene → regla práctica)<br />
+<strong>Pilar de valor:</strong> disrupción.<br />
+<strong>Gatillo del gancho:</strong> sorpresa (una agencia que dice que no).</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · El no honesto</strong></td>
+<td>"Me preguntaron si en Pro Motion te conseguimos auspicio, y la respuesta honesta es no."</td>
+<td>¿ME CONSIGUEN AUSPICIO?</td>
+<td>El comentario real aparece como sticker junto a Daniel (si no llega uno así, se usa la pregunta como llegó por WhatsApp, sin nombre).</td>
+</tr>
+<tr>
+<td>B · La garantía</td>
+<td>"Si alguien te garantiza un auspicio, pregúntale con qué marca."</td>
+<td>¿TE GARANTIZARON UN AUSPICIO?</td>
+<td>Daniel con un contrato en la mano que se rompe.</td>
+</tr>
+<tr>
+<td>C · La promesa</td>
+<td>"Esto es lo único que Pro Motion nunca te va a prometer."</td>
+<td>LO QUE NUNCA TE VAMOS A PROMETER</td>
+<td>Un sello rojo de "NO".</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> que una agencia diga que no en el primer segundo rompe lo que el deportista espera, y eso genera confianza para el nivel 4.</p>
+
+<p><strong>Visuales, bloque por bloque</strong><br />
+1. <strong>Gancho:</strong> el comentario como sticker junto a Daniel. Texto: "¿ME CONSIGUEN AUSPICIO?"<br />
+2. <strong>La decisión es de la marca:</strong> el jabalí cierra una carpeta que dice "PRESUPUESTO 2027: 0". Texto: "LA DECISIÓN ES DE LA MARCA".<br />
+3. <strong>Mateo:</strong> vuelve por dos segundos la escena del V2 con "¿Cuándo nos reunimos?". Texto: "LLEGA COMO MATEO".<br />
+4. <strong>La regla:</strong> Daniel a cámara. Texto: "¿CON QUÉ MARCA? ¿POR QUÉ TE DIRÍA QUE SÍ?"<br />
+5. <strong>Cierre:</strong> tarjeta roja. Texto: "DEJA TU DUDA · O COMENTA PERFIL".</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+No prometemos auspicios, porque esa decisión siempre es de la marca. Lo que hacemos es que llegues con una propuesta que una marca pueda entender, comparar y aceptar con argumentos. ¿Qué otra duda tienes? Te la respondo en video.</p>
+<p><strong>Qué alimenta del loop:</strong> cada duda que llegue aquí es un video de nivel 4 para la vuelta siguiente.</p></div>
+</article>
+<article class="pieza" id="v9" data-cod="V9" data-tipo="video" data-nivel="4" data-cta="PERFIL" data-iso="2027-01-11">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">V9</span>
+  <div class="p-tit"><h3>&quot;Esto reemplaza a tu PDF&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">lunes 11 de enero</span><span class="chip nivel">Nivel 4</span><span class="chip cta">PERFIL</span></div></div>
+  <button class="estado" data-cod="V9" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>¿Te acuerdas del PDF que te dije que no le mandaras a una marca? Esto es lo que lo reemplaza.</p>
+<p>Y ojo, no es un perfil bonito: si lo que buscas es diseño, una plantilla te sale más barata.</p>
+<p>Lo que tiene es que responde, en un minuto, lo que una marca necesita saber antes de decir que sí. Mira el de Luis. Arriba está quién es en una línea y sus cifras clave con la fecha, para que la marca sepa que están al día. Aquí la marca elige qué tipo de empresa es, por ejemplo una tienda de repuestos o una cooperativa, y el perfil le cambia lo que le muestra. Aquí están los lugares donde la gente lo ve en persona, cada uno con un video real: Cañar, Cuenca, Latacunga, Carchi, Palora. Aquí sus próximas fechas, y la marca puede pedir que le avisemos antes de cada una. Y abajo hay un botón para pedir el perfil completo, que solo se abre a marcas que nosotros verificamos, para que sus números no queden a la vista de cualquiera.</p>
+<p>Y a diferencia del PDF, este se actualiza cada mes, así que en junio sigue diciendo la verdad.</p>
+<p>En unos días abrimos los primeros cupos para armar el tuyo. Comenta PERFIL y te aviso primero.</p>
+</blockquote><p><strong>Nivel 4 · Le funciona a gente como yo</strong> · Grabación de pantalla con voz de Daniel · ≈55 s · Llamado: comenta PERFIL (aviso de apertura)<br />
+<strong>Estructura F100K:</strong> 17 · How to (recorrido guiado de un perfil real, de arriba abajo)<br />
+<strong>Pilar de valor:</strong> revelación. Ve por dentro lo que compraría.<br />
+<strong>Gatillo del gancho:</strong> curiosidad, y además cierra la promesa abierta del V1.<br />
+<strong>Requisito:</strong> permiso del deportista cuyo perfil se muestra. Solo partes del perfil público.</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: C)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Así lo ve</td>
+<td>"Así se ve el perfil comercial de un deportista cuando lo abre una marca."</td>
+<td>ASÍ LO VE UNA MARCA</td>
+<td>El perfil abriéndose en un celular.</td>
+</tr>
+<tr>
+<td>B · Un minuto</td>
+<td>"Una marca entiende este perfil en un minuto, y te muestro por qué."</td>
+<td>1 MINUTO PARA ENTENDERLO</td>
+<td>Un cronómetro sobre el perfil.</td>
+</tr>
+<tr class="elegida"><td><strong>C · El reemplazo</strong></td>
+<td>"¿Te acuerdas del PDF que te dije que no le mandaras a una marca? Esto es lo que lo reemplaza."</td>
+<td>ESTO REEMPLAZA A TU PDF</td>
+<td>Daniel arruga otra vez el PDF y aparece el perfil en el celular.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué C:</strong> paga la promesa que abrió el V1. Quien vio ese video se queda por la continuidad, y quien no lo vio entiende la idea igual.</p>
+
+<p><strong>Visuales, bloque por bloque</strong><br />
+1. <strong>Gancho:</strong> Daniel arruga el PDF y corte al perfil en el celular. Texto: "ESTO REEMPLAZA A TU PDF".<br />
+2. <strong>Recorrido:</strong> grabación de pantalla real con scroll lento, y cada parte se resalta con un recuadro rojo mientras Daniel la nombra: QUIÉN ES · TIPO DE EMPRESA · DÓNDE LO VEN · PRÓXIMAS FECHAS · PERFIL COMPLETO.<br />
+3. <strong>Vivo:</strong> un calendario que pasa de enero a junio mientras las cifras del perfil cambian. Texto: "EN JUNIO SIGUE AL DÍA".<br />
+4. <strong>Cierre:</strong> tarjeta roja. Texto: "COMENTA PERFIL · TE AVISO PRIMERO".</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Un perfil comercial responde lo que una marca necesita saber antes de decir que sí: quién eres, dónde te ven, a quién le llegas y cuándo compites. Y a diferencia de un PDF, se mantiene al día todo el año. En unos días abrimos los primeros cupos. Comenta PERFIL y te aviso primero.</p></div>
+</article>
+<article class="pieza" id="v10" data-cod="V10" data-tipo="video" data-nivel="5" data-cta="PERFIL" data-iso="2027-01-14">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">V10</span>
+  <div class="p-tit"><h3>&quot;Tu informe, vivo todo el año&quot; (apertura)</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">jueves 14 de enero</span><span class="chip nivel">Nivel 5</span><span class="chip cta">PERFIL</span></div></div>
+  <button class="estado" data-cod="V10" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>El informe que en diciembre te dije que no mandaras en PDF, desde hoy lo puedes tener vivo todo el año.</p>
+<p>Y te lo repito una vez más: no te prometo un auspicio, porque esa decisión es de la marca.</p>
+<p>Lo que te prometo es esto. Un perfil comercial que una marca entiende en un minuto, con tus escenarios, tu público y tus fechas, y que se actualiza solo cada mes. Un calendario que les avisa a tus marcas antes de cada competencia, para que no se vuelvan a enterar el lunes, como la marca de Carla. Un informe de cómo te fue cada mes, para que en diciembre no tengas que armar nada a última hora. Y una reunión al mes conmigo para decidir qué hacer con todo eso. Y si eliges el plan anual, incluye la Auditoría ProMatch, que revisa tu contenido y deja demostrado lo que sabes hacer frente a una marca.</p>
+<p>El plan Perfil cuesta [USD __ al mes o USD __ al año], y los primeros [10] inscritos tienen [precio de fundador].</p>
+<p>Así es que comenta PERFIL y te envío el enlace para inscribirte, o escríbeme directo al WhatsApp que está en mi perfil.</p>
+</blockquote><p><strong>Nivel 5 · Quiero entrar</strong> · Daniel a cámara · ≈60 s · Llamado: comenta PERFIL o WhatsApp<br />
+<strong>Estructura F100K:</strong> 2 · Pitch de venta (promesa → límite honesto → qué incluye → precio y cupos → llamado)<br />
+<strong>Pilar de valor:</strong> utilidad práctica (la oferta resuelve lo que la serie fue mostrando).<br />
+<strong>Gatillo del gancho:</strong> promesa de resultado, conectada con el V1.<br />
+<strong>Requisito:</strong> página del plan Perfil publicada, precios confirmados y decisión sobre los cupos de fundador. Lo que está entre corchetes se completa con esa decisión.</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: B)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · La apertura</td>
+<td>"Desde hoy puedes tener tu perfil comercial con Pro Motion."</td>
+<td>INSCRIPCIONES ABIERTAS</td>
+<td>Daniel con el perfil en el celular.</td>
+</tr>
+<tr class="elegida"><td><strong>B · El informe vivo</strong></td>
+<td>"El informe que en diciembre te dije que no mandaras en PDF, desde hoy lo puedes tener vivo todo el año."</td>
+<td>TU INFORME, VIVO TODO EL AÑO</td>
+<td>Un perfil que se actualiza mientras el calendario pasa de enero a diciembre.</td>
+</tr>
+<tr>
+<td>C · Los cupos</td>
+<td>"Quedan [10] cupos de fundador para tener tu perfil comercial."</td>
+<td>[10] CUPOS DE FUNDADOR</td>
+<td>Diez círculos rojos que se van llenando.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué B:</strong> cierra la serie donde empezó (el PDF de diciembre) y convierte la oferta en la respuesta a un problema que la audiencia ya reconoce.</p>
+
+<p><strong>Visuales, bloque por bloque</strong><br />
+1. <strong>Gancho:</strong> el perfil vivo y el calendario de enero a diciembre. Texto: "TU INFORME, VIVO TODO EL AÑO".<br />
+2. <strong>Límite:</strong> plano cerrado de Daniel. Texto: "NO PROMETEMOS AUSPICIOS".<br />
+3. <strong>Qué incluye:</strong> cuatro tarjetas que entran una por una: PERFIL QUE SE ACTUALIZA · AVISO A TUS MARCAS · INFORME MENSUAL · REUNIÓN CONMIGO. La quinta, en dorado: AUDITORÍA PROMATCH (PLAN ANUAL).<br />
+4. <strong>Precio y cupos:</strong> pantalla roja con el precio y los cupos de fundador.<br />
+5. <strong>Cierre:</strong> tarjeta roja con el WhatsApp. Texto: "COMENTA PERFIL".</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Desde hoy puedes inscribirte al plan Perfil de Pro Motion: un perfil comercial que se actualiza solo, un calendario que les avisa a tus marcas antes de cada competencia y un informe mensual, para que el próximo diciembre no armes nada a última hora. [Condición de fundador]. Comenta PERFIL y te envío el enlace.</p></div>
+</article></section><section id="s-carruseles-mensaje-lamina-por-lamina" class="sec"><h2><span>4. Carruseles (mensaje lámina por lámina)</span></h2><p>Formato 1080×1350, de 9 a 10 láminas, con la línea gráfica del Manual 2026. Cada carrusel tiene su formato del recetario de Fórmula 100K, tres opciones de portada (la imagen tiene que decir el tema aunque se tape el titular, y el titular va en 8 palabras o menos) y ejemplos concretos. Ninguno lleva hashtags.</p>
+<article class="pieza" id="c1" data-cod="C1" data-tipo="carrusel" data-nivel="3" data-cta="INFORME" data-iso="2026-12-17">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod carrusel">C1</span>
+  <div class="p-tit"><h3>&quot;No le mandes ese PDF a una marca&quot;</h3><div class="chips"><span class="chip tipo">Carrusel</span><span class="chip fecha">jueves 17 de diciembre</span><span class="chip nivel">Nivel 3</span><span class="chip cta">INFORME</span></div></div>
+  <button class="estado" data-cod="C1" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar láminas</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><p class="voz idea"><strong>La idea en una línea:</strong> antes de mandarle tu informe del año a una marca, revisa que tenga estas seis cosas, con ejemplos de cómo se escribe mal y cómo se escribe bien.</p>
+<p><strong>Formato F100K:</strong> G01 · Checklist guardable, con pares "así no / así sí" · <strong>Objetivo:</strong> guardado y comentarios con INFORME · Continúa al V1.</p>
+<p><strong>Tres opciones de portada</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Titular</th>
+<th>Imagen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A</strong></td>
+<td>NO LE MANDES ESE PDF A UNA MARCA</td>
+<td>Un PDF impreso y arrugado, lleno de fotos y medallas, con un círculo rojo a mano y una flecha.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>LO QUE TU INFORME 2026 NO PUEDE OLVIDAR</td>
+<td>Una hoja con seis casillas, dos marcadas, sobre fotos y medallas regadas.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>TU AÑO COMO DEPORTISTA PROFESIONAL, EN 6 PUNTOS</td>
+<td>La línea de tiempo del año con seis hitos marcados.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> repite el gancho del V1 del día anterior, así que quien vio el video reconoce la serie, y la imagen del PDF arrugado se entiende sin leer.</p>
+<ol class="voz laminas">
+<li><strong>Portada:</strong> "No le mandes ese PDF a una marca". Etiqueta roja: "ANTES DE QUE TERMINE DICIEMBRE".</li>
+<li>"Antes de mandarle tu informe del año a una marca, revisa que tenga estas seis cosas. Si le falta alguna, a la marca le va a costar justificarte para 2027."</li>
+<li><strong>☐ Dónde estuviste.</strong> Así no: "Competí en 8 fechas." Así sí: "Competí en 8 fechas, en 5 ciudades: Cuenca, Loja, Ambato, Quito y Puyo." → La marca ve en qué ciudades puede estar contigo.</li>
+<li><strong>☐ A quién le llegaste.</strong> Así no: "Tengo 4.200 seguidores." Así sí: "La mayoría de mi público tiene entre 18 y 34 años y está en Azuay y Loja." → La marca sabe si tu gente es su cliente.</li>
+<li><strong>☐ Lo que provocaste.</strong> Así no: "Mucha gente me apoya." Así sí: "Después de la fecha de Loja, 23 personas me escribieron para preguntarme por mi casco." → Eso es lo que una marca no puede comprar en otro lado.</li>
+<li><strong>☐ Lo que hiciste por la marca.</strong> Así no: "Gracias por el apoyo." Así sí: "Tu producto salió en 14 publicaciones y en 3 competencias, y el video de mayo fue el que más se compartió." → Así puede justificar ante su equipo lo que invirtió.</li>
+<li><strong>☐ Lo que aprendiste.</strong> Así no: "Fue un gran año." Así sí: "Los videos de mis entrenamientos funcionaron mejor que los de resultados. En 2027 vamos a hacer más de esos." → Una marca confía más en quien mide que en quien solo celebra.</li>
+<li><strong>☐ Lo que viene.</strong> Así no: "Espero seguir contando con ustedes." Así sí: "Mi primera fecha es en marzo, en Cuenca. Te propongo un sorteo con mis seguidores de la ciudad." → Aquí el informe deja de ser un gracias y se vuelve tu primera propuesta.</li>
+<li>"Y que no se quede en un PDF que nadie vuelve a abrir: si en junio no está al día, ya no le sirve a nadie."</li>
+<li><strong>Cierre:</strong> "Si quieres armar tu informe con nosotros antes de que termine diciembre, comenta INFORME y te escribo."</li>
+</ol>
+<p><strong>Nota:</strong> las cifras de las láminas son ejemplos. En cada lámina va una etiqueta pequeña que dice "ejemplo".</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Seis cosas que tiene que tener tu informe del año para que no sea solo un gracias, sino el punto de partida de tus propuestas para 2027. Guárdalo y revísalo antes de mandarlo. Si quieres armarlo con nosotros, comenta INFORME.</p></div>
+</article>
+<article class="pieza" id="c2" data-cod="C2" data-tipo="carrusel" data-nivel="2" data-cta="" data-iso="2026-12-19">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod carrusel">C2</span>
+  <div class="p-tit"><h3>&quot;Si yo fuera tu auspiciante, te dejaría en visto&quot;</h3><div class="chips"><span class="chip tipo">Carrusel</span><span class="chip fecha">sábado 19 de diciembre</span><span class="chip nivel">Nivel 2</span></div></div>
+  <button class="estado" data-cod="C2" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar láminas</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><p class="voz idea"><strong>La idea en una línea:</strong> el mensaje de Andrés (del V2) leído línea por línea por la marca, y debajo el de Mateo, que sí recibió respuesta.</p>
+<p><strong>Formato F100K:</strong> G15 · Chat comentado (burbujas de WhatsApp, y debajo de cada una lo que piensa la marca en un globo del manual) · <strong>Objetivo:</strong> comentarios y guardados · Continúa al V2.</p>
+<p><strong>Tres opciones de portada</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Titular</th>
+<th>Imagen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A</strong></td>
+<td>SI YO FUERA TU AUSPICIANTE, TE DEJARÍA EN VISTO</td>
+<td>Un chat de WhatsApp con un mensaje largo y el "Visto" circulado en rojo.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>ASÍ LEYÓ LA MARCA EL MENSAJE DE ANDRÉS</td>
+<td>El jabalí leyendo el celular con cara de duda.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>LO QUE PIENSA UNA MARCA AL LEER TU MENSAJE</td>
+<td>Un chat con globos de pensamiento sobre cada línea.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> es el nombre de una de las series editoriales de Pro Motion, y la imagen del "Visto" es una situación que todo deportista ya vivió.</p>
+<ol class="voz laminas">
+<li><strong>Portada:</strong> "Si yo fuera tu auspiciante, te dejaría en visto". Captura del chat con el "Visto" circulado.</li>
+<li><strong>El mensaje completo de Andrés:</strong> "Hola, buenas tardes. Soy motociclista, campeón provincial y tengo 4.000 seguidores. Busco auspicio para la temporada 2027. Adjunto mi portafolio. Quedo atento."</li>
+<li><strong>"Soy motociclista, campeón provincial."</strong> → Lo que piensa la marca: "Felicidades. Pero todavía no sé qué tiene que ver eso conmigo."</li>
+<li><strong>"Tengo 4.000 seguidores."</strong> → "¿Y dónde están? Yo estoy abriendo locales en Cuenca, no en todo el país."</li>
+<li><strong>"Busco auspicio para la temporada 2027."</strong> → "Me cuentas lo que necesitas tú. Todavía no sé qué gano yo."</li>
+<li><strong>"Adjunto mi portafolio."</strong> → "Son 12 páginas de fotos y medallas. Lo abro, paso rápido y lo cierro."</li>
+<li><strong>"Quedo atento."</strong> → "Y ahora me toca a mí inventar qué podríamos hacer juntos. Casi nunca tengo tiempo para eso."</li>
+<li><strong>El mensaje de Mateo, que sí recibió respuesta:</strong> "Vi que están llegando a Cuenca. Compito cuatro veces al año en Azuay, y la gente que va a verme es justamente la que ustedes buscan. En la fecha de marzo podemos llevar producto y hacer un sorteo que se reclama en su tienda. Después te mando cuántos participaron y cuántos llegaron." → Respuesta de la marca: "¿Cuándo nos reunimos?"</li>
+<li>"La diferencia no estuvo en el talento. Andrés pidió, y Mateo llegó con una solución en la mano. Un auspicio no se pide. Se negocia."</li>
+<li><strong>Cierre:</strong> "Guárdalo antes de escribirle a la próxima marca. ¿Cuál de las frases de Andrés tenía tu último mensaje? Te leo en comentarios."</li>
+</ol>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Leí este mensaje con los ojos de una marca, línea por línea. Casi todos dicen lo mismo: lo que necesita el deportista, pero no lo que ganaría la marca. ¿Cuál de estas frases tenía tu último mensaje?</p></div>
+</article>
+<article class="pieza" id="c3" data-cod="C3" data-tipo="carrusel" data-nivel="1" data-cta="" data-iso="2026-12-22">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod carrusel">C3</span>
+  <div class="p-tit"><h3>&quot;Le vendiste zapatillas a una marca sin saberlo&quot;</h3><div class="chips"><span class="chip tipo">Carrusel</span><span class="chip fecha">martes 22 de diciembre</span><span class="chip nivel">Nivel 1</span></div></div>
+  <button class="estado" data-cod="C3" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar láminas</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><p class="voz idea"><strong>La idea en una línea:</strong> seis cosas que el deportista ya hace gratis por las marcas cada semana, cada una con lo que la marca ve ahí.</p>
+<p><strong>Formato F100K:</strong> F02 · Pantalla dividida: casos en serie (arriba lo que haces, abajo lo que ve la marca) · Estilo de post informativo del manual, con el perezoso haciendo cada acción · <strong>Objetivo:</strong> compartidos y guardados · Continúa al V3.</p>
+<p><strong>Tres opciones de portada</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Titular</th>
+<th>Imagen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A</strong></td>
+<td>LE VENDISTE ZAPATILLAS A UNA MARCA SIN SABERLO</td>
+<td>El perezoso entregándole una caja de zapatillas a un seguidor, y la marca mirando de lejos sin enterarse.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>6 COSAS QUE YA HACES GRATIS POR LAS MARCAS</td>
+<td>El perezoso con seis logos circulados en rojo.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>TU CAMISETA NO ES UNA VALLA</td>
+<td>Una camiseta convertida en valla en la carretera.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> es una historia en una línea, con un objeto concreto (la caja de zapatillas) que se entiende sin leer y que retoma el ejemplo del V3.</p>
+<ol class="voz laminas">
+<li><strong>Portada:</strong> "Le vendiste zapatillas a una marca sin saberlo". Etiqueta roja: "Y NO TE PAGÓ".</li>
+<li>"Después de una competencia, tres personas te preguntaron qué zapatillas usabas. Una se las compró al mes siguiente. Tú hiciste la venta, y la marca nunca se enteró. Y no es lo único que haces gratis."</li>
+<li><strong>Arriba:</strong> "Respondes cuando te preguntan qué usas." <strong>Abajo:</strong> "Eso es una recomendación, y es de lo que más le cuesta conseguir a una marca."</li>
+<li><strong>Arriba:</strong> "Te tomas la foto con tu ropa de entrenar." <strong>Abajo:</strong> "Su producto en manos de alguien en quien la gente confía."</li>
+<li><strong>Arriba:</strong> "Etiquetas el gimnasio donde entrenas." <strong>Abajo:</strong> "Le estás llevando gente a su puerta."</li>
+<li><strong>Arriba:</strong> "Compites en una ciudad distinta cada mes." <strong>Abajo:</strong> "La gente de esa ciudad te ve en persona. Una marca que vende ahí podría estar contigo."</li>
+<li><strong>Arriba:</strong> "Cuentas cómo te preparas para una carrera." <strong>Abajo:</strong> "Una marca puede contar su producto dentro de tu historia, sin que parezca un anuncio."</li>
+<li><strong>Arriba:</strong> "Agradeces a quien te ayudó con el viaje." <strong>Abajo:</strong> "Ese agradecimiento ya es un espacio para una marca, y hoy lo regalas."</li>
+<li>"No te digo que les cobres desde mañana. Te digo que empieces a anotarlo, porque lo que no está anotado, una marca no lo puede ver."</li>
+<li><strong>Cierre:</strong> "Revisa tus últimas diez publicaciones y cuéntame cuántas de estas ya haces. Y si conoces a alguien que también lo está regalando, mándale esto."</li>
+</ol>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Muchas de las cosas que una marca paga en publicidad ya las haces tú cada semana, gratis y sin darte cuenta. No se trata de cobrarlas mañana, sino de empezar a anotarlas, porque eso es lo primero que vas a poder ofrecer. ¿Cuántas de estas ya haces?</p></div>
+</article>
+<article class="pieza" id="c4" data-cod="C4" data-tipo="carrusel" data-nivel="3" data-cta="PERFIL" data-iso="2026-12-29">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod carrusel">C4</span>
+  <div class="p-tit"><h3>&quot;7 respuestas que una marca busca en tu perfil&quot;</h3><div class="chips"><span class="chip tipo">Carrusel</span><span class="chip fecha">martes 29 de diciembre</span><span class="chip nivel">Nivel 3</span><span class="chip cta">PERFIL</span></div></div>
+  <button class="estado" data-cod="C4" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar láminas</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><p class="voz idea"><strong>La idea en una línea:</strong> las siete preguntas que una marca se hace al abrir tu perfil, cada una con una frase para llenar y copiar.</p>
+<p><strong>Formato F100K:</strong> G08 · Molde para copiar (una frase con espacios en blanco por lámina) · <strong>Objetivo:</strong> guardado y comentarios con PERFIL (Diagnosticador).</p>
+<p><strong>Tres opciones de portada</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Titular</th>
+<th>Imagen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A</strong></td>
+<td>7 RESPUESTAS QUE UNA MARCA BUSCA EN TU PERFIL</td>
+<td>La lupa del jabalí sobre el perfil de un deportista en un celular real.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>LLENA ESTO Y TU PERFIL CAMBIA</td>
+<td>Una hoja con espacios en blanco y un lápiz.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>TE LO DEJO TAL CUAL</td>
+<td>Una carpeta abierta con una nota a mano: "cópialo".</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> promete un número concreto y la imagen muestra justo lo que hace una marca (revisar tu perfil con lupa).</p>
+<ol class="voz laminas">
+<li><strong>Portada:</strong> "7 respuestas que una marca busca en tu perfil". Debajo, pequeño: "Te lo dejo para copiar".</li>
+<li>"Una marca no lee tu perfil de arriba abajo: lo recorre buscando respuestas. Si no las encuentra rápido, pasa al siguiente. Llena estas siete frases y ya tienes la base."</li>
+<li><strong>¿Quién eres, en una línea?</strong> "Soy <strong><em>, compito en ___ y represento a </em></strong>." → Si no lo puedes decir en una línea, la marca no sabe cómo presentarte a su equipo.</li>
+<li><strong>¿A quién le llegas?</strong> "La mayoría de mi público tiene entre ___ y ___ años y está en ___." → Así la marca sabe si tu gente es su cliente.</li>
+<li><strong>¿Dónde te ve la gente en persona?</strong> "Este año competí en <strong><em>, ___ y </em></strong>." → Ahí una marca puede estar contigo, frente a su propia gente.</li>
+<li><strong>¿Qué sabes hacer frente a una cámara?</strong> "Puedo presentar un producto en video, como en ___ (tu mejor video)." → Si lo haces tú, la marca no tiene que contratar a nadie más.</li>
+<li><strong>¿Con quién ya trabajaste, y qué recibieron?</strong> "Con ___ hicimos <strong><em>, y el resultado fue </em></strong>." → Si todavía no tienes marcas, pon tu publicación que más se compartió.</li>
+<li><strong>¿Qué ofreces, y cuándo?</strong> "En 2027 compito en ___ (fechas). Puedo ofrecer ___." → Sin fechas, la marca no puede planificar nada contigo.</li>
+<li><strong>¿Qué buscas?</strong> "Busco ___ (producto, canje, aporte económico o acceso a eventos)." → Si no lo dices, la marca no sabe qué responderte.</li>
+<li><strong>Cierre:</strong> "Guárdalo para cuando actualices tu perfil. Y si quieres saber cuáles de estas respuestas ya se ven en tu proyecto, comenta PERFIL y te envío el diagnóstico gratuito."</li>
+</ol>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Una marca no lee tu perfil completo: lo recorre buscando respuestas, y si no las encuentra, pasa al siguiente. Te dejo siete frases para llenar. Guárdalo, y si quieres saber cuáles ya se ven en tu proyecto, comenta PERFIL.</p></div>
+</article>
+<article class="pieza" id="c5" data-cod="C5" data-tipo="carrusel" data-nivel="4" data-cta="PERFIL" data-iso="2027-01-07">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod carrusel">C5</span>
+  <div class="p-tit"><h3>&quot;Seis provincias lo ven en persona&quot; (Luis)</h3><div class="chips"><span class="chip tipo">Carrusel</span><span class="chip fecha">jueves 7 de enero</span><span class="chip nivel">Nivel 4</span><span class="chip cta">PERFIL</span></div></div>
+  <button class="estado" data-cod="C5" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar láminas</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><p class="voz idea"><strong>La idea en una línea:</strong> el recorrido real de Luis por seis provincias, y lo que ve una marca en cada lugar.</p>
+<p><strong>Formato F100K:</strong> G07 · Mini caso de estudio sobre fotos reales (foto protagonista, texto corto en Clash Display, sin brochas) · <strong>Objetivo:</strong> guardado y comentarios con PERFIL · Continúa al V7.<br />
+<strong>Requisito:</strong> permiso de Luis. Fotos donde él es el protagonista.</p>
+<p><strong>Tres opciones de portada</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Titular</th>
+<th>Imagen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A</strong></td>
+<td>6 PROVINCIAS LO VEN. SUS SEGUIDORES NO LO DICEN.</td>
+<td>Luis en el aire, con el público del pueblo detrás, y un mapa pequeño del Ecuador con seis provincias en rojo.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>11 HORAS DE VIAJE PARA SU PRIMER PODIO</td>
+<td>Luis en el podio de San Gabriel.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>MENOS DE 2.000 SEGUIDORES. ¿Y QUÉ?</td>
+<td>Captura de su perfil con el número circulado.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> complementa al V7 del día anterior (el viaje) con el mapa completo, y la imagen junta los dos datos: gente real y alcance geográfico.</p>
+<ol class="voz laminas">
+<li><strong>Portada:</strong> "6 provincias lo ven. Sus seguidores no lo dicen."</li>
+<li><strong>Cañar, su tierra.</strong> "Arrancó la temporada 2025 compitiendo en casa, y el Municipio lo reconoció en los 201 años de cantonización." → Una marca de su provincia tiene ahí a su gente.</li>
+<li><strong>Cuenca.</strong> "Primera válida del provincial y su primer podio de 2026." → La ciudad más grande donde compite: más gente, más ojos.</li>
+<li><strong>Latacunga.</strong> "Cierre del MX Challenge 2025." → Otra provincia, otro público que ya lo conoce.</li>
+<li><strong>San Gabriel de Montúfar, Carchi.</strong> "Once horas de viaje, las fiestas de 120 años de cantonización y su primer podio nacional." → Una marca puede llegar con él hasta la frontera norte.</li>
+<li><strong>Palora, Amazonía.</strong> "Su primera vez en el Oriente." → Una región a la que pocas marcas llegan con un deportista.</li>
+<li><strong>Saraguro.</strong> "Volvió a competir después de una caída." → Una historia que la gente sigue, y que una marca puede acompañar.</li>
+<li><strong>Yanachupilla, su comunidad.</strong> "El Pawkar Raymi: más de 20.000 reproducciones." → La gente lo busca también fuera de la competencia.</li>
+<li>"Todo esto ya estaba en su Instagram. Lo único que hicimos fue ordenarlo para que una marca lo pueda leer."</li>
+<li><strong>Cierre:</strong> "Si quieres que tu proyecto se lea así, comenta PERFIL y te envío el diagnóstico gratuito. Datos de Pro Motion Sport Marketing a diciembre de 2026."</li>
+</ol>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+A Luis lo ve gente en persona en seis provincias y tres regiones del Ecuador, desde la frontera norte hasta la Amazonía. Eso no se ve en su número de seguidores, pero es lo primero que le interesa a una marca que vende en esos lugares. Comenta PERFIL y te envío el diagnóstico gratuito.</p>
+<p><strong>Por confirmar:</strong> fechas y cifras de cada lámina con Luis antes de publicar.</p></div>
+</article>
+<article class="pieza" id="c6" data-cod="C6" data-tipo="carrusel" data-nivel="4 5" data-cta="PERFIL" data-iso="2027-01-12">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod carrusel">C6</span>
+  <div class="p-tit"><h3>&quot;Qué pasó después del ¿Cuándo nos reunimos?&quot;</h3><div class="chips"><span class="chip tipo">Carrusel</span><span class="chip fecha">martes 12 de enero</span><span class="chip nivel">Nivel 4–5</span><span class="chip cta">PERFIL</span></div></div>
+  <button class="estado" data-cod="C6" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar láminas</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><p class="voz idea"><strong>La idea en una línea:</strong> la historia de Mateo (del V2) continúa, y muestra las cuatro cosas que hace un perfil comercial: que la marca te encuentre, te crea, te diga que sí y se quede.</p>
+<p><strong>Formato F100K:</strong> G13 · De A a B en etapas, contado como historia · Estilo ilustrativo con figuras minimalistas sobre geometría · <strong>Objetivo:</strong> venta (lista de aviso con PERFIL).</p>
+<p><strong>Tres opciones de portada</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Titular</th>
+<th>Imagen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A</strong></td>
+<td>¿QUÉ PASÓ DESPUÉS DEL "¿CUÁNDO NOS REUNIMOS?"?</td>
+<td>El chat de Mateo con la respuesta de la marca, y Mateo caminando hacia una mesa de reunión.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>NO TODOS LOS PERFILES COMERCIALES HACEN LO MISMO</td>
+<td>Cuatro perfiles en celulares, uno resaltado en rojo.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>4 COSAS QUE HACE UN PERFIL COMERCIAL</td>
+<td>Una escalera de cuatro escalones con un deportista subiendo.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué A:</strong> retoma una historia que la audiencia ya conoce y deja la intriga de qué pasó después. Lo que se explica en cada lámina deja de ser teoría y pasa a ser el siguiente capítulo.</p>
+<ol class="voz laminas">
+<li><strong>Portada:</strong> "¿Qué pasó después del '¿Cuándo nos reunimos?'?" Etiqueta: "LA HISTORIA DE MATEO, PARTE 2".</li>
+<li>"Mateo, el motociclista de Cuenca, consiguió la reunión con la marca de hidratación. Y lo que pasó después muestra las cuatro cosas que puede hacer un perfil comercial."</li>
+<li><strong>1 · Que la marca te encuentre y te entienda.</strong> "Antes de la reunión, la marca abrió su perfil comercial y en un minuto vio dónde compite, a quién le llega y cuándo son sus fechas." → No tuvo que explicarse de cero.</li>
+<li><strong>2 · Que la marca te crea.</strong> "En la reunión le preguntaron: '¿Y cómo sé que sabes presentar un producto?'. Mateo les mostró sus videos, revisados y con el sello de Pro Motion." → Ya no era su palabra contra la de otro deportista.</li>
+<li><strong>3 · Que la marca te diga que sí.</strong> "Salió de la reunión con una propuesta escrita: la fecha de marzo, el sorteo, el producto en la meta y la inversión." → La marca no tuvo que imaginar nada: lo tenía en papel.</li>
+<li><strong>4 · Que la marca se quede.</strong> "Después de marzo, la marca recibió cuántos participaron y cuántos llegaron a la tienda, y un aviso tres semanas antes de la fecha de junio." → Cuando llegó diciembre, la marca recordaba todo lo que hicieron juntos.</li>
+<li>"Y lo de Mateo con su marca (resultados y propuestas) no se publica. Solo lo ven las marcas que Pro Motion verifica."</li>
+<li>"Ojo: nadie le garantizó el auspicio a Mateo. Lo que hizo el perfil fue darle a la marca argumentos para decir que sí."</li>
+<li>"Mateo es un ejemplo inventado. Lo que no es inventado es el proceso: es el que hacemos en Pro Motion con cada perfil comercial."</li>
+<li><strong>Cierre:</strong> "En unos días abrimos los primeros cupos. Comenta PERFIL y te aviso primero."</li>
+</ol>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Conseguir la reunión es solo el primer paso. Un perfil comercial hace que la marca te entienda, te crea, te diga que sí y se quede contigo. Así siguió la historia de Mateo. En unos días abrimos los primeros cupos: comenta PERFIL y te aviso primero.</p></div>
+</article></section><section id="s-serie-sin-canva-sin-disenador-del-18-al-27-de-en" class="sec"><h2><span>4b. Serie &quot;Sin Canva, sin diseñador&quot;</span></h2><p><strong>El concepto:</strong> el deportista ya no tiene que abrir Canva, pagarle a un diseñador ni acordarse de actualizar su portafolio. Su perfil comercial se crea desde Pro Motion con sus datos reales y se mantiene vivo solo. Todas las piezas cierran igual: <em>"Si no sabes por dónde empezar, crea el tuyo de forma automática con Pro Motion. Comenta CREAR y te envío el enlace."</em></p>
+<p><strong>Cómo encaja con tu argumento de venta:</strong> el valor no está en que el perfil sea bonito, porque eso cualquiera lo hace con una plantilla. El valor está en que no se queda viejo (se actualiza cada mes), avisa a tus marcas antes de cada fecha, te arma el informe y te conecta con marcas en ProMatch. La serie dice "sin Canva" para enganchar, pero vende "vivo y conectado".</p>
+<p><strong>Por qué seis piezas:</strong> el concepto tiene que recorrer todos los niveles de confianza. Primero el deportista reconoce el problema, después aprende a hacerlo bien, después ve que se puede hacer solo y, al final, se le responde la objeción.</p><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pieza</th>
+<th>Formato</th>
+<th>Nivel</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>"Tu portafolio dejó de decir la verdad en marzo"</td>
+<td>Video, Daniel a cámara</td>
+<td>1–2</td>
+<td>Nombra el problema: el portafolio se queda viejo</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>"Si fuera deportista, así armaría mi propuesta 2027"</td>
+<td>Carrusel (al estilo de la referencia de Jaco)</td>
+<td>3</td>
+<td>Enseña a hacerlo bien, paso a paso</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>"Lo primero que haría no es abrir Canva"</td>
+<td>Video, Daniel a cámara</td>
+<td>3</td>
+<td>El mismo paso a paso, contado con un ejemplo</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>"Así se arma tu perfil en Pro Motion"</td>
+<td>Video con grabación de pantalla</td>
+<td>4</td>
+<td>Demuestra que se crea solo</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>"Tu portafolio en Canva o tu perfil vivo"</td>
+<td>Carrusel comparativo</td>
+<td>4</td>
+<td>Pone las dos opciones lado a lado</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>"¿Y por qué no lo hago yo en Canva?"</td>
+<td>Video respondiendo un comentario</td>
+<td>4–5</td>
+<td>Responde la objeción con honestidad</td>
+</tr>
+<tr>
+<td>Después</td>
+<td>"El perfil que armó [deportista]"</td>
+<td>Publicación en colaboración</td>
+<td>6</td>
+<td>Cierra el loop con un suscriptor real</td>
+</tr>
+</tbody>
+</table><p><strong>Condición para publicar cualquiera de estas:</strong> el enlace para crear el perfil tiene que existir y funcionar. Todo lo que se muestre en pantalla tiene que ser real. La edición por nota de voz todavía no está construida, así que no se promete hasta que exista.</p>
+<article class="pieza" id="s1" data-cod="S1" data-tipo="video" data-nivel="1 2" data-cta="CREAR" data-iso="2027-01-18">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">S1</span>
+  <div class="p-tit"><h3>&quot;Tu portafolio dejó de decir la verdad en marzo&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">lunes 18 de enero</span><span class="chip nivel">Nivel 1–2</span><span class="chip cta">CREAR</span></div></div>
+  <button class="estado" data-cod="S1" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Este portafolio lo hiciste en enero, y en marzo ya estaba mintiendo.</p>
+<p>Y no es culpa tuya, ni del diseñador.</p>
+<p>Mira lo que pasa casi siempre. En enero abres una plantilla en Canva, o le pagas a un diseñador, y después de dos fines de semana tienes un PDF precioso, con tus fotos, tus resultados y tus seguidores.</p>
+<p>En febrero se lo mandas a tres marcas.</p>
+<p>En marzo ganas tu primer podio del año, pasas de tres mil a cuatro mil seguidores, y el PDF sigue diciendo tres mil y sin el podio.</p>
+<p>En junio una marca por fin te pide tu portafolio, y se lo mandas igual, porque actualizarlo significa volver a abrir Canva o volver a escribirle al diseñador, y nunca hay tiempo.</p>
+<p>Y en diciembre, cuando toca hacer el informe del año, empiezas otra vez de cero.</p>
+<p>Lo que pasa es que el problema nunca fue el diseño. El problema es que tu portafolio es una foto de un momento, y tu carrera se mueve todos los meses.</p>
+<p>Por eso en Pro Motion lo hicimos al revés: tu perfil comercial se arma con tus datos reales y se actualiza solo cada mes. Sin Canva, sin diseñador y sin tener que acordarte.</p>
+<p>Así es que, si quieres crear el tuyo, comenta CREAR y te envío el enlace.</p>
+</blockquote><p><strong>Video · Daniel a cámara · ≈60 s · Llamado: comenta CREAR</strong><br />
+<strong>Estructura F100K:</strong> 28 · El esqueleto del tiempo (una acción pequeña que se va deteriorando mes a mes)<br />
+<strong>Pilar de valor:</strong> validación emocional. "Esto es exactamente lo que me pasa."<br />
+<strong>Gatillo del gancho:</strong> identificación.</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · El mes</strong></td>
+<td>"Este portafolio lo hiciste en enero, y en marzo ya estaba mintiendo."</td>
+<td>ENERO: LO HICISTE. MARZO: YA MENTÍA.</td>
+<td>Un PDF con la fecha "enero" y un calendario que pasa las hojas.</td>
+</tr>
+<tr>
+<td>B · El diseñador</td>
+<td>"Le pagaste a un diseñador por tu portafolio, y te duró dos meses."</td>
+<td>TE DURÓ 2 MESES</td>
+<td>Un PDF que se pone amarillo como papel viejo.</td>
+</tr>
+<tr>
+<td>C · La pregunta</td>
+<td>"¿Cuándo fue la última vez que actualizaste tu portafolio?"</td>
+<td>¿CUÁNDO LO ACTUALIZASTE?</td>
+<td>Un archivo con la fecha de modificación circulada en rojo.</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Visuales:</strong> una línea de tiempo de enero a diciembre que avanza en la parte superior durante todo el video. En cada mes, el PDF se ve igual mientras la realidad cambia al lado: llega el podio, el contador sube, llega el mensaje de la marca. En diciembre, el PDF se rompe y aparece una hoja en blanco. Cierre: el perfil vivo actualizándose y tarjeta roja con "COMENTA CREAR".</p>
+<p class="pie"><strong>Pie de publicación:</strong> Tu portafolio es una foto de enero, y tu carrera se mueve todos los meses. En Pro Motion tu perfil comercial se arma con tus datos reales y se actualiza solo. Comenta CREAR y te envío el enlace para crear el tuyo.</p></div>
+</article>
+<article class="pieza" id="s2" data-cod="S2" data-tipo="carrusel" data-nivel="3" data-cta="CREAR" data-iso="2027-01-19">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod carrusel">S2</span>
+  <div class="p-tit"><h3>&quot;Si fuera deportista, así armaría mi propuesta 2027&quot;</h3><div class="chips"><span class="chip tipo">Carrusel</span><span class="chip fecha">martes 19 de enero</span><span class="chip nivel">Nivel 3</span><span class="chip cta">CREAR</span></div></div>
+  <button class="estado" data-cod="S2" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar láminas</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><p><strong>Carrusel · Formato F100K:</strong> F09 · Tu foto fija + tarjeta (la cara de Daniel en cada lámina, con una tarjeta por paso) · <strong>Objetivo:</strong> guardado y comentarios con CREAR · Toma como referencia el carrusel de @jaco.rueda, pero con el enfoque de Pro Motion: empezar por la marca, lo que provocas en la gente, acciones con fechas y cómo se mide.<br />
+<strong>La idea en una línea:</strong> Daniel arma, paso a paso, la propuesta de un deportista inventado (un corredor de montaña de Loja) para una cooperativa, y al final ofrece crearla de forma automática.</p>
+<p><strong>Tres opciones de portada</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Titular</th>
+<th>Imagen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A</strong></td>
+<td>SI FUERA DEPORTISTA, ASÍ ARMARÍA MI PROPUESTA 2027</td>
+<td>Daniel en un escritorio con una carpeta que dice "PROPUESTA 2027" y un mapa de Loja con notas.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>7 PASOS PARA TU PROPUESTA COMERCIAL 2027</td>
+<td>Una escalera de siete escalones sobre un círculo rojo.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>LO PRIMERO NO ES ABRIR CANVA</td>
+<td>Daniel cerrando una laptop con Canva abierto.</td>
+</tr>
+</tbody>
+</table>
+<ol class="voz laminas">
+<li><strong>Portada:</strong> "Si fuera deportista, así armaría mi propuesta 2027".</li>
+<li>"Imagínate que soy corredor de montaña en Loja y quiero trabajar con una cooperativa que tiene agencias en toda la provincia. No empezaría por mi portafolio. Empezaría por la marca."</li>
+<li><strong>Paso 1 · Estudio a la marca antes de escribirle.</strong> Qué está lanzando, en qué ciudades está, a quién le quiere llegar. <em>Ejemplo: este año quiere que más jóvenes abran su primera cuenta de ahorro.</em></li>
+<li><strong>Paso 2 · Me presento en una línea, desde lo que tenemos en común.</strong> <em>"Soy corredor de montaña de Loja, y la gente que va a verme competir es justamente la gente joven a la que ustedes quieren llegar."</em></li>
+<li><strong>Paso 3 · Muestro a quién le llego, con capturas reales.</strong> Edad, ciudades y mis publicaciones más compartidas. <em>Una captura real convence más que un número escrito a mano.</em></li>
+<li><strong>Paso 4 · Cuento lo que provoco en la gente.</strong> <em>Los chicos que me escriben para preguntarme cómo empezar a entrenar, o el grupo que salió a correr conmigo un domingo.</em> → Eso no lo compra la marca en otro lado.</li>
+<li><strong>Paso 5 · Propongo acciones concretas, con fechas.</strong> <em>Abril, carrera en Loja: un punto de la cooperativa en la meta donde los corredores jóvenes abren su cuenta. Julio: un reto de ahorro y entrenamiento con mis seguidores.</em></li>
+<li><strong>Paso 6 · Digo cómo lo vamos a medir.</strong> <em>Cuántas cuentas se abrieron en la meta y cuántos participaron en el reto.</em> → Así, en diciembre, la cooperativa tiene con qué justificarme.</li>
+<li><strong>Paso 7 · Digo qué busco y le dejo mi calendario 2027 completo.</strong> Producto, canje, aporte económico o acceso a eventos, y todas mis fechas.</li>
+<li><strong>Cierre:</strong> "¿No sabes por dónde empezar? No tienes que hacerlo a mano ni en Canva: con Pro Motion lo creas de forma automática. Comenta CREAR y te envío el enlace."</li>
+</ol>
+<p><strong>Nota:</strong> el corredor y la cooperativa son un ejemplo inventado. El carrusel muestra la lógica general, nunca la plantilla interna de propuestas de Pro Motion.</p>
+<p class="pie"><strong>Pie de publicación:</strong> Si mañana fuera deportista y quisiera trabajar con una marca en 2027, no empezaría por mi portafolio, sino por la marca. Te dejo los siete pasos con un ejemplo. Guárdalo, y si quieres crear el tuyo de forma automática, comenta CREAR.</p></div>
+</article>
+<article class="pieza" id="s3" data-cod="S3" data-tipo="video" data-nivel="3" data-cta="CREAR" data-iso="2027-01-20">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">S3</span>
+  <div class="p-tit"><h3>&quot;Lo primero que haría no es abrir Canva&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">miércoles 20 de enero</span><span class="chip nivel">Nivel 3</span><span class="chip cta">CREAR</span></div></div>
+  <button class="estado" data-cod="S3" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Si yo fuera deportista y quisiera un auspicio para 2027, lo primero que haría no es abrir Canva.</p>
+<p>Porque una plantilla bonita te resuelve el diseño, pero no te dice qué ponerle adentro.</p>
+<p>Así es que te lo armo como si yo fuera tú. Imagínate que soy corredor de montaña en Loja y quiero trabajar con una cooperativa que tiene agencias en toda la provincia.</p>
+<p>Lo primero que haría es estudiar a la cooperativa antes de escribirle: qué está lanzando y a quién le quiere llegar. Digamos que este año quiere que más jóvenes abran su primera cuenta de ahorro. Entonces me presentaría justamente desde ahí: soy corredor de montaña de Loja, y la gente que va a verme competir es la gente joven a la que ustedes quieren llegar.</p>
+<p>Después le mostraría a quién le llego, con capturas reales de mis estadísticas y no con números escritos a mano. Y lo más importante, le contaría lo que provoco en la gente: los chicos que me escriben para preguntarme cómo empezar a entrenar, o el grupo que salió a correr conmigo un domingo.</p>
+<p>De ahí sí le propondría acciones con fechas: en la carrera de abril, un punto de la cooperativa en la meta donde los corredores jóvenes abren su cuenta, y en julio un reto de ahorro y entrenamiento con mis seguidores. Y le diría cómo lo vamos a medir, para que en diciembre la cooperativa tenga con qué justificarme.</p>
+<p>Al final, le diría qué busco y le dejaría mi calendario completo de 2027.</p>
+<p>Y si no sabes por dónde empezar, no tienes que hacerlo a mano: con Pro Motion lo creas de forma automática, con tus datos reales, y se mantiene al día solo. Comenta CREAR y te envío el enlace.</p>
+</blockquote><p><strong>Video · Daniel a cámara · ≈75 s · Llamado: comenta CREAR</strong><br />
+<strong>Estructura F100K:</strong> 17 · How to (un paso a paso contado sobre un ejemplo)<br />
+<strong>Pilar de valor:</strong> utilidad práctica.<br />
+<strong>Gatillo del gancho:</strong> sorpresa (lo contrario de lo que todos harían).</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · Canva</strong></td>
+<td>"Si yo fuera deportista y quisiera un auspicio para 2027, lo primero que haría no es abrir Canva."</td>
+<td>LO PRIMERO NO ES ABRIR CANVA</td>
+<td>Daniel cierra una laptop que tiene Canva abierto.</td>
+</tr>
+<tr>
+<td>B · Como si fuera tú</td>
+<td>"Te voy a armar una propuesta comercial como si yo fuera tú."</td>
+<td>TU PROPUESTA 2027, ARMADA EN 1 MINUTO</td>
+<td>Daniel con la carpeta "PROPUESTA 2027".</td>
+</tr>
+<tr>
+<td>C · Sin portafolio</td>
+<td>"Si quisiera un auspicio en 2027, no mandaría mi portafolio."</td>
+<td>NO MANDARÍA MI PORTAFOLIO</td>
+<td>Un PDF que se queda en la bandeja de salida.</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Visuales:</strong> Daniel a cámara con un contador de pasos en una esquina (1 a 7). Cada paso aparece como una tarjeta sobre la escena: la cooperativa (logo inventado), la frase de presentación, capturas reales difuminadas, los mensajes de los chicos, las fechas de abril y julio, el medidor de cuentas abiertas y el calendario 2027. Cierre: la grabación de pantalla de la creación del perfil y tarjeta roja con "COMENTA CREAR".</p>
+<p class="pie"><strong>Pie de publicación:</strong> Si quisiera un auspicio en 2027, no abriría Canva: empezaría por la marca. Te armo una propuesta paso a paso con un ejemplo. Y si quieres crear la tuya de forma automática con Pro Motion, comenta CREAR.</p>
+<p><strong>Cómo se reparten S2 y S3:</strong> cuentan lo mismo para que se refuercen. El carrusel se guarda para consultarlo y el video llega a más gente. Conviene publicarlos con un día de diferencia.</p></div>
+</article>
+<article class="pieza" id="s4" data-cod="S4" data-tipo="video" data-nivel="4" data-cta="CREAR" data-iso="2027-01-22">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">S4</span>
+  <div class="p-tit"><h3>&quot;Así se arma tu perfil en Pro Motion&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">viernes 22 de enero</span><span class="chip nivel">Nivel 4</span><span class="chip cta">CREAR</span></div></div>
+  <button class="estado" data-cod="S4" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Este perfil comercial no lo hizo un diseñador, y tampoco se armó en Canva.</p>
+<p>Ojo, igual necesita tus datos: sin tus cuentas conectadas, no hay perfil que valga.</p>
+<p>Te muestro cómo se armó. [Paso 1, por ejemplo: eliges tu disciplina y tu ciudad.] [Paso 2: conectas tus cuentas y tu público sale con datos reales, no escritos a mano.] [Paso 3: subes tus fechas de 2027 y eliges a qué marcas avisarles antes de cada una.] [Paso 4: eliges tus mejores fotos y videos.]</p>
+<p>Y lo que más me gusta: el próximo mes no tienes que volver a abrir nada, porque tus cifras se actualizan solas.</p>
+<p>Así es que, si quieres crear el tuyo, comenta CREAR y te envío el enlace.</p>
+</blockquote><p><strong>Video · grabación de pantalla real con voz de Daniel · ≈50 s · Llamado: comenta CREAR</strong><br />
+<strong>Estructura F100K:</strong> 20 · El efecto boomerang (primero el resultado terminado, después cómo se llegó)<br />
+<strong>Pilar de valor:</strong> revelación (ver que de verdad se hace solo).<br />
+<strong>Requisito:</strong> el flujo de creación funcionando. Los pasos entre corchetes se completan con lo que muestre la pantalla real y el tiempo se mide de verdad.</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · El resultado primero</strong></td>
+<td>"Este perfil comercial no lo hizo un diseñador, y tampoco se armó en Canva."</td>
+<td>SIN CANVA. SIN DISEÑADOR.</td>
+<td>El perfil terminado, con scroll, en un celular.</td>
+</tr>
+<tr>
+<td>B · El tiempo</td>
+<td>"Antes esto te tomaba dos fines de semana."</td>
+<td>DE 2 FINES DE SEMANA A [X] MINUTOS</td>
+<td>Un cronómetro sobre la grabación de pantalla.</td>
+</tr>
+<tr>
+<td>C · Tú lo controlas</td>
+<td>"Sin intermediarios, sin diseñadores: tú lo controlas."</td>
+<td>TÚ LO CONTROLAS</td>
+<td>El deportista tocando la pantalla de su perfil.</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Visuales:</strong> grabación de pantalla real, acelerada entre paso y paso, con el número de cada paso en grande. Cierre: el perfil terminado junto al PDF arrugado del V1, y tarjeta roja con "COMENTA CREAR".</p>
+<p class="pie"><strong>Pie de publicación:</strong> Sin Canva, sin diseñador y sin acordarte de actualizarlo. Así se arma un perfil comercial en Pro Motion con tus datos reales. Comenta CREAR y te envío el enlace.</p></div>
+</article>
+<article class="pieza" id="s5" data-cod="S5" data-tipo="carrusel" data-nivel="4" data-cta="CREAR" data-iso="2027-01-25">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod carrusel">S5</span>
+  <div class="p-tit"><h3>&quot;Tu portafolio en Canva o tu perfil vivo&quot;</h3><div class="chips"><span class="chip tipo">Carrusel</span><span class="chip fecha">lunes 25 de enero</span><span class="chip nivel">Nivel 4</span><span class="chip cta">CREAR</span></div></div>
+  <button class="estado" data-cod="S5" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar láminas</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><p><strong>Carrusel · Formato F100K:</strong> G14 · Antes / después, con el rótulo fijo (la misma pregunta arriba y las dos respuestas lado a lado) · <strong>Objetivo:</strong> venta y guardado · <strong>Llamado:</strong> CREAR<br />
+<strong>La idea en una línea:</strong> seis preguntas en las que el portafolio en Canva y el perfil vivo de Pro Motion responden distinto.</p>
+<p><strong>Tres opciones de portada</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Titular</th>
+<th>Imagen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A</strong></td>
+<td>TU PORTAFOLIO EN CANVA O TU PERFIL VIVO</td>
+<td>Pantalla partida: a la izquierda un PDF impreso con fecha de enero, a la derecha un celular con el perfil que dice "Actualizado hoy".</td>
+</tr>
+<tr>
+<td>B</td>
+<td>LO QUE CANVA NO HACE POR TI</td>
+<td>El logo de una plantilla genérica, con cinco casillas vacías.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>6 DIFERENCIAS QUE UNA MARCA SÍ NOTA</td>
+<td>El jabalí mirando los dos documentos.</td>
+</tr>
+</tbody>
+</table>
+<ol class="voz laminas">
+<li><strong>Portada:</strong> "Tu portafolio en Canva o tu perfil vivo".</li>
+<li>"Las dos opciones te pueden dejar algo bonito. La diferencia está en lo que pasa después."</li>
+<li><strong>¿Cuánto te toma?</strong> Canva: dos fines de semana armándolo. · Pro Motion: [X minutos], con tus datos reales.</li>
+<li><strong>¿Quién lo actualiza?</strong> Canva: tú, cuando te acuerdes. · Pro Motion: se actualiza solo cada mes.</li>
+<li><strong>¿De dónde salen tus números?</strong> Canva: los escribes a mano. · Pro Motion: salen de tus cuentas conectadas.</li>
+<li><strong>¿Qué pasa con tus fechas?</strong> Canva: están en una lámina que nadie mira. · Pro Motion: tus marcas reciben un aviso antes de cada competencia.</li>
+<li><strong>¿Qué le mandas a una marca?</strong> Canva: un archivo pesado por correo. · Pro Motion: un enlace que se abre en el celular y siempre está al día.</li>
+<li><strong>¿Qué pasa en diciembre?</strong> Canva: empiezas el informe de cero. · Pro Motion: el informe del año ya está armado.</li>
+<li>"El diseño se puede copiar. Lo que no se copia es un perfil que dice la verdad todo el año."</li>
+<li><strong>Cierre:</strong> "Si quieres crear el tuyo, comenta CREAR y te envío el enlace."</li>
+</ol>
+<p class="pie"><strong>Pie de publicación:</strong> Un portafolio en Canva te deja algo bonito por dos meses. Un perfil vivo se actualiza solo, les avisa a tus marcas antes de cada fecha y te arma el informe de diciembre. Comenta CREAR y te envío el enlace.</p>
+<p><strong>Antes de publicar:</strong> cada respuesta de la columna de Pro Motion tiene que estar funcionando ese día; si alguna todavía no, esa lámina se saca.</p></div>
+</article>
+<article class="pieza" id="s6" data-cod="S6" data-tipo="video" data-nivel="4 5" data-cta="CREAR" data-iso="2027-01-27">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">S6</span>
+  <div class="p-tit"><h3>&quot;¿Y por qué no lo hago yo en Canva?&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip fecha">miércoles 27 de enero</span><span class="chip nivel">Nivel 4–5</span><span class="chip cta">CREAR</span></div></div>
+  <button class="estado" data-cod="S6" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
+<p>Me escribieron: "¿Y por qué no lo hago yo mismo en Canva?". Y la verdad, puedes.</p>
+<p>Si te gusta diseñar y tienes tiempo, hazlo, porque un perfil bonito lo arma cualquiera.</p>
+<p>Lo que pasa es que la diferencia nunca estuvo en el diseño, sino en lo que pasa después. Tu PDF de Canva no se actualiza solo cuando ganas un podio. No les avisa a tus marcas tres semanas antes de que compitas. No te arma el informe en diciembre. Y no te pone frente a marcas que están buscando deportistas como tú.</p>
+<p>Eso es justamente lo que hace un perfil comercial en Pro Motion: se arma con tus datos reales, se mantiene al día y trabaja por ti mientras tú entrenas y compites.</p>
+<p>Así es que, si quieres probarlo, comenta CREAR y te envío el enlace. Y si prefieres seguir con Canva, por lo menos llévate esto: que tu PDF diga la fecha en que lo actualizaste.</p>
+</blockquote><p><strong>Video · Daniel a cámara respondiendo un comentario · ≈55 s · Llamado: comenta CREAR</strong><br />
+<strong>Estructura F100K:</strong> 8 · Respondiendo a un comentario polémico<br />
+<strong>Pilar de valor:</strong> disrupción, contada con honestidad.<br />
+<strong>Gatillo del gancho:</strong> sorpresa (darle la razón a la objeción).</p>
+<p><strong>Tres opciones de gancho</strong> (elegida: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · Darle la razón</strong></td>
+<td>"Me escribieron: '¿Y por qué no lo hago yo mismo en Canva?'. Y la verdad, puedes."</td>
+<td>¿POR QUÉ NO LO HAGO YO EN CANVA?</td>
+<td>El comentario como sticker junto a Daniel.</td>
+</tr>
+<tr>
+<td>B · Gratis</td>
+<td>"Canva es gratis. Entonces, ¿por qué pagarías por un perfil comercial?"</td>
+<td>CANVA ES GRATIS. ¿ENTONCES?</td>
+<td>Daniel con la laptop abierta en Canva.</td>
+</tr>
+<tr>
+<td>C · El diseño</td>
+<td>"Si lo único que quieres es un diseño bonito, no me necesitas."</td>
+<td>NO ME NECESITAS SI SOLO QUIERES DISEÑO</td>
+<td>Daniel cierra la laptop.</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Visuales:</strong> el comentario como sticker. En "lo que pasa después", cuatro tarjetas tachadas sobre el PDF de Canva (SE ACTUALIZA · AVISA A TUS MARCAS · ARMA TU INFORME · TE CONECTA CON MARCAS), que después aparecen en rojo, ya sin tachar, sobre el perfil vivo. Cierre: tarjeta roja con "COMENTA CREAR".</p>
+<p class="pie"><strong>Pie de publicación:</strong> Sí, puedes hacer tu perfil en Canva. La diferencia está en lo que pasa después: que se actualice solo, que avise a tus marcas antes de cada fecha y que te arme el informe del año. Comenta CREAR y te envío el enlace.</p>
+<p><strong>Antes de publicar:</strong> confirmar que "te pone frente a marcas" (ProMatch) ya está activo para los suscriptores.</p></div>
+</article><h3 class="sub">Dónde entra la serie (decidido)</h3><p>Va <strong>después de la apertura del 14 de enero</strong>, como segunda vuelta del loop: del 18 al 27 de enero, cuando ya hay suscriptores y el enlace lleva directo a crear el perfil y comprarlo. V9 y C6 se quedan donde estaban, antes de la apertura. Si el enlace de creación no está listo para el 18 de enero, la serie se corre completa hasta que lo esté.</p></section><section id="s-nivel-6-como-se-cierra-el-loop" class="sec"><h2><span>5. Nivel 6: cómo se cierra el loop</span></h2><p>Estas piezas empiezan con el primer suscriptor y se repiten cada mes. Cada una sirve dos veces: fideliza al que ya entró y atrae al que todavía no conoce a Pro Motion.</p><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+<th>A quién fideliza</th>
+<th>A quién atrae</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>"Su perfil ya está vivo"</strong></td>
+<td>Publicación en colaboración con el deportista el día que se publica su perfil, con un recorrido de 20 segundos</td>
+<td>Al deportista, que lo comparte con su gente</td>
+<td>A los deportistas que lo siguen (nivel 1)</td>
+</tr>
+<tr class="elegida"><td><strong>"Su marca se enteró a tiempo"</strong></td>
+<td>Un caso corto de una marca que recibió el aviso del calendario y activó algo con el deportista</td>
+<td>Al deportista y a su marca</td>
+<td>A deportistas en nivel 4</td>
+</tr>
+<tr class="elegida"><td><strong>"Respondo tu pregunta"</strong></td>
+<td>Un video al mes con preguntas reales de suscriptores y comentarios</td>
+<td>A la comunidad</td>
+<td>A deportistas en nivel 2</td>
+</tr>
+<tr class="elegida"><td><strong>"Lo que aprendimos este mes"</strong></td>
+<td>Daniel a cámara con un hallazgo de los perfiles del mes, sin cifras por marca ni datos privados</td>
+<td>A los suscriptores</td>
+<td>A deportistas en nivel 2</td>
+</tr>
+<tr class="elegida"><td><strong>"Trae a un deportista"</strong></td>
+<td>Invitación a recomendar, con un beneficio por definir</td>
+<td>A quien recomienda</td>
+<td>Al recomendado</td>
+</tr>
+</tbody>
+</table><p><strong>La vuelta al nivel 1:</strong> cada historia real de un suscriptor ("pensaba que necesitaba diez mil seguidores…") se vuelve el gancho de un nuevo video de nivel 1. Así el contenido de la segunda vuelta ya no depende de ejemplos hipotéticos.</p>
+<p><strong>Reparto sugerido desde la segunda vuelta:</strong> 40 % nivel 1 · 25 % nivel 2 · 15 % nivel 3 · 10 % nivel 4 · 5 % nivel 5 · 5 % nivel 6. Cuando haya cupos abiertos, suben los niveles 4 y 5.</p></section><section id="s-lo-que-tiene-que-estar-listo-y-cuando" class="sec"><h2><span>6. Lo que tiene que estar listo, y cuándo</span></h2><ul class="pendientes"><li class="fuerte"><label><input type="checkbox" data-k="perfil-comercial-p0"><span class="cuando">Hoy, antes de publicar V1</span><span class="que">Crear la palabra INFORME en ManyChat (o responder a mano cada comentario) y resolver el choque con el saludo a nuevos seguidores</span><small>V1 vende desde el primer día: ningún comentario se puede quedar sin respuesta.</small></label></li><li class="fuerte"><label><input type="checkbox" data-k="perfil-comercial-p1"><span class="cuando">Mañana, 16 de diciembre</span><span class="que">Grabar y publicar V1</span><small>Es la primera pieza.</small></label></li><li class=""><label><input type="checkbox" data-k="perfil-comercial-p2"><span class="cuando">16 de diciembre</span><span class="que">Grabar V2 y V3 en la misma sesión que V1</span><small>Las tres son a cámara y ahorran grabaciones.</small></label></li><li class=""><label><input type="checkbox" data-k="perfil-comercial-p3"><span class="cuando">Antes del 18 de diciembre</span><span class="que">Palabra PERFIL activa en ManyChat</span><small>V2 la usa.</small></label></li><li class=""><label><input type="checkbox" data-k="perfil-comercial-p4"><span class="cuando">21 de diciembre</span><span class="que">Escenas del perezoso con marcas inventadas para V3 y C3, y del jabalí para C2</span><small>Generada desde las hojas de personajes del Manual 2026.</small></label></li><li class=""><label><input type="checkbox" data-k="perfil-comercial-p5"><span class="cuando">Antes del 28 de diciembre</span><span class="que">Que PERFIL también envíe el Diagnosticador</span><small>En noviembre unas 17 personas comentaron DEPORTE y no recibieron el enlace.</small></label></li><li class=""><label><input type="checkbox" data-k="perfil-comercial-p6"><span class="cuando">Antes del 6 de enero</span><span class="que">Permiso de Luis para V7 y C5</span><small>Su caso es la prueba principal del nivel 4.</small></label></li><li class=""><label><input type="checkbox" data-k="perfil-comercial-p7"><span class="cuando">Antes del 11 de enero</span><span class="que">Permiso de un deportista para mostrar su perfil en V9</span><small>Solo partes del perfil público.</small></label></li><li class="fuerte"><label><input type="checkbox" data-k="perfil-comercial-p8"><span class="cuando">Antes del 14 de enero</span><span class="que">Publicar la página del plan Perfil, confirmar precios y decidir los cupos fundador</span><small>V10 no se puede publicar sin eso.</small></label></li><li class="fuerte"><label><input type="checkbox" data-k="perfil-comercial-p9"><span class="cuando">Antes del 18 de enero</span><span class="que">Enlace para crear el perfil funcionando, palabra CREAR en ManyChat, y el flujo real grabado para S4</span><small>La serie &quot;Sin Canva&quot; vende la creación automática.</small></label></li></ul><p><strong>Una diferencia de precios que hay que resolver:</strong> el documento del modelo de servicio dice Comunidad USD 14, Perfil USD 45 y A medida USD 89 al mes, pero los planes creados en Payphone el 14 de diciembre dicen 15, 49 y 99. Además, el precio de fundador de 10 cupos hoy solo existe para el plan Comunidad anual.</p></section><section id="s-como-se-escribio" class="sec"><h2><span>7. Cómo se escribió</span></h2><p>Cada guion sigue la tríada de gancho de Fórmula 100K (lo que se dice, se ve y se lee), con un límite honesto justo después del gancho y una prueba antes del desarrollo.<br />
+- Se escribió con la manera de hablar de Daniel en su video del Diagnóstico: frases que fluyen con "y", "porque", "así es que", "lo que pasa es que", y el porqué de cada punto.<br />
+- No se hizo la búsqueda de referencias virales en vivo. Las referencias son el rendimiento real de @pro_motion.ec (el reel de la Gran Final del GT con 209 compartidos y el del Diagnóstico con 49 comentarios) y el carrusel de @jaco.rueda.<br />
+- Léelos en voz alta antes de grabar y cambia cualquier frase que no dirías así.</p>
+<p><strong>Fuentes del concepto:</strong> McKinsey, <a target="_blank" rel="noopener" href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/the-consumer-decision-journey">"The consumer decision journey"</a> (2009); HubSpot, <a target="_blank" rel="noopener" href="https://www.hubspot.com/loop">"Loop Marketing"</a> (2025); Eugene Schwartz, <em>Breakthrough Advertising</em> (1966).</p></section></main></div>
+<div class="flot"><button class="ix-btn" title="Índice">☰</button><button class="arriba" title="Arriba">↑</button></div><div class="aviso"></div>
+<script id="datos" type="application/json">{"slug": "perfil-comercial", "total": 22}</script><script>
+const D=JSON.parse(document.getElementById('datos').textContent);
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const aviso=t=>{const a=$('.aviso');a.textContent=t;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),1800)};
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ESTADOS=['Por hacer','Grabado','Publicado'],KEY='pm-'+D.slug+'-';
+// abrir y cerrar piezas
+function abre(p,si=true){p.classList.toggle('abierta',si);$('.p-cab',p).setAttribute('aria-expanded',si)}
+$$('.p-cab').forEach(h=>{const p=h.parentElement;
+ h.addEventListener('click',e=>{if(e.target.closest('.estado'))return;abre(p,!p.classList.contains('abierta'))});
+ h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abre(p,!p.classList.contains('abierta'))}})});
+function ir(cod){const p=document.getElementById(cod.toLowerCase());if(!p)return;abre(p);p.scrollIntoView({behavior:'smooth',block:'start'});p.classList.remove('destello');void p.offsetWidth;p.classList.add('destello');history.replaceState(null,'','#'+p.id)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const p=document.getElementById(id);
+ if(p&&p.classList.contains('pieza')){e.preventDefault();ir(id);document.body.classList.remove('ix-abierto')}
+ else if(p){document.body.classList.remove('ix-abierto')}});
+const deHash=()=>{const p=location.hash&&document.getElementById(location.hash.slice(1));if(p&&p.classList.contains('pieza'))setTimeout(()=>ir(p.id),200)};deHash();addEventListener('hashchange',deHash);
+// estados
+function pinta(){let pub=0,grab=0;$$('.estado').forEach(b=>{const e=localStorage.getItem(KEY+b.dataset.cod)||'';b.dataset.e=e;b.textContent=e?ESTADOS[e==='grabado'?1:2]:ESTADOS[0];
+ if(e==='publicado')pub++;if(e==='grabado')grab++;
+ $$(`.c-card[data-cod="${b.dataset.cod}"]`).forEach(c=>c.dataset.estado=e);
+ $$(`.ix a[data-cod="${b.dataset.cod}"]`).forEach(c=>c.classList.toggle('hecho',e==='publicado'))});
+ const t=$$('.estado').length;$('.progreso i').style.width=(t?100*pub/t:0)+'%';$('.progreso small').textContent=`${pub} de ${t} publicadas · ${grab} grabadas (se guarda en este navegador)`}
+$$('.estado').forEach(b=>b.addEventListener('click',()=>{const o=['','grabado','publicado'];const i=(o.indexOf(b.dataset.e||'')+1)%3;
+ o[i]?localStorage.setItem(KEY+b.dataset.cod,o[i]):localStorage.removeItem(KEY+b.dataset.cod);pinta()}));pinta();
+// copiar
+const copia=(t,b,msg)=>navigator.clipboard.writeText(t.trim()).then(()=>{aviso(msg);if(b){b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)}});
+$$('.copiar').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.pieza');let t='';
+ if(b.dataset.que==='voz'){t=$$('.voz',p).map(x=>x.innerText.replace(/^Solo voz\s*/i,'')).join('\n\n')}
+ else{t=$$('.pie',p).map(x=>x.innerText.replace(/^Pie de publicación:\s*/,'')).join('\n')}
+ t?copia(t,b,'Copiado'):aviso('Esta pieza no tiene ese bloque')}));
+$$('.enlace').forEach(b=>b.addEventListener('click',()=>copia(location.href.split('#')[0]+'#'+b.closest('.pieza').id,b,'Enlace copiado')));
+// solo voz
+$('.voz-sw').addEventListener('click',()=>{const on=document.body.classList.toggle('solo-voz');localStorage.setItem('pm-solovoz',on?'1':'');
+ if(on)$$('.pieza:not(.oculto)').forEach(p=>abre(p));aviso(on?'Modo solo voz: solo el mensaje de cada pieza':'Guion completo')});
+if(localStorage.getItem('pm-solovoz')){document.body.classList.add('solo-voz');$$('.pieza').forEach(p=>abre(p))}
+// filtros
+let F={f:'todo',nivel:'',q:''};
+function filtra(){let n=0;$$('.pieza').forEach(p=>{let ok=true;
+ if(F.f!=='todo'){const [k,v]=F.f.split(':');ok=p.dataset[k]===v}
+ if(ok&&F.nivel)ok=(p.dataset.nivel||'').split(' ').includes(F.nivel)||(F.nivel==='5'&&p.dataset.nivel==='venta');
+ if(ok&&F.q)ok=norm(p.innerText).includes(F.q);
+ p.classList.toggle('oculto',!ok);if(ok)n++;
+ $$(`.c-card[data-cod="${p.dataset.cod}"]`).forEach(c=>c.classList.toggle('oculto',!ok));
+ $$(`.ix a[data-cod="${p.dataset.cod}"]`).forEach(c=>c.classList.toggle('oculto',!ok))});
+ const activo=F.f!=='todo'||F.nivel||F.q;const av=$('.filtro-aviso');av.classList.toggle('on',!!activo);
+ if(activo)$('span',av).textContent=`Mostrando ${n} piezas`+(F.nivel?` · nivel ${F.nivel}`:'')+(F.q?` · "${$('#buscar').value}"`:'');
+ $$('.nodo').forEach(x=>x.classList.toggle('on',x.dataset.nivel===F.nivel));$$('.loop-ley li').forEach(x=>x.classList.toggle('on',x.dataset.nivel===F.nivel));
+ if(F.q&&n)$$('.pieza:not(.oculto)').forEach(p=>abre(p))}
+$$('.f').forEach(b=>b.addEventListener('click',()=>{$$('.f').forEach(x=>x.classList.remove('on'));b.classList.add('on');F.f=b.dataset.f;filtra()}));
+$$('.nodo,.loop-ley li').forEach(x=>{const h=()=>{F.nivel=F.nivel===x.dataset.nivel?'':x.dataset.nivel;filtra();
+ if(F.nivel)aviso('Filtrando piezas del nivel '+F.nivel)};x.addEventListener('click',h);x.addEventListener('keydown',e=>{if(e.key==='Enter')h()})});
+let tq;$('#buscar').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=norm(e.target.value.trim());filtra()},180)});
+$('.filtro-aviso button').addEventListener('click',()=>{F={f:'todo',nivel:'',q:''};$('#buscar').value='';$$('.f').forEach(x=>x.classList.toggle('on',x.dataset.f==='todo'));filtra()});
+// calendario: hoy, pasado y lo próximo
+const hoy=new Date();const H=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+String(hoy.getDate()).padStart(2,'0');
+let prox=null;$$('.c-card[data-iso]').forEach(c=>{const i=c.dataset.iso;if(!i)return;if(i<H)c.classList.add('pasado');if(i===H)c.classList.add('hoy');
+ if(c.dataset.cod&&i>=H&&!prox)prox=c});
+if(prox){const p=$('.prox');p.classList.add('on');const cod=prox.dataset.cod;const tit=$('p',prox).textContent;
+ const d=new Date(prox.dataset.iso+'T12:00:00');const dias=Math.round((d-new Date(H+'T12:00:00'))/864e5);
+ $('small',p).textContent=dias===0?'Toca hoy':dias===1?'Toca mañana':`En ${dias} días · ${d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}`;
+ $('strong',p).textContent=cod+' · '+tit;$('a',p).href='#'+cod.toLowerCase();
+ const cal=$('.cal');if(cal)setTimeout(()=>cal.scrollTo({left:prox.offsetLeft-cal.offsetLeft-30,behavior:'smooth'}),400)}
+$$('.cal-nav').forEach(b=>b.addEventListener('click',()=>{const c=b.parentElement.querySelector('.cal');c.scrollBy({left:(b.classList.contains('der')?1:-1)*c.clientWidth*.8,behavior:'smooth'})}));
+// pendientes
+$$('.pendientes input').forEach(i=>{i.checked=!!localStorage.getItem('pm-'+i.dataset.k);i.addEventListener('change',()=>{i.checked?localStorage.setItem('pm-'+i.dataset.k,'1'):localStorage.removeItem('pm-'+i.dataset.k)})});
+// menú activo según la sección visible
+const secs=$$('.sec');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;
+ $$('.menu a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>io.observe(s));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target.dataset.cod;$$('.ix a[data-cod]').forEach(a=>a.classList.toggle('act',a.dataset.cod===c))}}),{rootMargin:'-30% 0px -60% 0px'});$$('.pieza').forEach(p=>io2.observe(p));
+// botones flotantes y teclado
+$('.arriba').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+$('.ix-btn').addEventListener('click',()=>document.body.classList.toggle('ix-abierto'));
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='/'){e.preventDefault();$('#buscar').focus()}if(e.key==='v')$('.voz-sw').click();if(e.key==='Escape')document.body.classList.remove('ix-abierto')});
+</script></body></html>
