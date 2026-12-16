@@ -60,6 +60,16 @@ blockquote p{margin:0 0 11px}blockquote p:last-child{margin:0}
 .etq{display:inline-block;font-family:Malevice;text-transform:uppercase;background:var(--rojo);color:#fff;padding:0 12px;transform:rotate(-2deg);font-size:18px;margin-bottom:12px!important}
 hr{border:0;border-top:1px dashed #cdbfae;margin:30px 0}
 .como-tabla{margin:8px 0 20px;font-size:14px}.como-tabla summary{cursor:pointer;color:var(--gris);font-weight:600}
+
+.versiones{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}.versiones span{font-size:13px;font-weight:600;color:var(--gris)}
+.versiones button{border:2px solid var(--negro);background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.versiones button.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+blockquote p.marca{display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;background:var(--negro);color:#fff;padding:2px 10px;border-radius:99px;margin:10px 0 8px}
+blockquote p.marca strong{color:#fff}blockquote p.marca.v-A,blockquote p.marca.v-B,blockquote p.marca.v-C{background:var(--rojo)}
+blockquote p[data-v]:not(.marca){border-left:4px solid #ffc2c9;padding-left:12px}
+blockquote[data-ver] p.marca{display:none}
+blockquote[data-ver="A"] p[data-v]:not([data-v="A"]),blockquote[data-ver="B"] p[data-v]:not([data-v="B"]),blockquote[data-ver="C"] p[data-v]:not([data-v="C"]){display:none}
+blockquote[data-ver] p[data-v]{border-left:0;padding-left:0}
 /* calendario */
 .cal-wrap{position:relative;margin:18px 0 6px}
 .cal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;scrollbar-width:thin}
@@ -439,7 +449,7 @@ body.solo-voz .pieza .p-acc .btn:not([data-que="voz"]){display:none}
 </tbody>
 </table></details><p><strong>Historias, cada día de publicación:</strong> se comparte la pieza con una pregunta o encuesta que pida lo mismo que el llamado (por ejemplo, "¿ya tienes tu informe de este año?"). Así las historias también alimentan el loop.</p>
 <p><strong>En reserva</strong> (con la voz anterior, se reescriben si hacen falta): "Los diez mil seguidores" y el cómic "Por qué te dejan en visto".</p></section><section id="s-guiones-de-video" class="sec"><h2><span>3. Guiones de video</span></h2><p>Cada guion empieza con un bloque <strong>Solo voz</strong>: lo que dices, de corrido, para revisar el mensaje rápido. Debajo viene el detalle con visuales, textos en pantalla y pie de publicación.</p>
-<p><strong>Tres ganchos por video, para Trial Reels:</strong> cada video tiene tres ganchos (A, B y C) y un solo cuerpo. Se graban los tres arranques en la misma sesión y el resto una sola vez. El gancho principal sale como reel normal y los otros dos como Trial Reels, que solo ven quienes todavía no te siguen. A las 48 horas se comparan la retención de los primeros 3 segundos, los compartidos y los comentarios con la palabra del llamado. Lo que gane enseña qué tipo de gancho funciona mejor con esta audiencia para los siguientes videos.</p>
+<p><strong>Tres versiones por video, para Trial Reels:</strong> cada video tiene tres ganchos (A, B y C), cada uno con su propio arranque que lleva al centro del guion, y a veces su propio cierre. El centro es igual en las tres, así que se graban los tres arranques (y los cierres) en la misma sesión y el centro una sola vez. El gancho principal sale como reel normal y los otros dos como Trial Reels, que solo ven quienes todavía no te siguen. A las 48 horas se comparan la retención de los primeros 3 segundos, los compartidos y los comentarios con la palabra del llamado. Lo que gane enseña qué tipo de gancho funciona mejor con esta audiencia para los siguientes videos.</p>
 <p>Todos los videos a cámara siguen el estándar de edición del video del Diagnóstico: textos que entran en la palabra exacta, gráficos en la zona libre, tensión en blanco y negro con acercamiento a la cara, música con el drop en la primera explicación y cierre con tarjeta roja. Formato vertical 1080×1920 respetando la zona segura de Reels.</p>
 <article class="pieza" id="v1" data-cod="V1" data-tipo="video" data-nivel="venta" data-cta="INFORME" data-iso="2026-12-16">
  <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
@@ -453,18 +463,29 @@ body.solo-voz .pieza .p-acc .btn:not([data-que="voz"]){display:none}
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Si estás por mandarle a una marca un PDF con tus resultados del año, mejor espera, porque así es justamente como se pierde un auspicio, o la renovación de un auspicio en enero.</p>
-<p><strong>B:</strong> Un informe que solo dice gracias y uno que ya habla de 2027: adivina cuál renueva auspicios.</p>
-<p><strong>C:</strong> Quedan dos semanas para que termine el año, y en esas dos semanas muchas marcas van a decidir si siguen contigo en 2027.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Si estás por mandarle a una marca un PDF con tus resultados del año, mejor espera, porque así es justamente como se pierde un auspicio, o la renovación de un auspicio en enero.</p>
 <p>Pero ojo: un buen informe tampoco te garantiza que la marca renueve, eso siempre lo decide ella.</p>
 <p>Lo que sí te puedo decir es que este año armamos informes de cierre como el de Diego Serrano o el del GT Challenge de las Américas, y siempre pasa lo mismo: había muchísimo más valor del que se creía, solo que estaba regado. Así es que si este año le escribiste a tu marca solo para decirle gracias, quédate, porque vas a saber exactamente qué juntar antes de que ella decida.</p>
+<p><strong>Arranque B</strong></p>
+<p>Un informe que solo dice gracias y uno que ya habla de 2027: adivina cuál renueva auspicios.</p>
+<p>Y no, no es el que tiene más fotos. Agradecer está bien, pero un gracias no le ayuda a tu marca a justificarte frente a su gerente. Lo que le ayuda es ver qué hicieron juntos y qué viene, aunque tampoco eso te garantiza nada, porque la decisión siempre es de ella.</p>
+<p>Te lo digo porque este año armamos informes de cierre como el de Diego Serrano o el del GT Challenge de las Américas, y siempre pasa lo mismo: había muchísimo más valor del que se creía, solo que estaba regado.</p>
+<p><strong>Arranque C</strong></p>
+<p>Quedan dos semanas para que termine el año, y en esas dos semanas muchas marcas van a decidir si siguen contigo en 2027.</p>
+<p>Y lo que le mandes en esas dos semanas puede pesar más que todo lo que hiciste en el año, aunque ojo, tampoco te garantiza nada: la decisión siempre es de la marca.</p>
+<p>Lo que sí te puedo decir es que este año armamos informes de cierre como el de Diego Serrano o el del GT Challenge de las Américas, y siempre pasa lo mismo: había muchísimo más valor del que se creía, solo que estaba regado. Así es que vamos a lo que tienes que juntar antes de que se acabe el tiempo.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Seguramente tuviste un año con un montón de rendimiento, deportivo y mediático: competencias, viajes, podios, videos que se movieron más de lo que esperabas. Y lo más probable es que todo eso esté regado entre tu Instagram, tu TikTok, la galería de tu celular y tu memoria.</p>
 <p>Lo que pasa es que en estas semanas muchas marcas cierran su año, y por ende deciden con quién siguen y a quién le asignan presupuesto para el 2027. Y si lo único que reciben de tu parte es un PDF con fotos, resultados y seguidores, que además no vas a volver a actualizar en seis meses, a la marca no le alcanza para justificarte frente a su gerente.</p>
 <p>Un informe de cierre tiene que hacer dos cosas: mostrarle a tu marca qué provocaste en la gente gracias a su apoyo, pero sobre todo convertirse en el punto de partida de tus propuestas para el próximo año. O sea, que no muera en diciembre, sino que se mantenga vivo y te sirva para salir a buscar auspicio en el 2027.</p>
-<p>Eso es justamente lo que hacemos en Pro Motion con el perfil comercial: juntamos tu año, ordenamos lo que provocaste en la gente y lo dejamos listo para que cada propuesta salga de ahí. Así es que comenta INFORME y te escribo hoy mismo para contarte cómo lo armamos contigo, antes de que termine diciembre.</p>
+<p><strong>Cierre A</strong></p>
+<p>Eso es justamente lo que hacemos en Pro Motion con el perfil comercial: juntamos tu año, ordenamos lo que provocaste en la gente y lo dejamos listo para que cada propuesta salga de ahí. Así es que, antes de mandar ese PDF, comenta INFORME y te escribo hoy mismo para contarte cómo lo armamos contigo.</p>
+<p><strong>Cierre B</strong></p>
+<p>Eso es justamente lo que hacemos en Pro Motion con el perfil comercial: juntamos tu año, ordenamos lo que provocaste en la gente y lo dejamos listo para que cada propuesta salga de ahí. Así es que, si quieres que tu informe no solo diga gracias sino que ya hable de 2027, comenta INFORME y te escribo hoy mismo.</p>
+<p><strong>Cierre C</strong></p>
+<p>Eso es justamente lo que hacemos en Pro Motion con el perfil comercial: juntamos tu año, ordenamos lo que provocaste en la gente y lo dejamos listo para que cada propuesta salga de ahí. Así es que comenta INFORME y te escribo hoy mismo, para que lo tengas listo antes de que se acaben esas dos semanas.</p>
 </blockquote><p><strong>Necesidad de fin de año → oferta</strong> · Daniel a cámara · ≈70 s · Llamado: comenta INFORME<br />
 <strong>Estructura F100K:</strong> 2 · Pitch de venta (problema → oportunidad → pasos → promesa → llamado), con urgencia de fecha real<br />
 <strong>Pilar de valor:</strong> revelación. Descubre que el informe que está por mandar le hace perder la renovación.<br />
@@ -526,19 +547,28 @@ Antes de mandarle a tu marca el PDF de tu año, piensa si de verdad le sirve par
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Dos deportistas con los mismos resultados le escribieron a la misma marca, y solo uno recibió respuesta.</p>
-<p><strong>B:</strong> Esto que armaste en Canva no es una propuesta comercial.</p>
-<p><strong>C:</strong> Si crees que la marca va a elegir al mejor deportista, te dijeron solo la mitad.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>Pero ojo, ningún mensaje te asegura un auspicio: lo máximo que consigue es que te escuchen.</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Dos deportistas con los mismos resultados le escribieron a la misma marca, y solo uno recibió respuesta.</p>
+<p>Pero ojo, ningún mensaje te asegura un auspicio: lo máximo que consigue es que te escuchen. Y la diferencia entre los dos estuvo justamente ahí.</p>
+<p><strong>Arranque B</strong></p>
+<p>Esto que armaste en Canva no es una propuesta comercial.</p>
+<p>Es un portafolio, y está bien tenerlo, pero no es lo que hace que una marca te responda. Y te lo muestro con dos deportistas que le escribieron a la misma marca, con los mismos resultados, y solo uno recibió respuesta.</p>
+<p><strong>Arranque C</strong></p>
+<p>Si crees que la marca va a elegir al mejor deportista, te dijeron solo la mitad.</p>
+<p>La otra mitad es que la marca elige al que mejor entiende lo que ella necesita. Y te lo muestro con dos deportistas con los mismos resultados, que le escribieron a la misma marca.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Te cuento la historia. Imagínate a dos motociclistas de Cuenca, los dos con un podio nacional este año y más o menos los mismos seguidores, que le escriben a una marca de hidratación con electrolitos que acaba de llegar al Austro.</p>
 <p>El primero, llamémoslo Andrés, le mandó un mensaje bien armado: se presentó, contó que fue campeón provincial, que tiene cuatro mil seguidores, y adjuntó un portafolio con sus mejores fotos y sus resultados. Al final pidió un apoyo económico para la temporada 2027 y se despidió con un "quedo atento". Y la marca lo dejó en visto.</p>
 <p>El segundo, llamémoslo Mateo, hizo algo distinto. Antes de escribir se fijó en lo que estaba haciendo la marca: vio que estaban lanzando el producto en Cuenca y que querían llegarle a gente joven que hace deporte. Y su mensaje empezó justamente por ahí: "Vi que están llegando a Cuenca. Yo compito cuatro veces al año aquí en Azuay, y la gente que va a verme es justamente la que ustedes están buscando."</p>
 <p>Después le propuso algo concreto: en la fecha de marzo, llevar producto para la gente que llega a verlo competir, que lo vean hidratándose con la marca al bajarse de la moto, y hacer un sorteo con sus seguidores de la ciudad, que tenían que ir a una tienda a reclamar su premio. Y en vez de "quedo atento", le dijo cómo le iba a mostrar los resultados: cuántos participaron en el sorteo y cuántos llegaron a la tienda.</p>
 <p>¿Y qué pasó? La marca le respondió a Mateo con una sola pregunta: "¿Cuándo nos reunimos?"</p>
 <p>Y fíjate que no eligió al que tenía más medallas ni más seguidores, porque tenían lo mismo. Eligió al que le hizo el trabajo más fácil. Andrés mandó un currículum deportivo, que hoy lo arma cualquiera con una plantilla de Canva, y Mateo mandó una propuesta comercial. Por eso uno estaba pidiendo y el otro estaba negociando.</p>
+<p><strong>Cierre B</strong></p>
+<p>Y lo que mandó Andrés era justamente eso que tienes armado en Canva.</p>
+<p><strong>Cierre C</strong></p>
+<p>O sea, la marca sí eligió al mejor, pero al mejor para ella, no al que tenía más medallas.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>En Pro Motion te ayudamos a estructurar tu perfil comercial para que seas Mateo, no para garantizarte el auspicio, sino para que la marca por lo menos quiera sentarse a conversar contigo. Así es que comenta PERFIL y te escribo para contarte cómo lo trabajamos.</p>
 </blockquote><p><strong>Diferencia → oferta</strong> · Daniel a cámara con pantallas · ≈70 s · Llamado: comenta PERFIL<br />
 <strong>Estructura F100K:</strong> 32 · Versus de nivel estratégico, contado como historia (dos personajes, la misma situación, dos caminos y un desenlace)<br />
@@ -601,18 +631,28 @@ Dos motociclistas con los mismos resultados le escribieron a la misma marca de h
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Seguramente en tu última foto le estás haciendo publicidad gratis a por lo menos cinco marcas.</p>
-<p><strong>B:</strong> Tu camiseta no es una valla publicitaria, aunque así la estés vendiendo.</p>
-<p><strong>C:</strong> Cinco marcas salen contigo cada fin de semana, y ninguna sabe tu nombre.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>Revisa tu última foto: la gorra, la camiseta, las zapatillas, el casco, la bebida que te tomaste al terminar.</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Seguramente en tu última foto le estás haciendo publicidad gratis a por lo menos cinco marcas.</p>
+<p>Revísala: la gorra, la camiseta, las zapatillas, el casco, la bebida que te tomaste al terminar.</p>
 <p>Y no, la solución no es empezar a cobrarles mañana por cada foto.</p>
 <p>Porque seguramente te dijeron que lo que vale es que el logo se vea, y por eso muchos deportistas salen a ofrecer los espacios de su camiseta como si fueran una valla publicitaria. Lo que pasa es que una marca puede poner su logo en cien lugares más: en una valla en la Panamericana, en el celular de un influencer, en su propia campaña, y con todos ellos estás compitiendo.</p>
+<p><strong>Arranque B</strong></p>
+<p>Tu camiseta no es una valla publicitaria, aunque así la estés vendiendo.</p>
+<p>Seguramente te dijeron que lo que vale es que el logo se vea, y por eso muchos deportistas salen a ofrecer los espacios de su camiseta: la manga, el pecho, la espalda. Lo que pasa es que una marca puede poner su logo en cien lugares más: en una valla de verdad en la Panamericana, en el celular de un influencer, en su propia campaña, y con todos ellos estás compitiendo.</p>
+<p><strong>Arranque C</strong></p>
+<p>Cinco marcas salen contigo cada fin de semana, y ninguna sabe tu nombre.</p>
+<p>La gorra, la camiseta, las zapatillas, el casco, la bebida que te tomaste al terminar: todas salen en tus fotos, y casi ninguna sabe quién eres.</p>
+<p>Y no es porque te falten seguidores. Es porque les estás ofreciendo lo mismo que una valla en la Panamericana: que su logo se vea. Y en eso compites con cien lugares más.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Lo que esa marca no puede comprar en ningún otro lado es lo que tú provocas en la gente. Te pongo un ejemplo: si después de una competencia tres personas te escriben para preguntarte qué zapatillas usaste, y una de ellas se las compra al mes siguiente, tú acabas de venderle un par de zapatillas a esa marca sin que ella se entere. Eso es justamente lo que vale, y por ende es lo que una marca puede entender, medir, pero sobre todo justificar.</p>
 <p>El problema es que hoy eso no está anotado en ningún lado. No sabes cuántas personas te preguntaron, de qué ciudad eran ni qué terminaron comprando. Y lo que no está anotado, una marca no lo puede ver.</p>
+<p><strong>Cierre A</strong></p>
 <p>Así es que haz este ejercicio conmigo: cuenta cuántas marcas aparecen en tu última foto y déjame el número en comentarios. Y si alguna vez alguien te preguntó por algo que usabas, cuéntame qué era.</p>
+<p><strong>Cierre B</strong></p>
+<p>Así es que, la próxima vez que ofrezcas tu camiseta, no vendas el espacio, vende lo que provocas. Y cuéntame en comentarios: ¿alguna vez alguien te preguntó por algo que usabas? ¿Qué era?</p>
+<p><strong>Cierre C</strong></p>
+<p>Así es que empieza por que esas marcas sepan quién eres: cuéntame en comentarios cuántas aparecen en tu última foto, y si alguna vez alguien te preguntó por alguna de ellas.</p>
 </blockquote><p><strong>Nivel 1 · Me habla a mí</strong> · Daniel a cámara · ≈65 s · Llamado: comentar el número<br />
 <strong>Estructura F100K:</strong> 6 · El problema invisible (situación cotidiana → creencia que se cae → lo que de verdad vale → por qué no se ve)<br />
 <strong>Pilar de valor:</strong> revelación. Descubre que ya genera valor y que no lo está anotando.<br />
@@ -671,17 +711,24 @@ Seguramente en tu última foto aparecen varias marcas que no te pagan nada. Lo q
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Seguramente la marca que te apoya se enteró de tu mejor competencia del año un lunes, por una historia de Instagram.</p>
-<p><strong>B:</strong> ¿Tu marca ya sabe cuándo es tu primera competencia de 2027?</p>
-<p><strong>C:</strong> Un 'felicidades, campeón' el lunes es la forma más cara de perder una alianza.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Seguramente la marca que te apoya se enteró de tu mejor competencia del año un lunes, por una historia de Instagram.</p>
 <p>Y esto no se arregla mandándole un mensaje más el jueves antes de competir.</p>
+<p><strong>Arranque B</strong></p>
+<p>¿Tu marca ya sabe cuándo es tu primera competencia de 2027?</p>
+<p>Y no me refiero a que la tenga en algún mensaje perdido de WhatsApp, sino con el tiempo suficiente para hacer algo contigo. Porque cuando no la tiene, pasa esto.</p>
+<p><strong>Arranque C</strong></p>
+<p>Un 'felicidades, campeón' el lunes es la forma más cara de perder una alianza.</p>
+<p>Y casi siempre empieza igual: la marca se entera tarde de lo que hiciste.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Te pongo un ejemplo. Imagínate a Carla, ciclista de Ambato, que tiene el apoyo de una cadena de gimnasios de su ciudad. En septiembre gana la competencia más importante de su año, en casa, con su familia y medio barrio esperándola en la meta. ¿Y la marca? Se entera el lunes, publica un "felicidades, campeona", y ahí termina todo lo que hicieron juntos ese mes.</p>
 <p>Lo que pasa es que el equipo de esa marca planifica sus publicaciones, sus promociones y su presupuesto con semanas de anticipación, y Carla le avisó dos días antes, cuando ya no podía hacer nada más que un arte rápido.</p>
 <p>Ahora imagínate que el gimnasio hubiera sabido tres semanas antes que Carla iba a competir en Ambato: podía poner un stand en la meta, regalarle un mes de gimnasio a la gente que fue a verla o grabar con ella su rutina de la semana previa. Y cuando llegue diciembre y toque decidir si la renuevan, no se van a acordar de un "felicidades", se van a acordar de todo lo que hicieron juntos.</p>
 <p>Por eso tu calendario de competencias es de lo más valioso que le puedes dar a una marca, y seguramente nunca se lo has mandado completo.</p>
+<p><strong>Cierre C</strong></p>
+<p>Porque un felicidades el lunes no es una alianza, es un aviso que llegó tarde.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Así es que, si ya tienes tus fechas de 2027, déjame en comentarios tu disciplina, la ciudad y el mes de tu primera competencia. Y si quieres que tus marcas reciban un aviso antes de cada una, eso es justamente parte del perfil comercial que hacemos en Pro Motion.</p>
 </blockquote><p><strong>Nivel 2 · Sabe de lo que habla</strong> · Daniel a cámara con pantallas · ≈70 s · Llamado: dejar las fechas de 2027<br />
 <strong>Estructura F100K:</strong> 12 · La historia inesperada (escena cotidiana → giro → lo que pudo pasar → reflexión)<br />
@@ -742,14 +789,19 @@ Las marcas planifican con semanas de anticipación, y la mayoría de deportistas
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> 'Campeón provincial' le dice mucho a tu entrenador y casi nada a una marca, hasta que lo traduces.</p>
-<p><strong>B:</strong> Tu medalla no habla el idioma de la marca.</p>
-<p><strong>C:</strong> Hay tres frases que están en casi todos los perfiles de deportistas, y una marca las lee distinto.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>Y ojo, traducir tus logros no es inventar: lo que no puedes demostrar, no va.</p>
-<p>Te pongo tres frases que aparecen en casi todos los perfiles de deportistas, y cómo las lee una marca.</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>'Campeón provincial' le dice mucho a tu entrenador y casi nada a una marca, hasta que lo traduces.</p>
+<p>Y ojo, traducir no es inventar: lo que no puedes demostrar, no va.</p>
+<p>Te pongo tres frases que aparecen en casi todos los perfiles de deportistas, empezando por esa, y cómo las lee una marca.</p>
+<p><strong>Arranque B</strong></p>
+<p>Tu medalla no habla el idioma de la marca.</p>
+<p>Tu medalla habla de lo que lograste, y la marca escucha otra cosa: qué gana ella. Así es que hay que traducirla, y ojo, traducir no es inventar: lo que no puedes demostrar, no va.</p>
+<p>Te pongo tres ejemplos de frases que aparecen en casi todos los perfiles de deportistas.</p>
+<p><strong>Arranque C</strong></p>
+<p>Hay tres frases que están en casi todos los perfiles de deportistas, y una marca las lee distinto.</p>
+<p>Y no tienes que borrarlas, solo traducirlas, sin inventar nada: lo que no puedes demostrar, no va.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>"Campeón provincial 2026" se lee así: la gente de tu provincia te conoce y va a verte. Una ferretería de Azogues no necesita que te conozcan en Guayaquil, necesita que te conozcan en Cañar, y ahí tiene una razón concreta para estar contigo.</p>
 <p>"Entreno todos los días a las cinco de la mañana" se lee así: constancia. Y una marca de café o de desayunos que le habla a gente que madruga encuentra ahí su propia historia.</p>
 <p>"Me escriben para preguntarme qué uso" se lee así: ya estás recomendando. Y si guardas esos mensajes, tienes justamente la prueba que una marca de zapatillas busca antes de invertir.</p>
@@ -812,14 +864,20 @@ Una medalla le habla a tu entrenador. Para que le hable a una marca, hay que tra
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Antes de mandarle tu primer mensaje del año a una marca, mira cómo te vería ella.</p>
-<p><strong>B:</strong> Una marca tiene dudas sobre ti antes de responderte, y te las puedo mostrar en tres minutos.</p>
-<p><strong>C:</strong> Imagínate que una marca te dijera, en primera persona, por qué todavía no te responde.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>No te va a decir cuánto vales como deportista, porque eso no lo mide nadie.</p>
-<p>Lo que sí te va a decir es qué dudas tendría una marca sobre ti, y te las dice ella misma, en primera persona. Por ejemplo, a un deportista le puede salir algo así: "Veo que publicas, pero no tengo un documento que me diga qué me ofreces." Y a otro: "Tu comunidad es pequeña. No me molesta, pero entonces necesito saber qué tan cercana es."</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Antes de mandarle tu primer mensaje del año a una marca, mira cómo te vería ella.</p>
+<p>Y para eso hicimos una herramienta gratis en Pro Motion. No te va a decir cuánto vales como deportista, porque eso no lo mide nadie. Lo que sí te dice es qué dudas tendría una marca sobre ti, y te las dice ella misma, en primera persona.</p>
+<p>Por ejemplo, a un deportista le puede salir algo así: "Veo que publicas, pero no tengo un documento que me diga qué me ofreces." Y a otro: "Tu comunidad es pequeña. No me molesta, pero entonces necesito saber qué tan cercana es."</p>
+<p><strong>Arranque B</strong></p>
+<p>Una marca tiene dudas sobre ti antes de responderte, y te las puedo mostrar en tres minutos.</p>
+<p>Y no hablo de cuánto vales como deportista, porque eso no lo mide nadie. Hablo de dudas como esta: "Veo que publicas, pero no tengo un documento que me diga qué me ofreces." O esta: "Tu comunidad es pequeña. No me molesta, pero entonces necesito saber qué tan cercana es."</p>
+<p>Te las dice la marca misma, en primera persona, con una herramienta gratis que hicimos en Pro Motion.</p>
+<p><strong>Arranque C</strong></p>
+<p>Imagínate que una marca te dijera, en primera persona, por qué todavía no te responde.</p>
+<p>Algo así como: "Veo que publicas, pero no tengo un documento que me diga qué me ofreces." O: "Tu comunidad es pequeña. No me molesta, pero entonces necesito saber qué tan cercana es."</p>
+<p>Eso existe, es una herramienta gratis que hicimos en Pro Motion. No te dice cuánto vales como deportista, porque eso no lo mide nadie, sino qué dudas tendría una marca sobre ti.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Imagínate leer eso antes de escribirle a la marca, y no después de que te dejó en visto.</p>
 <p>Se llama Diagnosticador y es gratis. Son tres pasos: eliges qué eres, respondes unas preguntas sobre tu proyecto y te sale tu resultado, con lo que ya tienes a favor y lo primero que te conviene trabajar. Y si dejas tu correo o tu WhatsApp, te llega el diagnóstico completo, con esa parte que se llama "Así te vería hoy una marca".</p>
 <p>Así es que comenta PERFIL y te envío el enlace. El resultado es tuyo aunque no sigas con nosotros.</p>
@@ -880,14 +938,17 @@ Antes de escribirle a una marca este año, conviene saber qué dudas tendría so
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Luis tiene menos de dos mil seguidores, y aun así una marca tendría muchas razones para estar con él.</p>
-<p><strong>B:</strong> Para llegar a su primer podio nacional, Luis viajó once horas desde Cañar hasta la frontera norte.</p>
-<p><strong>C:</strong> Seis provincias han visto competir a Luis, y su número de seguidores no lo dice.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>Y si solo miras su número de seguidores, menos de dos mil, no ves nada de lo que de verdad le interesa a una marca.</p>
-<p>Por eso te quiero contar lo que encontramos cuando revisamos con él todo su contenido, porque seguramente a ti te pasa lo mismo.</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Luis tiene menos de dos mil seguidores, y aun así una marca tendría muchas razones para estar con él.</p>
+<p>Y no te lo digo para consolarlo. Te lo digo porque revisamos con él todo su contenido, y lo que encontramos seguramente te pasa a ti también.</p>
+<p><strong>Arranque B</strong></p>
+<p>Para llegar a su primer podio nacional, Luis viajó once horas desde Cañar hasta la frontera norte.</p>
+<p>Y si hoy entras a su Instagram, vas a ver menos de dos mil seguidores. Pero ese viaje dice mucho más de él que ese número, y cuando revisamos con él todo su contenido, encontramos tres cosas que seguramente a ti también te pasan.</p>
+<p><strong>Arranque C</strong></p>
+<p>Seis provincias han visto competir a Luis, y su número de seguidores no lo dice.</p>
+<p>Y si solo miras ese número, menos de dos mil, te pierdes justamente lo que le interesa a una marca. Cuando revisamos con él todo su contenido, encontramos tres cosas que seguramente a ti también te pasan.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Lo primero: a Luis lo ve la gente en persona. Compitió en Cañar, su tierra, en Cuenca, en Latacunga, en Carchi y en Palora, en la Amazonía. O sea, una marca que vende en cualquiera de esos lugares puede estar con él frente a su propia gente, y eso no aparece en ningún contador de seguidores.</p>
 <p>Lo segundo: Luis habla muy bien frente a la cámara. Si una marca lanza un producto, él mismo lo puede presentar, sin que la marca tenga que contratar a nadie más.</p>
 <p>Y lo tercero: a Luis lo buscan también fuera de la competencia. El video que grabó en el Pawkar Raymi de su comunidad pasó las veinte mil reproducciones, y su contenido llega a gente de más de cuarenta países.</p>
@@ -953,13 +1014,17 @@ Luis Cross viajó once horas para su primer podio nacional, compite en seis prov
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Me preguntaron si en Pro Motion te conseguimos auspicio, y la respuesta honesta es no.</p>
-<p><strong>B:</strong> Si alguien te garantiza un auspicio, pregúntale con qué marca.</p>
-<p><strong>C:</strong> Esto es lo único que Pro Motion nunca te va a prometer.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>Y te explico por qué eso, que no te consigamos un auspicio, te conviene más que un sí.</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Me preguntaron si en Pro Motion te conseguimos auspicio, y la respuesta honesta es no.</p>
+<p>Y te explico por qué ese no te conviene más que un sí.</p>
+<p><strong>Arranque B</strong></p>
+<p>Si alguien te garantiza un auspicio, pregúntale con qué marca.</p>
+<p>Porque en Pro Motion no te conseguimos auspicio, y te explico por qué eso te conviene más que cualquier garantía.</p>
+<p><strong>Arranque C</strong></p>
+<p>Esto es lo único que Pro Motion nunca te va a prometer.</p>
+<p>Que te vamos a conseguir un auspicio. Y te explico por qué eso te conviene más que un sí.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Cuando alguien te promete un auspicio, te está prometiendo una decisión que no es suya, porque esa decisión siempre la toma la marca. Piénsalo así: si la marca de hidratación decide que este año no tiene presupuesto, no hay agencia en el mundo que la obligue a firmar contigo.</p>
 <p>Lo que sí podemos hacer es que llegues a esa marca como llegó Mateo, el motociclista del video que te conté: con una propuesta pensada para ella, con fechas, con acciones y con una forma de medir lo que hagan juntos, en vez de un portafolio que se pierde entre todas las solicitudes que recibe. Y eso cambia la conversación, porque la marca deja de preguntarse quién eres y empieza a preguntarse qué pueden hacer juntos.</p>
 <p>Así es que, si alguien te garantiza un auspicio, pregúntale con qué marca, y por qué esa marca te diría que sí.</p>
@@ -1022,13 +1087,17 @@ No prometemos auspicios, porque esa decisión siempre es de la marca. Lo que hac
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Así se ve el perfil comercial de un deportista cuando lo abre una marca.</p>
-<p><strong>B:</strong> Una marca entiende este perfil en un minuto, y te muestro por qué.</p>
-<p><strong>C:</strong> ¿Te acuerdas del PDF que te dije que no le mandaras a una marca? Esto es lo que lo reemplaza.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Así se ve el perfil comercial de un deportista cuando lo abre una marca.</p>
 <p>Y ojo, no es un perfil bonito: si lo que buscas es diseño, una plantilla te sale más barata.</p>
+<p><strong>Arranque B</strong></p>
+<p>Una marca entiende este perfil en un minuto, y te muestro por qué.</p>
+<p>Y no es por el diseño: si lo que buscas es algo bonito, una plantilla te sale más barata.</p>
+<p><strong>Arranque C</strong></p>
+<p>¿Te acuerdas del PDF que te dije que no le mandaras a una marca? Esto es lo que lo reemplaza.</p>
+<p>Y no, no es un PDF más bonito: si lo que buscas es diseño, una plantilla te sale más barata.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Lo que tiene es que responde, en un minuto, lo que una marca necesita saber antes de decir que sí. Mira el de Luis. Arriba está quién es en una línea y sus cifras clave con la fecha, para que la marca sepa que están al día. Aquí la marca elige qué tipo de empresa es, por ejemplo una tienda de repuestos o una cooperativa, y el perfil le cambia lo que le muestra. Aquí están los lugares donde la gente lo ve en persona, cada uno con un video real: Cañar, Cuenca, Latacunga, Carchi, Palora. Aquí sus próximas fechas, y la marca puede pedir que le avisemos antes de cada una. Y abajo hay un botón para pedir el perfil completo, que solo se abre a marcas que nosotros verificamos, para que sus números no queden a la vista de cualquiera.</p>
 <p>Y a diferencia del PDF, este se actualiza cada mes, así que en junio sigue diciendo la verdad.</p>
 <p>En unos días abrimos los primeros cupos para armar el tuyo. Comenta PERFIL y te aviso primero.</p>
@@ -1089,13 +1158,17 @@ Un perfil comercial responde lo que una marca necesita saber antes de decir que 
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Desde hoy puedes tener tu perfil comercial con Pro Motion.</p>
-<p><strong>B:</strong> El informe que en diciembre te dije que no mandaras en PDF, desde hoy lo puedes tener vivo todo el año.</p>
-<p><strong>C:</strong> Quedan [10] cupos de fundador para tener tu perfil comercial.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>Y te lo repito una vez más: no te prometo un auspicio, porque esa decisión es de la marca.</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Desde hoy puedes tener tu perfil comercial con Pro Motion.</p>
+<p>Y antes de contarte qué incluye, te lo repito una vez más: no te prometo un auspicio, porque esa decisión es de la marca.</p>
+<p><strong>Arranque B</strong></p>
+<p>El informe que en diciembre te dije que no mandaras en PDF, desde hoy lo puedes tener vivo todo el año.</p>
+<p>Y no, no te prometo un auspicio, porque esa decisión es de la marca.</p>
+<p><strong>Arranque C</strong></p>
+<p>Quedan [10] cupos de fundador para tener tu perfil comercial.</p>
+<p>Y antes de que decidas, te lo repito una vez más: no te prometo un auspicio, porque esa decisión es de la marca.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Lo que te prometo es esto. Un perfil comercial que una marca entiende en un minuto, con tus escenarios, tu público y tus fechas, y que se actualiza solo cada mes. Un calendario que les avisa a tus marcas antes de cada competencia, para que no se vuelvan a enterar el lunes, como la marca de Carla. Un informe de cómo te fue cada mes, para que en diciembre no tengas que armar nada a última hora. Y una reunión al mes conmigo para decidir qué hacer con todo eso. Y si eliges el plan anual, incluye la Auditoría ProMatch, que revisa tu contenido y deja demostrado lo que sabes hacer frente a una marca.</p>
 <p>El plan Perfil cuesta [USD __ al mes o USD __ al año], y los primeros [10] inscritos tienen [precio de fundador].</p>
 <p>Así es que comenta PERFIL y te envío el enlace para inscribirte, o escríbeme directo al WhatsApp que está en mi perfil.</p>
@@ -1580,14 +1653,18 @@ Conseguir la reunión es solo el primer paso. Un perfil comercial hace que la ma
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Le sigues mandando a las marcas al deportista que eras en enero.</p>
-<p><strong>B:</strong> Tu portafolio dice quién eras en enero, y la marca lo está leyendo en octubre.</p>
-<p><strong>C:</strong> Tu portafolio no está desactualizado por tus números. Está desactualizado por ti.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>Y no es culpa tuya, ni del diseñador.</p>
-<p>Mira lo que pasa casi siempre. En enero abres una plantilla en Canva, o le pagas a un diseñador, y después de dos fines de semana tienes un PDF precioso, con tus fotos, tus resultados y tus seguidores.</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Le sigues mandando a las marcas al deportista que eras en enero.</p>
+<p>Y no es culpa tuya, ni del diseñador. Mira lo que pasa casi siempre.</p>
+<p><strong>Arranque B</strong></p>
+<p>Tu portafolio dice quién eras en enero, y la marca lo está leyendo en octubre.</p>
+<p>Y entre enero y octubre cambiaste muchísimo más de lo que ese PDF cuenta. Mira lo que pasa casi siempre.</p>
+<p><strong>Arranque C</strong></p>
+<p>Tu portafolio no está desactualizado por tus números. Está desactualizado por ti.</p>
+<p>Y no hablo solo de tus seguidores o de tu último podio. Hablo de que cambiaste tú, y tu portafolio no. Mira lo que pasa casi siempre.</p>
+<p><strong>Igual en las tres</strong></p>
+<p>En enero abres una plantilla en Canva, o le pagas a un diseñador, y después de dos fines de semana tienes un PDF precioso, con tus fotos, tus resultados y tus seguidores.</p>
 <p>En febrero se lo mandas a tres marcas.</p>
 <p>En marzo ganas tu primer podio del año y subes a cuatro mil seguidores. Y sí, el PDF no lo dice, pero eso es lo de menos, porque no es lo que cierra un auspicio.</p>
 <p>Lo que de verdad cambió es otra cosa. En abril compites por primera vez en Loja, y ahora te conoce gente de una ciudad donde antes nadie sabía quién eras. En mayo empiezas a subir videos de cómo entrenas, y los chicos te escriben para preguntarte cómo empezar. En agosto haces tu primera acción con una tienda de tu ciudad, y por primera vez tienes un resultado que mostrarle a una marca.</p>
@@ -1687,18 +1764,27 @@ Conseguir la reunión es solo el primer paso. Un perfil comercial hace que la ma
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Portafolio, perfil comercial y propuesta comercial no son lo mismo, y casi todos los deportistas tienen solo el primero.</p>
-<p><strong>B:</strong> Lo que le mandas a las marcas seguramente es un portafolio, y eso es justo lo que menos les sirve.</p>
-<p><strong>C:</strong> Entre lo que tú le mandas a una marca y lo que ella necesita para decir que sí hay dos escalones.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Portafolio, perfil comercial y propuesta comercial no son lo mismo, y casi todos los deportistas tienen solo el primero.</p>
 <p>Y no está mal tener un portafolio, pero con eso solo es muy difícil que una marca te diga que sí.</p>
+<p><strong>Arranque B</strong></p>
+<p>Lo que le mandas a las marcas seguramente es un portafolio, y eso es justo lo que menos les sirve.</p>
+<p>Y no porque esté mal hecho, sino porque responde la pregunta equivocada. Para que lo veas, hay que separar tres cosas que casi siempre se mezclan: portafolio, perfil comercial y propuesta comercial.</p>
+<p><strong>Arranque C</strong></p>
+<p>Entre lo que tú le mandas a una marca y lo que ella necesita para decir que sí hay dos escalones.</p>
+<p>El primero es tu portafolio, que es lo que casi todos tienen. Los otros dos son el perfil comercial y la propuesta comercial, y casi nadie los tiene.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Te lo explico con Mateo, el motociclista de Cuenca que quería trabajar con una marca de hidratación.</p>
 <p>Su portafolio decía lo que dice casi cualquier portafolio: dónde compite, qué ha ganado, de dónde es y cuántos seguidores tiene. Es la agrupación de lo obvio, de lo que cualquiera ve en su Instagram. Le responde a la marca quién es Mateo, pero no lo que puede hacer por ella.</p>
 <p>Su perfil comercial ya mostraba otra cosa: que sus videos de entrenamiento son los más compartidos, que los chicos le escriben para preguntarle cómo empezar, y que ya le presentó un producto a una tienda de su ciudad, con el resultado. O sea, lo que sabe hacer frente a una cámara y frente a su gente, con evidencias.</p>
 <p>Y la propuesta comercial fue lo que le mandó a la marca de hidratación: en la fecha de marzo en Cuenca, producto en la meta, un sorteo que se reclama en su tienda, y después el número de personas que participaron y que llegaron. Ideas claras, pensadas para lo que esa marca necesitaba en ese momento.</p>
 <p>Lo que pasa es que el portafolio cuenta lo que pasó, el perfil demuestra lo que puedes hacer y la propuesta lo convierte en un plan para una marca. Y sin un perfil detrás, la propuesta no tiene con qué sostenerse.</p>
+<p><strong>Cierre A</strong></p>
+<p>Así es que, si todavía solo tienes un portafolio, en Pro Motion puedes crear tu perfil comercial de forma automática. Comenta CREAR y te envío el enlace.</p>
+<p><strong>Cierre B</strong></p>
+<p>Así es que, si todavía solo tienes un portafolio, en Pro Motion puedes crear tu perfil comercial de forma automática. Comenta CREAR y te envío el enlace.</p>
+<p><strong>Cierre C</strong></p>
 <p>Así es que, si todavía estás en el primer escalón, en Pro Motion puedes crear tu perfil comercial de forma automática. Comenta CREAR y te envío el enlace.</p>
 </blockquote><p><strong>Video · Daniel a cámara · ≈70 s · Llamado: comenta CREAR</strong><br />
 <strong>Estructura F100K:</strong> 9 · Regla de 3 (tres cosas que parecen iguales, con el mismo ejemplo para las tres)<br />
@@ -1806,14 +1892,18 @@ Conseguir la reunión es solo el primer paso. Un perfil comercial hace que la ma
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Si yo fuera deportista y quisiera un auspicio para 2027, lo primero que haría no es abrir Canva.</p>
-<p><strong>B:</strong> Te voy a armar una propuesta comercial como si yo fuera tú.</p>
-<p><strong>C:</strong> Si quisiera un auspicio en 2027, no mandaría mi portafolio.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>Una plantilla bonita te resuelve el diseño, pero no te dice qué ponerle adentro.</p>
-<p>Así es que te lo armo como si yo fuera tú. Imagínate que soy corredor de montaña en Loja y quiero trabajar con una cooperativa que tiene agencias en toda la provincia.</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Si yo fuera deportista y quisiera un auspicio para 2027, lo primero que haría no es abrir Canva.</p>
+<p>Porque una plantilla bonita te resuelve el diseño, pero no te dice qué ponerle adentro. Así es que te lo armo como si yo fuera tú.</p>
+<p><strong>Arranque B</strong></p>
+<p>Te voy a armar una propuesta comercial como si yo fuera tú.</p>
+<p>Y no voy a empezar por el diseño, porque una plantilla bonita te resuelve eso, pero no te dice qué ponerle adentro.</p>
+<p><strong>Arranque C</strong></p>
+<p>Si quisiera un auspicio en 2027, no mandaría mi portafolio.</p>
+<p>Mandaría una propuesta, porque el portafolio le dice a la marca quién soy, pero no qué podemos hacer juntos. Así es que te la armo como si yo fuera tú.</p>
+<p><strong>Igual en las tres</strong></p>
+<p>Imagínate que soy corredor de montaña en Loja y quiero trabajar con una cooperativa que tiene agencias en toda la provincia.</p>
 <p>Lo primero que haría es estudiar a la cooperativa antes de escribirle: qué está lanzando y a quién le quiere llegar. Digamos que este año quiere que más jóvenes abran su primera cuenta de ahorro. Entonces me presentaría justamente desde ahí: soy corredor de montaña de Loja, y la gente que va a verme competir es la gente joven a la que ustedes quieren llegar.</p>
 <p>Después le mostraría a quién le llego, con capturas reales de mis estadísticas y no con números escritos a mano. Y lo más importante, le contaría lo que provoco en la gente: los chicos que me escriben para preguntarme cómo empezar a entrenar, o el grupo que salió a correr conmigo un domingo.</p>
 <p>De ahí sí le propondría acciones con fechas: en la carrera de abril, un punto de la cooperativa en la meta donde los corredores jóvenes abren su cuenta, y en julio un reto de ahorro y entrenamiento con mis seguidores. Y le diría cómo lo vamos a medir, para que en diciembre la cooperativa tenga con qué justificarme.</p>
@@ -1870,13 +1960,17 @@ Conseguir la reunión es solo el primer paso. Un perfil comercial hace que la ma
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Este perfil comercial no lo hizo un diseñador, y tampoco se armó en Canva.</p>
-<p><strong>B:</strong> Antes esto te tomaba dos fines de semana.</p>
-<p><strong>C:</strong> Sin intermediarios, sin diseñadores: tú lo controlas.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Este perfil comercial no lo hizo un diseñador, y tampoco se armó en Canva.</p>
 <p>Ojo, igual necesita tus datos: sin tus cuentas conectadas, no hay perfil que valga.</p>
+<p><strong>Arranque B</strong></p>
+<p>Antes esto te tomaba dos fines de semana.</p>
+<p>Abrir una plantilla, buscar tus fotos, escribir tus números a mano, esperar a que el diseñador te haga un cambio. Ahora se arma con tus datos reales, aunque ojo: sin tus cuentas conectadas, no hay perfil que valga.</p>
+<p><strong>Arranque C</strong></p>
+<p>Sin intermediarios, sin diseñadores: tú lo controlas.</p>
+<p>No necesitas que nadie te lo diseñe ni que nadie te lo actualice, aunque ojo, sí necesita tus datos: sin tus cuentas conectadas, no hay perfil que valga.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Te muestro cómo se armó. [Paso 1, por ejemplo: eliges tu disciplina y tu ciudad.] [Paso 2: conectas tus cuentas y tu público sale con datos reales, no escritos a mano.] [Paso 3: subes tus fechas de 2027 y eliges a qué marcas avisarles antes de cada una.] [Paso 4: eliges tus mejores fotos y videos.]</p>
 <p>Y lo que más me gusta: el próximo mes no tienes que volver a abrir nada, porque tus cifras se actualizan solas.</p>
 <p>Así es que, si quieres crear el tuyo, comenta CREAR y te envío el enlace.</p>
@@ -2039,13 +2133,17 @@ Conseguir la reunión es solo el primer paso. Un perfil comercial hace que la ma
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> ¿Sabrías qué mandarle a una marca: tu portafolio, tu perfil o una propuesta?</p>
-<p><strong>B:</strong> La mayoría le manda a la marca el documento equivocado en el momento equivocado.</p>
-<p><strong>C:</strong> Si entendiste la diferencia entre portafolio, perfil y propuesta, esto lo respondes en tres segundos.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>Te pongo tres situaciones, y en cada una elige qué le mandas a la marca: tu portafolio, tu perfil o una propuesta. Respóndete antes de que yo lo diga.</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>¿Sabrías qué mandarle a una marca: tu portafolio, tu perfil o una propuesta?</p>
+<p>Te pongo tres situaciones, y en cada una respóndete antes de que yo lo diga.</p>
+<p><strong>Arranque B</strong></p>
+<p>La mayoría le manda a la marca el documento equivocado en el momento equivocado.</p>
+<p>Y casi siempre es el portafolio. Así es que te pongo tres situaciones: en cada una elige qué le mandas, tu portafolio, tu perfil o una propuesta, y respóndete antes de que yo lo diga.</p>
+<p><strong>Arranque C</strong></p>
+<p>Si entendiste la diferencia entre portafolio, perfil y propuesta, esto lo respondes en tres segundos.</p>
+<p>Son tres situaciones, y en cada una eliges: portafolio, perfil o propuesta. Tienes tres segundos antes de que yo lo diga.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Primera: una marca vio uno de tus videos y te escribe: "Hola, ¿nos cuentas un poco más de ti?". ¿Qué le mandas? Tu perfil comercial. Porque si te escribió, ya sabe quién eres. Lo que quiere entender es qué podría hacer contigo, y eso con evidencias lo muestra el perfil, no un portafolio de fotos y medallas.</p>
 <p>Segunda: hay una tienda nueva en tu ciudad y tú quieres trabajar con ella. ¿Qué le mandas? Una propuesta. Porque esa marca no te pidió nada, y si le mandas tu portafolio, la estás obligando a imaginar sola qué hacer contigo. La propuesta llega con la idea, la fecha y cómo lo van a medir, pensada para lo que ella necesita.</p>
 <p>Tercera: tu marca actual te pide los resultados del año. ¿Qué le mandas? Ni el portafolio ni una propuesta nueva: tu perfil, con lo que hicieron juntos, y desde ahí tu propuesta para el próximo año.</p>
@@ -2101,13 +2199,17 @@ Conseguir la reunión es solo el primer paso. Un perfil comercial hace que la ma
   <button class="btn copiar" data-que="pie">Copiar pie</button>
   <button class="btn enlace">Copiar enlace</button>
  </div>
- <div class="cuerpo"><blockquote class="voz"><p class="etq">Solo voz</p>
-<p><strong>Gancho (uno por versión):</strong></p>
-<p><strong>A:</strong> Me escribieron: '¿Y por qué no lo hago yo mismo en Canva?'. Y la verdad, puedes.</p>
-<p><strong>B:</strong> Canva es gratis. Entonces, ¿por qué pagarías por un perfil comercial?</p>
-<p><strong>C:</strong> Si lo único que quieres es un diseño bonito, no me necesitas.</p>
-<p><strong>Sigue igual en las tres:</strong></p>
-<p>Y la verdad, si te gusta diseñar y tienes tiempo, hazlo, porque un perfil bonito lo arma cualquiera.</p>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Me escribieron: '¿Y por qué no lo hago yo mismo en Canva?'. Y la verdad, puedes.</p>
+<p>Si te gusta diseñar y tienes tiempo, hazlo, porque un perfil bonito lo arma cualquiera.</p>
+<p><strong>Arranque B</strong></p>
+<p>Canva es gratis. Entonces, ¿por qué pagarías por un perfil comercial?</p>
+<p>Y es una buena pregunta, porque un perfil bonito lo arma cualquiera, y en Canva te sale gratis.</p>
+<p><strong>Arranque C</strong></p>
+<p>Si lo único que quieres es un diseño bonito, no me necesitas.</p>
+<p>Un perfil bonito lo arma cualquiera, y si te gusta diseñar y tienes tiempo, hazlo tú.</p>
+<p><strong>Igual en las tres</strong></p>
 <p>Lo que pasa es que la diferencia nunca estuvo en el diseño, sino en lo que pasa después. Tu PDF de Canva no se actualiza solo cuando ganas un podio. No les avisa a tus marcas tres semanas antes de que compitas. No te arma el informe en diciembre. Y no te pone frente a marcas que están buscando deportistas como tú.</p>
 <p>Eso es justamente lo que hace un perfil comercial en Pro Motion: se arma con tus datos reales, se mantiene al día y trabaja por ti mientras tú entrenas y compites.</p>
 <p>Así es que, si quieres probarlo, comenta CREAR y te envío el enlace. Y si prefieres seguir con Canva, por lo menos llévate esto: que tu PDF diga la fecha en que lo actualizaste.</p>
@@ -2216,10 +2318,18 @@ function pinta(){let pub=0,grab=0;$$('.estado').forEach(b=>{const e=localStorage
  const t=$$('.estado').length;$('.progreso i').style.width=(t?100*pub/t:0)+'%';$('.progreso small').textContent=`${pub} de ${t} publicadas · ${grab} grabadas (se guarda en este navegador)`}
 $$('.estado').forEach(b=>b.addEventListener('click',()=>{const o=['','grabado','publicado'];const i=(o.indexOf(b.dataset.e||'')+1)%3;
  o[i]?localStorage.setItem(KEY+b.dataset.cod,o[i]):localStorage.removeItem(KEY+b.dataset.cod);pinta()}));pinta();
+
+// versiones A, B y C de cada guion
+$$('blockquote.con-versiones').forEach(q=>{let cur='';$$('p',q).forEach(p=>{const t=p.innerText.trim();let m=t.match(/^(Arranque|Cierre) ([ABC])$/);
+ if(m){cur=m[2];p.classList.add('marca','v-'+cur);p.dataset.v=cur;return}
+ if(/^Igual en las tres$/.test(t)){cur='';p.classList.add('marca');return}
+ if(cur)p.dataset.v=cur})});
+$$('.versiones button').forEach(b=>b.addEventListener('click',()=>{const w=b.parentElement,q=w.nextElementSibling;
+ $$('button',w).forEach(x=>x.classList.toggle('on',x===b));b.dataset.v?q.dataset.ver=b.dataset.v:delete q.dataset.ver}));
 // copiar
 const copia=(t,b,msg)=>navigator.clipboard.writeText(t.trim()).then(()=>{aviso(msg);if(b){b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)}});
 $$('.copiar').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.pieza');let t='';
- if(b.dataset.que==='voz'){t=$$('.voz',p).map(x=>x.innerText.replace(/^Solo voz\s*/i,'')).join('\n\n')}
+ if(b.dataset.que==='voz'){t=$$('.voz:not(.versiones)',p).map(x=>x.innerText.replace(/^Solo voz\s*/i,'')).join('\n\n')}
  else{t=$$('.pie',p).map(x=>x.innerText.replace(/^Pie de publicación:\s*/,'')).join('\n')}
  t?copia(t,b,'Copiado'):aviso('Esta pieza no tiene ese bloque')}));
 $$('.enlace').forEach(b=>b.addEventListener('click',()=>copia(location.href.split('#')[0]+'#'+b.closest('.pieza').id,b,'Enlace copiado')));
