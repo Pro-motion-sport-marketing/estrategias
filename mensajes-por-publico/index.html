@@ -1,0 +1,909 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Hablar como habla la gente · Mensajes y ventas · Pro Motion</title>
+<style>
+@font-face{font-family:Clash;src:url(../assets/ClashDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Clash;src:url(../assets/ClashDisplay-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Epic;src:url(../assets/GCEpicPro-ExtraBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Malevice;src:url(../assets/MaleviceInkbleed-Bold.woff2) format("woff2");font-display:swap}
+:root{--hueso:#FFFAF5;--creme:#FFEEDE;--negro:#121212;--rojo:#E61E32;--gris:#6b625a;--linea:#e8dccd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--hueso) url(../assets/tx-crema.webp) center/700px repeat;background-blend-mode:multiply;color:var(--negro);font:16.5px/1.65 Clash,-apple-system,Arial,sans-serif}
+a{color:var(--rojo)}button{font:inherit;cursor:pointer}
+.barra{position:sticky;top:0;z-index:30;background:var(--negro);color:#fff;box-shadow:0 2px 0 var(--rojo)}
+.barra-in{display:flex;align-items:center;gap:14px;padding:10px 18px;max-width:1400px;margin:0 auto}
+.barra img{height:26px;display:block}.barra .volver{color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;opacity:.85}
+.barra .volver:hover{opacity:1}
+.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.menu::-webkit-scrollbar{display:none}
+.menu a{color:#fff;text-decoration:none;font-size:14px;padding:6px 11px;border-radius:99px;white-space:nowrap;opacity:.75}
+.menu a:hover,.menu a.act{opacity:1;background:#2a2a2a}.menu a.act{background:var(--rojo)}
+.voz-sw{display:flex;align-items:center;gap:8px;background:#fff;color:var(--negro);border:0;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.voz-sw i{width:30px;height:17px;border-radius:9px;background:#ccc;position:relative;transition:.2s}
+.voz-sw i:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
+body.solo-voz .voz-sw{background:var(--rojo);color:#fff}body.solo-voz .voz-sw i{background:#fff}body.solo-voz .voz-sw i:after{left:15px;background:var(--rojo)}
+.herr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;max-width:1400px;margin:0 auto;border-top:1px solid #2a2a2a}
+.herr input{flex:1;min-width:160px;border:0;border-radius:99px;padding:7px 14px;font:inherit;font-size:14px}
+.f{border:1.5px solid #555;background:transparent;color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+.f.on{background:#fff;color:var(--negro);border-color:#fff}.f.cta{border-color:var(--rojo)}.f.cta.on{background:var(--rojo);color:#fff}
+.filtro-aviso{display:none;max-width:1400px;margin:0 auto;padding:6px 18px 10px;font-size:13px;color:#ffd5d9}
+.filtro-aviso.on{display:block}.filtro-aviso button{background:none;border:0;color:#fff;text-decoration:underline;padding:0 0 0 6px}
+.heroe{background:var(--negro);color:#fff;padding:54px 22px 46px;position:relative;overflow:hidden}
+.heroe:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--rojo);opacity:.9}
+.heroe-in{max-width:1180px;margin:0 auto;position:relative}
+.tag{display:inline-block;font-family:Malevice;text-transform:uppercase;background:var(--rojo);color:#fff;padding:2px 14px;transform:rotate(-3deg);font-size:22px;box-shadow:4px 4px 0 #000}
+.heroe h1{font-family:Epic;text-transform:uppercase;font-size:clamp(40px,7vw,86px);line-height:.95;margin:16px 0 12px;letter-spacing:.01em;max-width:13ch}
+.heroe p.sub{max-width:62ch;opacity:.85;margin:0 0 26px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:#1f1f1f;border:1px solid #333;border-radius:14px;padding:12px 18px;min-width:120px}
+.stat b{display:block;font-family:Epic;font-size:30px;line-height:1}.stat span{font-size:13px;opacity:.75}
+.prox{margin-top:22px;display:none;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;color:var(--negro);border-radius:16px;padding:14px 18px;max-width:720px;border-left:8px solid var(--rojo)}
+.prox.on{display:flex}.prox small{display:block;color:var(--gris);font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.prox strong{font-size:18px}.prox a{margin-left:auto;background:var(--negro);color:#fff;text-decoration:none;padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
+.progreso{margin-top:16px;max-width:720px}.progreso .bar{height:8px;background:#333;border-radius:9px;overflow:hidden}
+.progreso .bar i{display:block;height:100%;width:0;background:var(--rojo);transition:.4s}.progreso small{opacity:.75;font-size:13px}
+.marco{display:grid;grid-template-columns:270px 1fr;gap:34px;max-width:1400px;margin:0 auto;padding:30px 18px 120px}
+.lateral{position:sticky;top:130px;align-self:start;max-height:calc(100vh - 150px);overflow:auto;font-size:14px;padding-right:6px}
+.ix{margin-bottom:14px}.ix-s{display:block;font-weight:600;color:var(--negro);text-decoration:none;padding:4px 0;border-bottom:2px solid var(--negro);margin-bottom:4px}
+.ix a:not(.ix-s){display:flex;gap:8px;align-items:center;color:var(--negro);text-decoration:none;padding:3px 6px;border-radius:8px;line-height:1.25}
+.ix a:not(.ix-s):hover,.ix a.act{background:var(--creme)}.ix a.oculto{opacity:.3}
+.ix a.hecho:after{content:"✓";margin-left:auto;color:var(--rojo);font-weight:600}
+.ix .cod{font-size:11px;padding:2px 6px;min-width:30px}
+main{min-width:0;max-width:900px}
+.sec{margin-bottom:56px}
+.sec h2{font-family:Epic;text-transform:uppercase;font-size:clamp(28px,4vw,42px);line-height:1;margin:0 0 22px;position:relative;padding-bottom:20px}
+.sec h2:after{content:"";position:absolute;left:0;bottom:0;width:90px;height:6px;background:var(--rojo);transform:rotate(-1.5deg)}
+h3.sub{font-size:20px;margin:34px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:16px 0;display:block;overflow-x:auto;background:#fff;border-radius:12px}
+th{background:var(--negro);color:#fff;text-align:left;font-weight:600}th,td{padding:9px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr.elegida td{background:#ffe3e6}tr.elegida td:first-child{box-shadow:inset 5px 0 0 var(--rojo)}
+blockquote{margin:16px 0;padding:18px 22px;background:#fff;border-radius:14px;border:2.5px solid var(--negro);box-shadow:6px 6px 0 var(--rojo);font-size:17.5px}
+blockquote p{margin:0 0 11px}blockquote p:last-child{margin:0}
+.etq{display:inline-block;font-family:Malevice;text-transform:uppercase;background:var(--rojo);color:#fff;padding:0 12px;transform:rotate(-2deg);font-size:18px;margin-bottom:12px!important}
+hr{border:0;border-top:1px dashed #cdbfae;margin:30px 0}
+.como-tabla{margin:8px 0 20px;font-size:14px}.como-tabla summary{cursor:pointer;color:var(--gris);font-weight:600}
+
+.versiones{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}.versiones span{font-size:13px;font-weight:600;color:var(--gris)}
+.versiones button{border:2px solid var(--negro);background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.versiones button.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+blockquote p.marca{display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;background:var(--negro);color:#fff;padding:2px 10px;border-radius:99px;margin:10px 0 8px}
+blockquote p.marca strong{color:#fff}blockquote p.marca.v-A,blockquote p.marca.v-B,blockquote p.marca.v-C{background:var(--rojo)}
+blockquote p[data-v]:not(.marca){border-left:4px solid #ffc2c9;padding-left:12px}
+blockquote[data-ver] p.marca{display:none}
+blockquote[data-ver="A"] p[data-v]:not([data-v="A"]),blockquote[data-ver="B"] p[data-v]:not([data-v="B"]),blockquote[data-ver="C"] p[data-v]:not([data-v="C"]){display:none}
+blockquote[data-ver] p[data-v]{border-left:0;padding-left:0}
+/* calendario */
+.cal-wrap{position:relative;margin:18px 0 6px}
+.cal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;scrollbar-width:thin}
+.cal-nav{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:var(--negro);color:#fff;font-size:22px;line-height:1}
+.cal-nav.izq{left:-14px}.cal-nav.der{right:-14px}
+.c-mes{flex:0 0 auto;display:flex;align-items:stretch}.c-mes span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Epic;text-transform:uppercase;font-size:18px;color:var(--rojo);padding:4px 0}
+.c-card{flex:0 0 190px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:16px;padding:14px;text-decoration:none;color:var(--negro);border:2px solid var(--negro);position:relative;transition:transform .15s,box-shadow .15s}
+a.c-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--rojo)}
+.c-card.video{border-top:8px solid var(--rojo)}.c-card.carrusel{border-top:8px solid var(--negro)}
+.c-card.pausa{background:transparent;border:2px dashed #bfb0a0;flex-basis:150px;color:var(--gris)}
+.c-card.hoy{outline:3px solid var(--rojo);outline-offset:3px}.c-card.pasado{opacity:.55}
+.c-card.oculto{opacity:.15}
+.c-dia b{font-family:Epic;font-size:34px;line-height:1;margin-right:6px}.c-dia small{text-transform:uppercase;font-weight:600;font-size:12px;letter-spacing:.06em}
+.c-txt p{margin:6px 0 4px;font-weight:600;line-height:1.25;font-size:14.5px}.c-txt small{font-size:12px;color:var(--gris);line-height:1.3;display:block}
+.c-card .punto{position:absolute;top:12px;right:12px;width:12px;height:12px;border-radius:50%;border:2px solid #bbb}
+.c-card[data-estado="grabado"] .punto{background:#f3b33d;border-color:#f3b33d}.c-card[data-estado="publicado"] .punto{background:#1f9d55;border-color:#1f9d55}
+.leyenda-cal{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gris)}.leyenda-cal i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+/* códigos */
+.cod{display:inline-flex;justify-content:center;align-items:center;font-weight:600;font-size:13px;border-radius:8px;padding:3px 8px;color:#fff;background:var(--negro)}
+.cod.video{background:var(--rojo)}.cod.otro{background:var(--gris)}
+/* piezas */
+.pieza{background:#fff;border-radius:18px;border:2px solid var(--negro);margin:14px 0;overflow:hidden;transition:box-shadow .2s}
+.pieza.abierta{box-shadow:7px 7px 0 var(--negro)}.pieza.oculto{display:none}.pieza.destello{animation:dest 1.4s}
+@keyframes dest{0%{box-shadow:0 0 0 6px var(--rojo)}100%{box-shadow:0 0 0 0 transparent}}
+.p-cab{display:flex;gap:14px;align-items:center;padding:16px 18px;cursor:pointer}
+.p-cab .cod{font-size:16px;min-width:46px;padding:8px}
+.p-tit{flex:1;min-width:0}.p-tit h3{margin:0 0 6px;font-size:19px;line-height:1.25}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--creme)}
+.chip.cta{background:var(--negro);color:#fff}.chip.nivel{background:#ffe3e6}
+.estado{border:2px solid var(--negro);background:#fff;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.estado[data-e="grabado"]{background:#f3b33d;border-color:#f3b33d}.estado[data-e="publicado"]{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.flecha{width:12px;height:12px;border-right:3px solid var(--negro);border-bottom:3px solid var(--negro);transform:rotate(45deg);transition:.2s;margin:0 4px 4px}
+.pieza.abierta .flecha{transform:rotate(-135deg);margin-bottom:-4px}
+.p-acc,.cuerpo{display:none}.pieza.abierta .p-acc{display:flex}.pieza.abierta .cuerpo{display:block}
+.p-acc{gap:8px;flex-wrap:wrap;padding:0 18px 4px}
+.btn{border:2px solid var(--negro);background:var(--creme);border-radius:99px;padding:5px 13px;font-size:13px;font-weight:600}
+.btn:hover{background:var(--negro);color:#fff}.btn.ok{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.cuerpo{padding:8px 20px 22px;border-top:1px dashed var(--linea);margin-top:12px}
+.laminas{counter-reset:l;list-style:none;padding:0}.laminas>li{counter-increment:l;position:relative;padding:12px 14px 12px 54px;margin:8px 0;background:var(--hueso);border-radius:12px;border:1.5px solid var(--linea)}
+.laminas>li:before{content:counter(l);position:absolute;left:12px;top:11px;width:30px;height:30px;border-radius:8px;background:var(--negro);color:#fff;font-weight:600;display:grid;place-items:center;font-size:14px}
+.laminas>li:first-child:before{background:var(--rojo)}
+.idea{background:var(--creme);padding:12px 16px;border-radius:12px;font-size:17px}
+.pie{background:var(--hueso);border-left:5px solid var(--negro);padding:10px 14px;border-radius:0 10px 10px 0}
+body.solo-voz .cuerpo>*:not(.voz){display:none}body.solo-voz .cuerpo{border:0}
+body.solo-voz .pieza .p-acc .btn:not([data-que="voz"]){display:none}
+/* loop */
+.loop{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:26px;align-items:center;margin:18px 0}
+.loop svg{width:100%;height:auto}.aro{fill:none;stroke:var(--negro);stroke-width:3;stroke-dasharray:6 8}
+.flechita{fill:none;stroke:var(--rojo);stroke-width:5;stroke-linecap:round}
+.nodo{cursor:pointer}.nodo circle{fill:#fff;stroke:var(--negro);stroke-width:3;transition:.2s}
+.nodo .n{font-family:Epic;font-size:28px;text-anchor:middle;fill:var(--negro)}
+.nodo:hover circle,.nodo.on circle{fill:var(--rojo);stroke:var(--rojo)}.nodo:hover .n,.nodo.on .n{fill:#fff}
+.centro{font-family:Epic;font-size:38px;text-anchor:middle}.centro2{font-size:13px;text-anchor:middle;fill:var(--gris)}
+.loop-ley{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.loop-ley li{background:#fff;border:1.5px solid var(--linea);border-radius:12px;padding:9px 13px;cursor:pointer}
+.loop-ley li.on{border-color:var(--rojo);box-shadow:4px 4px 0 var(--rojo)}
+.loop-ley b{display:block}.loop-ley span{font-size:14px;color:var(--gris)}
+/* pendientes */
+.pendientes{list-style:none;padding:0;display:grid;gap:8px}
+.pendientes label{display:grid;grid-template-columns:26px 170px 1fr;gap:4px 12px;background:#fff;border:1.5px solid var(--linea);border-radius:14px;padding:12px 14px;cursor:pointer;align-items:start}
+.pendientes li.fuerte label{border-color:var(--negro);border-width:2px}
+.pendientes input{width:20px;height:20px;accent-color:var(--rojo);margin-top:2px}
+.pendientes .cuando{font-weight:600}.pendientes small{grid-column:3;color:var(--gris)}
+.pendientes input:checked~span,.pendientes input:checked~small{text-decoration:line-through;opacity:.5}
+/* botones flotantes */
+.flot{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:40}
+.flot button,.flot a{width:50px;height:50px;border-radius:50%;border:0;background:var(--negro);color:#fff;font-size:20px;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.flot .ix-btn{display:none;background:var(--rojo)}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--negro);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;transition:.3s;z-index:50}
+.aviso.on{transform:translateX(-50%)}
+@media(max-width:1000px){.marco{grid-template-columns:1fr}.lateral{display:none;position:fixed;inset:0;top:0;max-height:none;z-index:60;background:var(--hueso);padding:22px 22px 90px}
+ body.ix-abierto .lateral{display:block}.flot .ix-btn{display:grid}}
+@media(max-width:700px){body{font-size:16px}.barra-in{gap:10px;padding:8px 12px}.barra img{height:20px}.voz-sw{padding:6px 10px}.voz-sw span{display:none}
+ .herr{padding:8px 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.herr::-webkit-scrollbar{display:none}.herr input{min-width:150px;flex:0 0 150px}.f{white-space:nowrap}
+ .barra .volver{display:none}.heroe:before{width:260px;height:260px;right:-120px;top:-60px}
+ .stats{display:grid;grid-template-columns:1fr 1fr}.stat{min-width:0}.stat b{font-size:22px}.prox a{margin-left:0}.heroe{padding:40px 16px 34px}.marco{padding:22px 12px 120px}
+ .loop{grid-template-columns:1fr}.loop svg{max-width:300px;margin:0 auto}
+ .p-cab{flex-wrap:wrap;gap:10px;padding:14px}.p-tit{flex-basis:calc(100% - 70px)}.p-tit h3{font-size:17px}.estado{margin-left:60px}
+ .cuerpo{padding:6px 14px 18px}blockquote{padding:14px 16px;font-size:16.5px}
+ .pendientes label{grid-template-columns:26px 1fr}.pendientes .que,.pendientes small{grid-column:2}
+ .cal-nav{display:none}.c-card{flex-basis:170px}}
+@media print{.barra,.flot,.lateral,.p-acc,.estado{display:none!important}.cuerpo{display:block!important}.marco{display:block}}
+</style></head><body>
+<div class="barra"><div class="barra-in"><a href="../" title="Todas las estrategias"><img src="../assets/logo-blanco.png" alt="Pro Motion"></a>
+<a class="volver" href="../">← Estrategias</a><nav class="menu"><a href="#s-la-idea-en-simple">La idea en simple</a><a href="#s-que-dice-el-video-y-que-hacemos-con-eso">Qué dice el video y qué hacemos con eso</a><a href="#s-lo-que-ya-nos-dijo-nuestra-gente">Lo que ya nos dijo nuestra gente</a><a href="#s-que-busca-cada-quien">Qué busca cada quien</a><a href="#s-el-diccionario">El diccionario</a><a href="#s-de-tema-del-sector-a-tema-de-la-gente">De tema del sector a tema de la gente</a><a href="#s-la-web-antes-y-despues">La web, antes y después</a><a href="#s-cuatro-videos-para-probarlo">Cuatro videos para probarlo</a><a href="#s-la-primera-respuesta-por-whatsapp">La primera respuesta por WhatsApp</a><a href="#s-lo-que-no-copiamos-del-video">Lo que no copiamos del video</a><a href="#s-lo-que-sigue">Lo que sigue</a></nav>
+<button class="voz-sw" title="Tecla V"><i></i><span>Solo voz</span></button></div>
+<div class="herr"><input id="buscar" type="search" placeholder="Buscar en guiones y carruseles (tecla /)"><button class="f on" data-f="todo">Todo</button><button class="f" data-f="tipo:video">Videos</button><button class="f" data-f="tipo:carrusel">Carruseles</button></div>
+<div class="filtro-aviso"><span></span><button>Quitar filtros</button></div></div>
+<header class="heroe"><div class="heroe-in"><span class="tag">Mensajes y ventas</span><h1>Hablar como habla la gente</h1><p class="sub">Pro Motion Sport Marketing · qué busca cada quien, con qué palabras lo dice y cómo respondemos · 23 de diciembre de 2026</p>
+<div class="stats"><div class="stat"><b>4</b><span>videos</span></div><div class="stat"><b>0</b><span>carruseles</span></div>
+<div class="stat"><b>—</b><span>calendario</span></div><div class="stat"><b>—</b><span>palabras de llamado</span></div></div>
+<div class="prox"><div><small></small><strong></strong></div><a href="#">Ver la pieza</a></div>
+<div class="progreso"><div class="bar"><i></i></div><small></small></div></div></header>
+<div class="marco"><aside class="lateral"><div class="ix"><a class="ix-s" href="#s-la-idea-en-simple">La idea en simple</a></div><div class="ix"><a class="ix-s" href="#s-que-dice-el-video-y-que-hacemos-con-eso">Qué dice el video y qué hacemos con eso</a></div><div class="ix"><a class="ix-s" href="#s-lo-que-ya-nos-dijo-nuestra-gente">Lo que ya nos dijo nuestra gente</a></div><div class="ix"><a class="ix-s" href="#s-que-busca-cada-quien">Qué busca cada quien</a></div><div class="ix"><a class="ix-s" href="#s-el-diccionario">El diccionario</a></div><div class="ix"><a class="ix-s" href="#s-de-tema-del-sector-a-tema-de-la-gente">De tema del sector a tema de la gente</a></div><div class="ix"><a class="ix-s" href="#s-la-web-antes-y-despues">La web, antes y después</a></div><div class="ix"><a class="ix-s" href="#s-cuatro-videos-para-probarlo">Cuatro videos para probarlo</a><a href="#m1" data-cod="M1"><span class="cod video">M1</span>&quot;El auspiciante son papá y mamá&quot;</a><a href="#m2" data-cod="M2"><span class="cod video">M2</span>&quot;Arreglo este mensaje frente a ti&quot;</a><a href="#m3" data-cod="M3"><span class="cod video">M3</span>&quot;Solo tengo la foto del logo&quot;</a><a href="#m4" data-cod="M4"><span class="cod video">M4</span>&quot;Las fotos se quedaron en el celular de alguien&quot;</a></div><div class="ix"><a class="ix-s" href="#s-la-primera-respuesta-por-whatsapp">La primera respuesta por WhatsApp</a></div><div class="ix"><a class="ix-s" href="#s-lo-que-no-copiamos-del-video">Lo que no copiamos del video</a></div><div class="ix"><a class="ix-s" href="#s-lo-que-sigue">Lo que sigue</a></div></aside><main><section id="s-la-idea-en-simple" class="sec"><h2><span>1. La idea en simple</span></h2><p>Hoy explicamos muy bien <strong>lo que sabemos hacer</strong>. Lo que falta es empezar por <strong>lo que la otra persona está viviendo</strong>, con las palabras que usaría ella en un mensaje de WhatsApp, y dejar nuestro método para después.</p>
+<p>Sale de un video de Víctor Heras Media sobre por qué la gente común crece en Instagram, cruzado con tres cosas nuestras: los comentarios de tu reel del 18 de diciembre, los números de tus publicaciones desde junio y lo que preguntan los leads.</p>
+<p><strong>La prueba para cualquier frase:</strong> ¿la persona lo diría así si le escribiera a un amigo? Si no, se cambia.</p>
+<p><strong>El orden para hablar con cualquiera:</strong></p>
+<ol>
+<li><strong>Lo que vive.</strong> Una escena que reconoce.</li>
+<li><strong>Lo que quiere que pase.</strong> En su vida, no en nuestro servicio.</li>
+<li><strong>Lo que se lo impide.</strong> Explicado sin culparle.</li>
+<li><strong>Mira cómo se hace.</strong> Lo mostramos, no lo describimos.</li>
+<li><strong>Nuestro nombre y el siguiente paso.</strong> Solo aquí aparece Pro Motion.</li>
+</ol></section><section id="s-que-dice-el-video-y-que-hacemos-con-eso" class="sec"><h2><span>2. Qué dice el video y qué hacemos con eso</span></h2><table>
+<thead>
+<tr>
+<th>Lo que plantea</th>
+<th>Minuto</th>
+<th>Cómo lo aplicamos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quien no te conoce decide por el video, no por tus seguidores.</td>
+<td>2:20</td>
+<td>Cada pieza tiene que entenderse sin saber quién es Pro Motion.</td>
+</tr>
+<tr>
+<td>Mostrar el trabajo funciona mejor que dar consejos.</td>
+<td>4:39</td>
+<td>En vez de explicar qué es una buena propuesta, arreglamos un mensaje malo en pantalla.</td>
+</tr>
+<tr>
+<td>El lugar de trabajo es el estudio, y los clientes son los protagonistas.</td>
+<td>6:56</td>
+<td>Boxes, pista, reuniones, un informe abierto en la computadora. Menos fondo neutro.</td>
+</tr>
+<tr>
+<td>Hablar como el cliente y no como el sector.</td>
+<td>8:27</td>
+<td>El centro de este documento: secciones 4, 5 y 6.</td>
+</tr>
+<tr>
+<td>La gente quiere el resultado, no el servicio.</td>
+<td>9:13</td>
+<td>Nadie quiere un perfil comercial. Quiere que una marca le responda.</td>
+</tr>
+<tr>
+<td>Volver a usar lo que ya funcionó, con reels de prueba.</td>
+<td>10:45</td>
+<td>Ya lo hacemos con los tres ganchos por video.</td>
+</tr>
+<tr>
+<td>El mismo video en varias redes, y Facebook si el público es adulto.</td>
+<td>12:17</td>
+<td>Importa para llegar a papás y mamás: hay que probar Facebook.</td>
+</tr>
+<tr>
+<td>Buscar si el gancho ya funcionó antes de grabar.</td>
+<td>13:03</td>
+<td>Un minuto de búsqueda en Instagram y TikTok antes de cada grabación.</td>
+</tr>
+</tbody>
+</table></section><section id="s-lo-que-ya-nos-dijo-nuestra-gente" class="sec"><h2><span>3. Lo que ya nos dijo nuestra gente</span></h2><p>El reel del 18 de diciembre preguntó qué les falló este año. Leímos 53 de sus 81 comentarios; 18 solo decían "deporte". Del resto salen tres hallazgos.</p><h3 class="sub">Hallazgo 1 · Escriben muchos papás y mamás, y no les hablamos</h3><p>Cuatro de las personas que contaron su caso son papás o mamás. Hablan de uniformes que pagaron ellos, de deudas y de no saber si inscribir a su hija en una federación o en un entrenamiento privado. Una familia dijo que el patrocinador de sus hijos son ellos mismos. En nuestra web casi todo le habla al deportista adulto.</p><h3 class="sub">Hallazgo 2 · &quot;Proyecto&quot; no significa lo mismo para ellos</h3><p>Cuando la gente dice "proyecto", habla del <strong>trámite aprobado para el incentivo tributario</strong>. Un comentario lo resume así: "Tres años con proyecto, cero empresas." Nosotros usamos "tu proyecto" para hablar de toda su carrera. Es probable que muchos entiendan que ayudamos con el trámite, y eso explica por qué algunos leads llegan pidiendo la certificación.</p>
+<p><strong>Regla nueva:</strong> "proyecto" solo para el trámite. Para lo demás: "tu carrera", "lo que haces", "tu temporada".</p><h3 class="sub">Hallazgo 3 · Hablan de plata y de confianza, no de valor comercial</h3><p>Sus palabras son: pagar, deudas, apoyo, auspicio, empresas, certificación, renovación. Nadie escribió "valor comercial", "legibilidad" ni "activación". También aparece la vergüenza: alguien contó que quedó mal con las empresas que le habían dicho que sí, porque el trámite no salió.</p><h3 class="sub">Lo que muestran tus números</h3><table>
+<thead>
+<tr>
+<th>Publicación</th>
+<th>Resultado</th>
+<th>Lo que sugiere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reel 18 dic · cómo pagar la siguiente temporada</td>
+<td>9.124 vistas · 81 comentarios · lo ven 25 segundos en promedio</td>
+<td>Se queda en el problema de la gente.</td>
+</tr>
+<tr>
+<td>Reel 18 nov · el idioma que una marca necesita</td>
+<td>2.014 vistas · 49 comentarios · 21 segundos en promedio</td>
+<td>Empieza con el mismo problema, pero pronto pasa a nuestro idioma: medir, justificar, asignar presupuesto.</td>
+</tr>
+<tr>
+<td>TikTok 8 oct · basura en las carreras</td>
+<td>22.815 vistas · 118 comentarios. Un video tuyo típico en TikTok tiene cerca de 970</td>
+<td>Cualquiera que haya corrido tiene una opinión. No hace falta ser del medio.</td>
+</tr>
+<tr>
+<td>Reels desde el GT Challenge · 8 jun, 6 dic y 30 ago</td>
+<td>30.398, 16.816 y 12.650 vistas</td>
+<td>Son los tres reels con más vistas desde junio, y los tres muestran el lugar.</td>
+</tr>
+</tbody>
+</table><p><strong>Con cuidado:</strong> son pocas publicaciones y cambian muchas cosas entre una y otra, como la fecha, las cuentas que colaboran o la duración. Es una pista fuerte, no una prueba. Un detalle a favor: los reels de noviembre y diciembre pierden casi la misma gente en los primeros tres segundos (54 % y 55 %). La diferencia aparece después del gancho.</p></section><section id="s-que-busca-cada-quien" class="sec"><h2><span>4. Qué busca cada quien</span></h2><h3 class="sub">El deportista</h3><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Deportista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lo que dice</td>
+<td>"Busco auspicio." "Le escribí a varias marcas y nadie me responde."</td>
+</tr>
+<tr>
+<td>Lo que quiere que pase</td>
+<td>Competir la próxima temporada sin endeudarse, y que alguien le tome en serio.</td>
+</tr>
+<tr>
+<td>Lo que teme</td>
+<td>Quedar como quien pide. Perder tiempo. Que le vendan una promesa más.</td>
+</tr>
+<tr>
+<td>Lo que solemos decirle</td>
+<td>"Convertimos tu talento en una propuesta que una marca puede entender, activar y medir."</td>
+</tr>
+<tr class="elegida"><td><strong>Cómo decirlo</strong></td>
+<td>"Te ayudamos a que, cuando le escribas a una marca, entienda en dos minutos por qué apoyarte y qué recibe a cambio."</td>
+</tr>
+<tr>
+<td>Primera pregunta</td>
+<td>"¿Qué es lo que más te cuesta cubrir: inscripciones, viajes o equipo?"</td>
+</tr>
+<tr>
+<td>Cómo lo sabemos</td>
+<td>Comentarios del reel y conversaciones con leads.</td>
+</tr>
+</tbody>
+</table><h3 class="sub">El papá o la mamá</h3><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Papá o mamá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lo que dice</td>
+<td>"Mi hijo tiene mucho potencial, pero todo lo pagamos nosotros."</td>
+</tr>
+<tr>
+<td>Lo que quiere que pase</td>
+<td>Que su hijo siga compitiendo sin que la familia se quiebre, y saber si está tomando buenas decisiones.</td>
+</tr>
+<tr>
+<td>Lo que teme</td>
+<td>Que le engañen. Exponer a un menor. Frenar una carrera por falta de plata.</td>
+</tr>
+<tr>
+<td>Lo que solemos decirle</td>
+<td>Casi nada: hoy le hablamos como si fuera el deportista.</td>
+</tr>
+<tr class="elegida"><td><strong>Cómo decirlo</strong></td>
+<td>"Empecemos por una sola cosa que necesiten cubrir este semestre, y armemos algo que una empresa pueda responder."</td>
+</tr>
+<tr>
+<td>Primera pregunta</td>
+<td>"¿Qué es lo que más les está costando sostener este año?"</td>
+</tr>
+<tr>
+<td>Cómo lo sabemos</td>
+<td>Es el grupo que más detalle dio en los comentarios. Con menores, la familia decide siempre qué se publica.</td>
+</tr>
+</tbody>
+</table><h3 class="sub">La marca que auspicia</h3><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lo que dice</td>
+<td>"Mándame la información." "¿Cuánto cuesta algo pequeño para probar?"</td>
+</tr>
+<tr>
+<td>Lo que quiere que pase</td>
+<td>Que la gente hable de su marca, la pruebe o la compre, y tener algo claro que mostrar en la oficina.</td>
+</tr>
+<tr>
+<td>Lo que teme</td>
+<td>Pagar por un logo que nadie recuerda. Quedar mal por el comportamiento de alguien. Tener que perseguir a todos para que cumplan.</td>
+</tr>
+<tr>
+<td>Lo que solemos decirle</td>
+<td>"Seleccionamos perfiles por afinidad, diseñamos la activación y entregamos evidencias."</td>
+</tr>
+<tr class="elegida"><td><strong>Cómo decirlo</strong></td>
+<td>"Dinos qué quieres que pase con tu marca. Te decimos con qué deportista tiene sentido, lo hacemos nosotros y te mostramos qué dejó."</td>
+</tr>
+<tr>
+<td>Primera pregunta</td>
+<td>"¿Qué te gustaría que la gente haga después de verte ahí?"</td>
+</tr>
+<tr>
+<td>Cómo lo sabemos</td>
+<td>Experiencia de Daniel y las dudas que ya usa el Diagnosticador. <strong>Falta confirmarlo preguntando a marcas.</strong></td>
+</tr>
+</tbody>
+</table><h3 class="sub">Quien organiza un evento</h3><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Organización del evento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lo que dice</td>
+<td>"Queremos lanzar la temporada." "Nos falta manos para las redes."</td>
+</tr>
+<tr>
+<td>Lo que quiere que pase</td>
+<td>Que se llene, que se vea tan bien como fue y que las marcas que ya le apoyan quieran volver.</td>
+</tr>
+<tr>
+<td>Lo que teme</td>
+<td>Que el esfuerzo de meses se olvide el lunes. No tener nada que entregarle a cada auspiciante.</td>
+</tr>
+<tr>
+<td>Lo que solemos decirle</td>
+<td>"Tu evento también es un producto comercial."</td>
+</tr>
+<tr class="elegida"><td><strong>Cómo decirlo</strong></td>
+<td>"Tú encárgate de que la carrera salga bien. Nosotros nos encargamos de que se vea, y de que cada auspiciante reciba lo suyo."</td>
+</tr>
+<tr>
+<td>Primera pregunta</td>
+<td>"¿Cuándo es tu próxima fecha y qué te quedó pendiente en la última?"</td>
+</tr>
+<tr>
+<td>Cómo lo sabemos</td>
+<td>El trabajo en GT Challenge y pocas conversaciones con organizadores. <strong>Es el público que menos hemos escuchado.</strong></td>
+</tr>
+</tbody>
+</table><p><strong>Límite que se mantiene:</strong> en eventos vendemos comunicación, cobertura e informes. No ofrecemos buscar ni negociar auspicios.</p></section><section id="s-el-diccionario" class="sec"><h2><span>5. El diccionario</span></h2><p>A la izquierda, cómo lo decimos entre nosotros. A la derecha, cómo se lo decimos a la gente. Los nombres de los productos se quedan; lo que cambia es la frase que los acompaña.</p><table>
+<thead>
+<tr>
+<th>Nuestra palabra</th>
+<th>Cómo decirla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legibilidad comercial</td>
+<td>Qué tan fácil le resulta a una marca entender por qué apoyarte</td>
+</tr>
+<tr>
+<td>Perfil comercial</td>
+<td>La página que le mandas a una marca para que en dos minutos sepa quién eres y qué gana contigo</td>
+</tr>
+<tr>
+<td>Auditoría ProMatch</td>
+<td>Una revisión de lo que ya publicas, que te dice qué le falta y a qué tipo de empresas tiene sentido escribir</td>
+</tr>
+<tr>
+<td>Activación</td>
+<td>Algo que la gente hace con la marca el día de la carrera: probar, ganar, llevarse algo</td>
+</tr>
+<tr>
+<td>Evidencia o retorno</td>
+<td>Lo que le muestras a tu jefe cuando pregunta qué dejó el auspicio</td>
+</tr>
+<tr>
+<td>Inventario</td>
+<td>Todo lo que una marca podría usar en tu evento, con su precio</td>
+</tr>
+<tr>
+<td>Audiencia segmentada</td>
+<td>Quiénes son y dónde viven las personas que te siguen</td>
+</tr>
+<tr>
+<td>Posicionamiento</td>
+<td>Que se acuerden de ti cuando no estás compitiendo</td>
+</tr>
+<tr>
+<td>Proyecto deportivo</td>
+<td>Tu carrera, tu temporada, lo que haces</td>
+</tr>
+<tr>
+<td>Storytelling</td>
+<td>Contar lo que pasó de forma que alguien quiera saber cómo termina</td>
+</tr>
+</tbody>
+</table></section><section id="s-de-tema-del-sector-a-tema-de-la-gente" class="sec"><h2><span>6. De tema del sector a tema de la gente</span></h2><p>Es el cambio que más alcance puede dar. La columna derecha sirve como título, primera frase o texto en pantalla.</p><table>
+<thead>
+<tr>
+<th>Lo que sabemos</th>
+<th>Lo que la gente se pregunta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estructura de una propuesta de auspicio</td>
+<td>¿Por qué me dejan en visto las marcas?</td>
+</tr>
+<tr>
+<td>Valorización de un pedido de auspicio</td>
+<td>¿Cuánto le pido a una empresa sin quedar mal?</td>
+</tr>
+<tr>
+<td>Contraprestaciones</td>
+<td>Me dieron producto gratis. ¿Y ahora qué les debo?</td>
+</tr>
+<tr>
+<td>Dependencia del incentivo tributario</td>
+<td>Me aprobaron el proyecto. ¿Por qué nadie me llama?</td>
+</tr>
+<tr>
+<td>Vocería</td>
+<td>Me da vergüenza hablarle a la cámara</td>
+</tr>
+<tr>
+<td>Gestión de carrera de menores</td>
+<td>Mi hija es muy buena. ¿Cuándo conviene buscarle apoyo?</td>
+</tr>
+<tr>
+<td>Medición de patrocinio</td>
+<td>Pusimos el logo. ¿Sirvió de algo?</td>
+</tr>
+<tr>
+<td>Informe para auspiciantes</td>
+<td>¿Por qué un auspiciante no volvió este año?</td>
+</tr>
+<tr>
+<td>Experiencia del asistente</td>
+<td>Lo que odias de las carreras a las que pagas por ir</td>
+</tr>
+</tbody>
+</table></section><section id="s-la-web-antes-y-despues" class="sec"><h2><span>7. La web, antes y después</span></h2><p>Son propuestas: todavía no se ha cambiado nada en promotionec.com. El titular de la portada, "Un auspicio no se pide. Se negocia.", se queda como está.</p><table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Hoy</th>
+<th>Propuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portada, texto de apoyo</td>
+<td>Convertimos el talento deportivo en propuestas comerciales que una marca puede entender, activar y medir.</td>
+<td>Te ayudamos a que una marca entienda por qué apoyarte, y a que tenga razones para seguir contigo el próximo año.</td>
+</tr>
+<tr>
+<td>Deportistas, titular</td>
+<td>De deportista a proyecto sostenible</td>
+<td>Que una marca entienda por qué apoyarte</td>
+</tr>
+<tr>
+<td>Deportistas, texto</td>
+<td>No vendemos planes cerrados. Diseñamos procesos según tu etapa, tu disciplina y tu presupuesto…</td>
+<td>Empezamos por lo que necesitas cubrir esta temporada y armamos algo que una empresa pueda responder. No prometemos auspicios: te preparamos para conseguirlos.</td>
+</tr>
+<tr>
+<td>Deportistas, bloque nuevo</td>
+<td>No existe</td>
+<td>¿Es tu hijo o tu hija quien compite? Empieza por aquí.</td>
+</tr>
+<tr>
+<td>Marcas, titular</td>
+<td>Invertir en el deporte con criterio</td>
+<td>Que tu auspicio sea más que un logo</td>
+</tr>
+<tr>
+<td>Marcas, texto</td>
+<td>No somos agentes de venta de jugadores. Seleccionamos perfiles por afinidad…</td>
+<td>Cuéntanos qué quieres que pase con tu marca. Te decimos con qué deportista tiene sentido, lo producimos y te mostramos qué dejó.</td>
+</tr>
+<tr>
+<td>Eventos, titular</td>
+<td>Tu evento también es un producto comercial</td>
+<td>Que tu evento no se olvide el lunes</td>
+</tr>
+<tr>
+<td>Eventos, texto</td>
+<td>Comunicación y cobertura antes, durante y después, con un informe para cada auspiciante.</td>
+<td>Tú encárgate de que salga bien. Nosotros lo contamos antes, durante y después, y cada auspiciante recibe su informe.</td>
+</tr>
+</tbody>
+</table></section><section id="s-cuatro-videos-para-probarlo" class="sec"><h2><span>8. Cuatro videos para probarlo</span></h2><p>Uno por público. En los cuatro <strong>se ve el trabajo mientras ocurre</strong>: una hoja, un mensaje, una foto, una lista. No tienen fecha para no chocar con el calendario del Loop de confianza. Sugerencia: empezar por M1, porque responde directamente a los comentarios del 18 de diciembre.</p>
+<article class="pieza" id="m1" data-cod="M1" data-tipo="video" data-nivel="" data-cta="" data-iso="">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">M1</span>
+  <div class="p-tit"><h3>&quot;El auspiciante son papá y mamá&quot;</h3><div class="chips"><span class="chip tipo">Video</span></div></div>
+  <button class="estado" data-cod="M1" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Una familia me escribió que el auspiciante de sus hijos son ellos mismos, el papá y la mamá. Y me quedé pensando, porque la verdad es que así empieza la mayoría de deportistas que conozco, y casi nadie lo dice.</p>
+<p><strong>Arranque B</strong></p>
+<p>Si este año pagaste el uniforme, el viaje y la inscripción de tu hijo, tú eres su auspiciante, aunque nadie te haya llamado así. Y seguramente ya pensaste que solos no lo van a poder sostener para siempre.</p>
+<p><strong>Arranque C</strong></p>
+<p>¿Sabes cuánto te costó este año que tu hijo compita? Porque esa cuenta dice más de lo que parece, y te lo quiero mostrar en esta hoja.</p>
+<p><strong>Igual en las tres</strong></p>
+<p>Mira, aquí está lo que normalmente cubre una familia en un año: las inscripciones, los viajes, el uniforme, el equipo, el entrenador. Y cuando salen a buscar ayuda, lo que pasa es que mandan esta hoja entera, o sea, le piden a una empresa que les resuelva el año completo. Y la empresa, que recién está conociendo a tu hijo, ve ese número y no sabe ni por dónde empezar.</p>
+<p>Entonces lo que yo haría es encerrar una sola cosa. Por ejemplo, este viaje de marzo. Y en vez de escribir "necesitamos auspicio", escribiría algo así: "Mi hija compite en marzo y este es el costo del viaje. Si ustedes lo cubren, ella viaja con su marca, y cuando regrese les mandamos las fotos y les contamos cómo le fue."</p>
+<p>¿Ves lo que cambió? Ya no es una familia pidiendo que le ayuden, sino una propuesta pequeña, que una empresa puede responder con un sí o con un no. Y si sale bien, la segunda conversación ya no empieza de cero, porque esa empresa ya los conoce y ya vio que cumplen.</p>
+<p>Y algo importante: si tu hijo es menor de edad, qué se publica y qué no lo deciden siempre ustedes, no la marca.</p>
+<p><strong>Cierre</strong></p>
+<p>No te puedo prometer que esa empresa te diga que sí, porque eso no lo puede prometer nadie. Pero cuéntame aquí abajo qué es lo que más les cuesta cubrir, porque quiero hacer el siguiente video con uno de esos casos.</p>
+</blockquote><p><strong>Para papás y mamás</strong> · Daniel en una mesa con una hoja y un marcador, cámara desde arriba y de frente · ≈75 s · Llamado: contar qué les cuesta más cubrir</p>
+<p><strong>Tres ganchos para Trial Reels</strong> (principal: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · El comentario</strong></td>
+<td>"Una familia me escribió que el auspiciante de sus hijos son ellos mismos, el papá y la mamá."</td>
+<td>EL AUSPICIANTE: PAPÁ Y MAMÁ</td>
+<td>El comentario en pantalla, con nombre y foto tapados.</td>
+</tr>
+<tr>
+<td>B · Ya lo eres</td>
+<td>"Si este año pagaste el uniforme, el viaje y la inscripción de tu hijo, tú eres su auspiciante, aunque nadie te haya llamado así."</td>
+<td>TÚ ERES SU AUSPICIANTE</td>
+<td>Recibos y un uniforme sobre la mesa.</td>
+</tr>
+<tr>
+<td>C · La cuenta</td>
+<td>"¿Sabes cuánto te costó este año que tu hijo compita? Porque esa cuenta dice más de lo que parece."</td>
+<td>¿CUÁNTO COSTÓ ESTE AÑO?</td>
+<td>Daniel empieza a sumar a mano en la hoja.</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Al grabar:</strong> la hoja se llena de verdad mientras hablas. Antes de mostrar un comentario real, pide permiso a quien lo escribió.</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+Antes de tener una marca en el uniforme, casi todos tuvieron a su papá o a su mamá pagando la inscripción 🙏🏽 y de eso se habla muy poco<br><br>Leí todos los comentarios del último video y varios eran de familias que están sosteniendo solas una carrera deportiva 🇪🇨 por eso quise mostrarles en una hoja por dónde empezaría yo<br><br>No te prometo que una empresa diga que sí (nadie puede realmente hacerlo) pero sí que es mucho más fácil que te responda si le pides una sola cosa clara 👌🏽<br><br>¿Qué es lo que más les cuesta cubrir este año? Los leo 👇</p></div>
+</article>
+<article class="pieza" id="m2" data-cod="M2" data-tipo="video" data-nivel="" data-cta="DEPORTE" data-iso="">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">M2</span>
+  <div class="p-tit"><h3>&quot;Arreglo este mensaje frente a ti&quot;</h3><div class="chips"><span class="chip tipo">Video</span><span class="chip cta">DEPORTE</span></div></div>
+  <button class="estado" data-cod="M2" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Este es el mensaje que muchos deportistas le mandan a una marca, y lo voy a arreglar delante de ti. Dice: "Hola, soy deportista y busco auspicio. Adjunto mis logros."</p>
+<p><strong>Arranque B</strong></p>
+<p>"Hola, soy deportista y busco auspicio. Adjunto mis logros." Si alguna vez mandaste algo así, mira lo que lee la marca, porque lo vamos a corregir línea por línea.</p>
+<p><strong>Arranque C</strong></p>
+<p>¿Qué le falta a este mensaje para que alguien lo pueda responder? Dice: "Hola, soy deportista y busco auspicio. Adjunto mis logros." Y no, no le falta otra medalla.</p>
+<p><strong>Igual en las tres</strong></p>
+<p>Imagínate que le escribes a una marca de bebidas hidratantes. La persona que abre el mensaje lee que eres deportista, y está muy bien, pero todavía no sabe qué tiene que ver contigo. Entonces borro esa línea y pongo: "El 14 de marzo corro en Cuenca, y van a estar unas trescientas personas que entrenan todas las semanas." Y ya cambió, porque ahora la marca está viendo a su gente.</p>
+<p>Después dice "busco auspicio", que puede ser cualquier cosa, cien dólares o diez mil. Lo cambio por algo que se pueda imaginar: "Me gustaría que prueben su bebida al llegar a la meta, y yo la llevo conmigo toda la semana anterior."</p>
+<p>Y al final dice "adjunto mis logros", que es donde normalmente se acaba la conversación. Ahí pongo: "El lunes les cuento cuántas se entregaron, con fotos y lo que dijo la gente. ¿A quién le puedo mandar la idea completa?"</p>
+<p>Léelo ahora completo. El deportista es el mismo y los logros son los mismos. Lo que pasa es que ahora quien lo recibe entiende qué va a pasar, y sobre todo sabe qué te tiene que contestar.</p>
+<p><strong>Cierre</strong></p>
+<p>Esto no te garantiza que te digan que sí, pero por lo menos ya no depende de que adivinen. Y si quieres saber qué dudas tendría hoy una marca sobre ti, comenta DEPORTE y te envío el diagnóstico gratis.</p>
+</blockquote><p><strong>Para deportistas</strong> · grabación de pantalla de un chat que se corrige en vivo, con Daniel en un recuadro · ≈70 s · Llamado: DEPORTE</p>
+<p><strong>Tres ganchos para Trial Reels</strong> (principal: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · Lo arreglo</strong></td>
+<td>"Este es el mensaje que muchos deportistas le mandan a una marca, y lo voy a arreglar delante de ti."</td>
+<td>"HOLA, BUSCO AUSPICIO"</td>
+<td>El chat con el mensaje escrito y el cursor que empieza a borrar.</td>
+</tr>
+<tr>
+<td>B · Lo mandaste</td>
+<td>"'Hola, soy deportista y busco auspicio. Adjunto mis logros.' Si alguna vez mandaste algo así, mira lo que lee la marca."</td>
+<td>LO QUE LEE LA MARCA</td>
+<td>El mismo chat visto desde el celular de la marca.</td>
+</tr>
+<tr>
+<td>C · Qué le falta</td>
+<td>"¿Qué le falta a este mensaje para que alguien lo pueda responder?"</td>
+<td>¿QUÉ LE FALTA?</td>
+<td>El mensaje en grande, con un espacio vacío debajo.</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Al grabar:</strong> el caso es inventado y se tiene que notar. En pantalla, en pequeño: "Ejemplo".</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+No es que las marcas sean malas gente y te dejen en visto 😅 muchas veces no saben qué responderte<br><br>En este video agarro un mensaje de los que se mandan todos los días y lo arreglo línea por línea, con el mismo deportista y los mismos logros 👆🏽<br><br>Si vas a escribirle a una marca para el 2027 🇪🇨 guárdalo y compáralo con el tuyo antes de enviarlo<br><br>Y si quieres saber qué dudas tendría una marca sobre ti, comenta DEPORTE 👇 y te envío el diagnóstico gratis por mensaje directo 📩</p></div>
+</article>
+<article class="pieza" id="m3" data-cod="M3" data-tipo="video" data-nivel="" data-cta="" data-iso="">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">M3</span>
+  <div class="p-tit"><h3>&quot;Solo tengo la foto del logo&quot;</h3><div class="chips"><span class="chip tipo">Video</span></div></div>
+  <button class="estado" data-cod="M3" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>El lunes te preguntan en la oficina qué dejó el auspicio del fin de semana, y lo único que tienes es una foto del logo. Y la foto está bonita, pero no contesta la pregunta.</p>
+<p><strong>Arranque B</strong></p>
+<p>Esta es la foto que recibe una marca después de auspiciar una carrera, y te voy a mostrar lo que no se ve en ella, porque justamente eso es lo que después te preguntan.</p>
+<p><strong>Arranque C</strong></p>
+<p>¿Qué le enseñas a tu jefe cuando te pregunta para qué sirvió el auspicio? Porque si la respuesta es esta foto, seguramente el próximo año ese presupuesto se va a otra cosa.</p>
+<p><strong>Igual en las tres</strong></p>
+<p>Mira, en la foto está el logo, sí. Pero no dice cuánta gente estuvo ahí, ni si alguien probó el producto, ni qué se habló de la marca, ni qué harías distinto la próxima vez.</p>
+<p>Ahora mira esto otro, que es un informe de los que entregamos. Aquí están las publicaciones donde aparece la marca, cuánta gente las vio y en qué momento salió. Y algo que para mí es importante, también está lo que no funcionó, porque si no, no aprendes nada para la siguiente.</p>
+<p>Lo que pasa es que un informe así no se arma al final, sino antes de la carrera, cuando decides una sola cosa que quieres que pase. Por ejemplo, que la gente de un cantón pruebe tu producto. Y desde ahí sí tiene sentido escoger al deportista, la fecha y lo que se va a grabar. Si empiezas por el logo, terminas con la foto del logo.</p>
+<p><strong>Cierre</strong></p>
+<p>Así es que antes de preguntar cuánto cuesta auspiciar a alguien, yo me preguntaría qué quiero que la gente haga después de verme ahí. Si ya tienes esa respuesta, o te está costando encontrarla, cuéntame y lo conversamos.</p>
+</blockquote><p><strong>Para marcas</strong> · Daniel con una foto de carrera y un informe real abierto en la computadora · ≈65 s · Mejor en LinkedIn y también como reel · Llamado: contar qué quieren que pase</p>
+<p><strong>Tres ganchos para Trial Reels</strong> (principal: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · El lunes</strong></td>
+<td>"El lunes te preguntan en la oficina qué dejó el auspicio del fin de semana, y lo único que tienes es una foto del logo."</td>
+<td>¿QUÉ DEJÓ EL AUSPICIO?</td>
+<td>La foto impresa sobre un escritorio vacío.</td>
+</tr>
+<tr>
+<td>B · Lo que no se ve</td>
+<td>"Esta es la foto que recibe una marca después de auspiciar una carrera, y te voy a mostrar lo que no se ve en ella."</td>
+<td>LO QUE NO SE VE</td>
+<td>Daniel sostiene la foto frente a la cámara.</td>
+</tr>
+<tr>
+<td>C · La pregunta</td>
+<td>"¿Qué le enseñas a tu jefe cuando te pregunta para qué sirvió el auspicio?"</td>
+<td>¿PARA QUÉ SIRVIÓ?</td>
+<td>Una presentación con una sola lámina: el logo.</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Al grabar:</strong> usar un informe real de Pro Motion, con permiso del cliente o con nombres y cifras tapados. Confirmar que ese informe sí tiene las publicaciones, el alcance y lo que no funcionó; si falta algo, se quita de la frase.</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+La foto del logo está bien para el álbum, pero no te ayuda mucho cuando te preguntan qué dejó el auspicio 📊<br><br>Trabajo con marcas y deportistas, y lo que más cambia el resultado no es el tamaño del logo, es haber decidido antes qué querías que pase 👌🏽<br><br>En el video te muestro la diferencia entre recibir una foto y recibir un informe, incluida la parte de lo que no salió bien (que casi nadie enseña) 👆🏽<br><br>Si tu marca ya apoya a alguien, cuéntame qué recibes al final. Te leo 👇</p></div>
+</article>
+<article class="pieza" id="m4" data-cod="M4" data-tipo="video" data-nivel="" data-cta="" data-iso="">
+ <header class="p-cab" role="button" tabindex="0" aria-expanded="false">
+  <span class="cod video">M4</span>
+  <div class="p-tit"><h3>&quot;Las fotos se quedaron en el celular de alguien&quot;</h3><div class="chips"><span class="chip tipo">Video</span></div></div>
+  <button class="estado" data-cod="M4" title="Cambiar estado">Por hacer</button>
+  <span class="flecha" aria-hidden="true"></span>
+ </header>
+ <div class="p-acc">
+  <button class="btn copiar" data-que="voz">Copiar solo voz</button>
+  <button class="btn copiar" data-que="pie">Copiar pie</button>
+  <button class="btn enlace">Copiar enlace</button>
+ </div>
+ <div class="cuerpo"><div class="versiones voz"><span>Ver:</span><button class="on" data-v="">Las tres</button><button data-v="A">Versión A</button><button data-v="B">Versión B</button><button data-v="C">Versión C</button></div><blockquote class="voz con-versiones"><p class="etq">Solo voz</p>
+<p><strong>Arranque A</strong></p>
+<p>Si organizas carreras, seguramente el domingo en la noche las fotos de tus auspiciantes se quedaron en el celular de alguien. Y es normal, porque ese día tienes que resolver todo al mismo tiempo.</p>
+<p><strong>Arranque B</strong></p>
+<p>Una carrera termina el domingo, pero lo que decide la del próximo año pasa el lunes, cuando cada marca que te apoyó espera saber cómo le fue, y tú recién estás durmiendo.</p>
+<p><strong>Arranque C</strong></p>
+<p>¿Dónde están hoy las fotos de los auspiciantes de tu último evento? Porque si están repartidas en diez celulares, te va a pasar lo mismo en el siguiente.</p>
+<p><strong>Igual en las tres</strong></p>
+<p>He estado dentro de un campeonato que se mueve de país en país, y algo que aprendí ahí es que lo que no se planifica antes, durante la carrera ya no hay quién lo haga.</p>
+<p>Entonces te muestro la lista que yo armaría la semana anterior. En la primera columna, cada marca que te apoya. En la segunda, dónde va a aparecer: la meta, el podio, los números, las redes. Y en la tercera, qué necesito grabar de cada una, con una persona responsable, con nombre, no "alguien del equipo".</p>
+<p>El día de la carrera esa persona va tachando. Y el lunes, en vez de pedir fotos por el grupo, ya tienes una carpeta por marca, y le puedes mandar a cada una lo suyo mientras la gente todavía está hablando del evento.</p>
+<p>No es algo complicado, es una hoja. Pero es la diferencia entre que una marca sienta que puso plata y que sienta que fue parte.</p>
+<p><strong>Cierre</strong></p>
+<p>Cuéntame cuándo es tu próxima fecha y qué se te quedó pendiente en la última, porque ese es justamente el punto por donde yo empezaría.</p>
+</blockquote><p><strong>Para quienes organizan eventos</strong> · Daniel en pista o boxes, con imágenes propias de GT Challenge · ≈65 s · Llamado: contar cuándo es su próxima fecha</p>
+<p><strong>Tres ganchos para Trial Reels</strong> (principal: A)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Se dice</th>
+<th>Se lee</th>
+<th>Se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="elegida"><td><strong>A · El domingo</strong></td>
+<td>"Si organizas carreras, seguramente el domingo en la noche las fotos de tus auspiciantes se quedaron en el celular de alguien."</td>
+<td>¿QUIÉN TIENE LAS FOTOS?</td>
+<td>Autódromo vacío de noche y gente recogiendo.</td>
+</tr>
+<tr>
+<td>B · El lunes</td>
+<td>"Una carrera termina el domingo, pero lo que decide la del próximo año pasa el lunes."</td>
+<td>LO QUE PASA EL LUNES</td>
+<td>Corte del podio lleno a la pista vacía.</td>
+</tr>
+<tr>
+<td>C · Dónde están</td>
+<td>"¿Dónde están hoy las fotos de los auspiciantes de tu último evento?"</td>
+<td>¿DÓNDE ESTÁN?</td>
+<td>Un chat grupal con cientos de fotos sin orden.</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Al grabar:</strong> la lista en papel o en una tabla, llena con un evento inventado. Imágenes propias del GT Challenge, no de archivo.</p>
+<p class="pie"><strong>Pie de publicación:</strong><br />
+El domingo todos te felicitan y el lunes tienes 400 fotos en un grupo de WhatsApp y ninguna ordenada 😅🏁<br><br>Lo digo con cariño porque he visto de cerca lo que cuesta sacar adelante un evento deportivo, y ese día no alcanza el tiempo para nada<br><br>Por eso les dejo la lista que yo armaría una semana antes, es una sola hoja y le sirve igual a una carrera de barrio que a un campeonato 👆🏽<br><br>¿Cuándo es tu próxima fecha? Cuéntame y vemos por dónde empezar 👇</p></div>
+</article></section><section id="s-la-primera-respuesta-por-whatsapp" class="sec"><h2><span>9. La primera respuesta por WhatsApp</span></h2><p>La primera respuesta no lleva servicios ni precios. Lleva algo que demuestre que leíste a la persona y una sola pregunta fácil. El audio y el texto no repiten lo mismo.</p><table>
+<thead>
+<tr>
+<th>Quién escribe</th>
+<th>Primera respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deportista</td>
+<td>"Qué bueno que escribiste 🙌 Antes de contarte cómo trabajo, prefiero entender tu caso: ¿qué es lo que más te está costando cubrir ahorita, inscripciones, viajes o equipo?"</td>
+</tr>
+<tr>
+<td>Papá o mamá</td>
+<td>"Gracias por escribir 🙌 Sé que detrás de cada competencia hay una familia haciendo cuentas. ¿Qué edad tiene y qué es lo que más les está costando sostener este año?"</td>
+</tr>
+<tr>
+<td>Marca</td>
+<td>"Gracias por escribir 🙌 Para no mandarte una lista de servicios, cuéntame primero qué te gustaría que pase con tu marca en los próximos meses, y desde ahí te digo si el deporte tiene sentido."</td>
+</tr>
+<tr>
+<td>Evento</td>
+<td>"Qué bueno que escribiste 🏁 ¿Cuándo es la próxima fecha y qué les quedó pendiente en la última? Con eso te digo por dónde empezaría."</td>
+</tr>
+<tr>
+<td>Pide el trámite del incentivo</td>
+<td>"Ese trámite no lo hago yo. En lo que te puedo ayudar es en que una empresa tenga razones para apoyarte. ¿Ya hablaste con alguna?"</td>
+</tr>
+</tbody>
+</table></section><section id="s-lo-que-no-copiamos-del-video" class="sec"><h2><span>10. Lo que no copiamos del video</span></h2><ol>
+<li><strong>Voltear la imagen o cambiar la velocidad para volver a publicar lo mismo hasta doce veces.</strong> Busca que la red no detecte la copia. Es un riesgo para la cuenta y no va con una marca que vende confianza. Repetimos la idea con otro gancho, no el archivo disfrazado.</li>
+<li><strong>Sus porcentajes.</strong> Dice que tres cuartas partes de lo que vemos es de cuentas que no seguimos y que casi todos se quedan en 200 visitas. No muestra la fuente, así que no los repetimos.</li>
+<li><strong>Los casos con cifras de ventas como promesa.</strong> Son clientes suyos contados por él. Nosotros seguimos sin prometer auspicios ni resultados.</li>
+<li><strong>"Enseñar no sirve."</strong> El video tiene razón en mostrar antes que explicar, pero nuestra gente también quiere entender. La diferencia es enseñar mientras se ve cómo se hace.</li>
+</ol></section><section id="s-lo-que-sigue" class="sec"><h2><span>11. Lo que sigue</span></h2><ul class="pendientes"><li class="fuerte"><label><input type="checkbox" data-k="mensajes-por-publico-p0"><span class="cuando">Primero</span><span class="que">Responder a las familias que contaron su caso en el reel del 18 de diciembre</span><small>Escribieron porque se los pediste. Es la conversación más valiosa que hay abierta.</small></label></li><li class=""><label><input type="checkbox" data-k="mensajes-por-publico-p1"><span class="cuando">Antes de M1</span><span class="que">Pedir permiso para mostrar un comentario, o grabarlo sin mostrarlo</span><small>Hay menores de por medio.</small></label></li><li class=""><label><input type="checkbox" data-k="mensajes-por-publico-p2"><span class="cuando">Antes de M2</span><span class="que">Revisar qué entrega hoy la palabra DEPORTE en ManyChat</span><small>La hemos usado para el diagnóstico y para el artículo. Tiene que llegar lo que promete el video.</small></label></li><li class=""><label><input type="checkbox" data-k="mensajes-por-publico-p3"><span class="cuando">Antes de M3</span><span class="que">Elegir un informe real y pedir permiso al cliente</span><small>El video depende de mostrarlo.</small></label></li><li class=""><label><input type="checkbox" data-k="mensajes-por-publico-p4"><span class="cuando">Enero</span><span class="que">Preguntar a tres marcas: "¿Qué te hizo renovar o no renovar tu último auspicio?"</span><small>Hoy lo que decimos de las marcas sale de experiencia, no de escucharlas en orden.</small></label></li><li class=""><label><input type="checkbox" data-k="mensajes-por-publico-p5"><span class="cuando">Enero</span><span class="que">Preguntar a tres organizadores: "¿Qué fue lo último que resolviste antes de tu evento y lo primero que olvidaste después?"</span><small>Es el público que menos hemos escuchado.</small></label></li><li class=""><label><input type="checkbox" data-k="mensajes-por-publico-p6"><span class="cuando">Al decidir</span><span class="que">Cambiar los textos de la web de la sección 7</span><small>Se aplican cuando los apruebes.</small></label></li><li class=""><label><input type="checkbox" data-k="mensajes-por-publico-p7"><span class="cuando">Un mes después</span><span class="que">Comparar M1 a M4 con los videos anteriores: segundos vistos y comentarios que cuentan un caso</span><small>Si la gente cuenta su caso, el mensaje llegó.</small></label></li></ul></section></main></div>
+<div class="flot"><button class="ix-btn" title="Índice">☰</button><button class="arriba" title="Arriba">↑</button></div><div class="aviso"></div>
+<script id="datos" type="application/json">{"slug": "mensajes-por-publico", "total": 4}</script><script>
+const D=JSON.parse(document.getElementById('datos').textContent);
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const aviso=t=>{const a=$('.aviso');a.textContent=t;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),1800)};
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ESTADOS=['Por hacer','Grabado','Publicado'],KEY='pm-'+D.slug+'-';
+// abrir y cerrar piezas
+function abre(p,si=true){p.classList.toggle('abierta',si);$('.p-cab',p).setAttribute('aria-expanded',si)}
+$$('.p-cab').forEach(h=>{const p=h.parentElement;
+ h.addEventListener('click',e=>{if(e.target.closest('.estado'))return;abre(p,!p.classList.contains('abierta'))});
+ h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abre(p,!p.classList.contains('abierta'))}})});
+function ir(cod){const p=document.getElementById(cod.toLowerCase());if(!p)return;abre(p);p.scrollIntoView({behavior:'smooth',block:'start'});p.classList.remove('destello');void p.offsetWidth;p.classList.add('destello');history.replaceState(null,'','#'+p.id)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const p=document.getElementById(id);
+ if(p&&p.classList.contains('pieza')){e.preventDefault();ir(id);document.body.classList.remove('ix-abierto')}
+ else if(p){document.body.classList.remove('ix-abierto')}});
+const deHash=()=>{const p=location.hash&&document.getElementById(location.hash.slice(1));if(p&&p.classList.contains('pieza'))setTimeout(()=>ir(p.id),200)};deHash();addEventListener('hashchange',deHash);
+// estados
+function pinta(){let pub=0,grab=0;$$('.estado').forEach(b=>{const e=localStorage.getItem(KEY+b.dataset.cod)||'';b.dataset.e=e;b.textContent=e?ESTADOS[e==='grabado'?1:2]:ESTADOS[0];
+ if(e==='publicado')pub++;if(e==='grabado')grab++;
+ $$(`.c-card[data-cod="${b.dataset.cod}"]`).forEach(c=>c.dataset.estado=e);
+ $$(`.ix a[data-cod="${b.dataset.cod}"]`).forEach(c=>c.classList.toggle('hecho',e==='publicado'))});
+ const t=$$('.estado').length;$('.progreso i').style.width=(t?100*pub/t:0)+'%';$('.progreso small').textContent=`${pub} de ${t} publicadas · ${grab} grabadas (se guarda en este navegador)`}
+$$('.estado').forEach(b=>b.addEventListener('click',()=>{const o=['','grabado','publicado'];const i=(o.indexOf(b.dataset.e||'')+1)%3;
+ o[i]?localStorage.setItem(KEY+b.dataset.cod,o[i]):localStorage.removeItem(KEY+b.dataset.cod);pinta()}));pinta();
+
+// versiones A, B y C de cada guion
+$$('blockquote.con-versiones').forEach(q=>{let cur='';$$('p',q).forEach(p=>{const t=p.innerText.trim();let m=t.match(/^(Arranque|Cierre) ([ABC])$/);
+ if(m){cur=m[2];p.classList.add('marca','v-'+cur);p.dataset.v=cur;return}
+ if(/^Igual en las tres$/.test(t)){cur='';p.classList.add('marca');return}
+ if(cur)p.dataset.v=cur})});
+$$('.versiones button').forEach(b=>b.addEventListener('click',()=>{const w=b.parentElement,q=w.nextElementSibling;
+ $$('button',w).forEach(x=>x.classList.toggle('on',x===b));b.dataset.v?q.dataset.ver=b.dataset.v:delete q.dataset.ver}));
+// copiar
+const copia=(t,b,msg)=>navigator.clipboard.writeText(t.trim()).then(()=>{aviso(msg);if(b){b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)}});
+$$('.copiar').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.pieza');let t='';
+ if(b.dataset.que==='voz'){t=$$('.voz:not(.versiones)',p).map(x=>x.innerText.replace(/^Solo voz\s*/i,'')).join('\n\n')}
+ else{t=$$('.pie',p).map(x=>x.innerText.replace(/^Pie de publicación:\s*/,'')).join('\n')}
+ t?copia(t,b,'Copiado'):aviso('Esta pieza no tiene ese bloque')}));
+$$('.enlace').forEach(b=>b.addEventListener('click',()=>copia(location.href.split('#')[0]+'#'+b.closest('.pieza').id,b,'Enlace copiado')));
+// solo voz
+$('.voz-sw').addEventListener('click',()=>{const on=document.body.classList.toggle('solo-voz');localStorage.setItem('pm-solovoz',on?'1':'');
+ if(on)$$('.pieza:not(.oculto)').forEach(p=>abre(p));aviso(on?'Modo solo voz: solo el mensaje de cada pieza':'Guion completo')});
+if(localStorage.getItem('pm-solovoz')){document.body.classList.add('solo-voz');$$('.pieza').forEach(p=>abre(p))}
+// filtros
+let F={f:'todo',nivel:'',q:''};
+function filtra(){let n=0;$$('.pieza').forEach(p=>{let ok=true;
+ if(F.f!=='todo'){const [k,v]=F.f.split(':');ok=p.dataset[k]===v}
+ if(ok&&F.nivel)ok=(p.dataset.nivel||'').split(' ').includes(F.nivel)||(F.nivel==='5'&&p.dataset.nivel==='venta');
+ if(ok&&F.q)ok=norm(p.innerText).includes(F.q);
+ p.classList.toggle('oculto',!ok);if(ok)n++;
+ $$(`.c-card[data-cod="${p.dataset.cod}"]`).forEach(c=>c.classList.toggle('oculto',!ok));
+ $$(`.ix a[data-cod="${p.dataset.cod}"]`).forEach(c=>c.classList.toggle('oculto',!ok))});
+ const activo=F.f!=='todo'||F.nivel||F.q;const av=$('.filtro-aviso');av.classList.toggle('on',!!activo);
+ if(activo)$('span',av).textContent=`Mostrando ${n} piezas`+(F.nivel?` · nivel ${F.nivel}`:'')+(F.q?` · "${$('#buscar').value}"`:'');
+ $$('.nodo').forEach(x=>x.classList.toggle('on',x.dataset.nivel===F.nivel));$$('.loop-ley li').forEach(x=>x.classList.toggle('on',x.dataset.nivel===F.nivel));
+ if(F.q&&n)$$('.pieza:not(.oculto)').forEach(p=>abre(p))}
+$$('.f').forEach(b=>b.addEventListener('click',()=>{$$('.f').forEach(x=>x.classList.remove('on'));b.classList.add('on');F.f=b.dataset.f;filtra()}));
+$$('.nodo,.loop-ley li').forEach(x=>{const h=()=>{F.nivel=F.nivel===x.dataset.nivel?'':x.dataset.nivel;filtra();
+ if(F.nivel)aviso('Filtrando piezas del nivel '+F.nivel)};x.addEventListener('click',h);x.addEventListener('keydown',e=>{if(e.key==='Enter')h()})});
+let tq;$('#buscar').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=norm(e.target.value.trim());filtra()},180)});
+$('.filtro-aviso button').addEventListener('click',()=>{F={f:'todo',nivel:'',q:''};$('#buscar').value='';$$('.f').forEach(x=>x.classList.toggle('on',x.dataset.f==='todo'));filtra()});
+// calendario: hoy, pasado y lo próximo
+const hoy=new Date();const H=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+String(hoy.getDate()).padStart(2,'0');
+let prox=null;$$('.c-card[data-iso]').forEach(c=>{const i=c.dataset.iso;if(!i)return;if(i<H)c.classList.add('pasado');if(i===H)c.classList.add('hoy');
+ if(c.dataset.cod&&i>=H&&!prox)prox=c});
+if(prox){const p=$('.prox');p.classList.add('on');const cod=prox.dataset.cod;const tit=$('p',prox).textContent;
+ const d=new Date(prox.dataset.iso+'T12:00:00');const dias=Math.round((d-new Date(H+'T12:00:00'))/864e5);
+ $('small',p).textContent=dias===0?'Toca hoy':dias===1?'Toca mañana':`En ${dias} días · ${d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}`;
+ $('strong',p).textContent=cod+' · '+tit;$('a',p).href='#'+cod.toLowerCase();
+ const cal=$('.cal');if(cal)setTimeout(()=>cal.scrollTo({left:prox.offsetLeft-cal.offsetLeft-30,behavior:'smooth'}),400)}
+$$('.cal-nav').forEach(b=>b.addEventListener('click',()=>{const c=b.parentElement.querySelector('.cal');c.scrollBy({left:(b.classList.contains('der')?1:-1)*c.clientWidth*.8,behavior:'smooth'})}));
+// pendientes
+$$('.pendientes input').forEach(i=>{i.checked=!!localStorage.getItem('pm-'+i.dataset.k);i.addEventListener('change',()=>{i.checked?localStorage.setItem('pm-'+i.dataset.k,'1'):localStorage.removeItem('pm-'+i.dataset.k)})});
+// menú activo según la sección visible
+const secs=$$('.sec');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;
+ $$('.menu a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>io.observe(s));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target.dataset.cod;$$('.ix a[data-cod]').forEach(a=>a.classList.toggle('act',a.dataset.cod===c))}}),{rootMargin:'-30% 0px -60% 0px'});$$('.pieza').forEach(p=>io2.observe(p));
+// botones flotantes y teclado
+$('.arriba').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+$('.ix-btn').addEventListener('click',()=>document.body.classList.toggle('ix-abierto'));
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='/'){e.preventDefault();$('#buscar').focus()}if(e.key==='v')$('.voz-sw').click();if(e.key==='Escape')document.body.classList.remove('ix-abierto')});
+</script></body></html>
